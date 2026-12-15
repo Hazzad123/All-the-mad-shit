@@ -5,6 +5,11 @@
   const A = (KS.arcade = {});
 
   A.games = [
+    { id: 'speedrun', emoji: '⏱️', title: 'Status Code Speedrun', blurb: 'A real situation on each card. Tap the right HTTP status code. 60 seconds, combos count.', mins: 1 },
+    { id: 'request', emoji: '🧩', title: 'Build the Request', blurb: 'Snap together method, path, headers and body to hit the goal — then see the curl.', mins: 4 },
+    { id: 'oncall', emoji: '📟', title: 'On-call Shift', blurb: 'Three production scenarios back to back. Every call has consequences.', mins: 8 },
+    { id: 'quick', emoji: '⚡', title: 'Quick Session', blurb: 'A smart mix for spare minutes: due flashcards, weak spots and fresh questions.', mins: 3 },
+    { id: 'jargon', emoji: '🗣️', title: 'Jargon Deck', blurb: 'Flip through the words from your tickets until they stick.', mins: 3 },
     { id: 'flash', emoji: '🃏', title: 'Flashcards', blurb: 'Spaced repetition: cards return just before you would forget them.', mins: 3 },
     { id: 'daily', emoji: '📅', title: 'Daily Challenge', blurb: 'Five fresh questions every day. Bonus XP the first time.', mins: 3 },
     { id: 'swipe', emoji: '👆', title: 'Fact or Cap?', blurb: 'True or false, rapid fire. Swipe or tap.', mins: 2 },
@@ -298,6 +303,253 @@
     return fr;
   };
 
+  // ---------- status code speedrun ----------
+  const CODES = [
+    ['A GET returns the list of orders', 200, 'OK: the request worked and the body has the result.'],
+    ['A POST creates a new order', 201, 'Created: something new exists now (often with a Location header).'],
+    ['A webhook is accepted and will be processed later', 202, 'Accepted: received, work happens asynchronously.'],
+    ['A DELETE worked and there is nothing to send back', 204, 'No Content: success with an empty body.'],
+    ['The old URL has moved for good', 301, 'Moved Permanently: clients and search engines update their links.'],
+    ['The client’s cached copy is still fresh (ETag matched)', 304, 'Not Modified: use your cached copy.'],
+    ['The email field fails validation', 400, 'Bad Request: the input is invalid.'],
+    ['The request has no Authorization header', 401, 'Unauthorized: not signed in, or the token is missing or invalid.'],
+    ['A signed-in pharmacist tries an admin-only action', 403, 'Forbidden: we know who you are, but you’re not allowed.'],
+    ['The order ID doesn’t exist', 404, 'Not Found.'],
+    ['A PUT is sent to a route that only supports GET', 405, 'Method Not Allowed (with an Allow header).'],
+    ['Someone signs up with an email that’s already registered', 409, 'Conflict: clashes with the current state.'],
+    ['A patient taps a one-time link they already used', 410, 'Gone: it existed but can no longer be used.'],
+    ['The client sends XML to a JSON-only API', 415, 'Unsupported Media Type: wrong Content-Type.'],
+    ['A new sign-in code is requested within 30 seconds of the last', 429, 'Too Many Requests: rate limited, often with Retry-After.'],
+    ['A nil pointer panic in the handler', 500, 'Internal Server Error: our bug.'],
+    ['The gateway got a garbage response from the Lambda behind it', 502, 'Bad Gateway: an upstream sent an invalid response.'],
+    ['The service is down for planned maintenance', 503, 'Service Unavailable: try again later.'],
+    ['The email provider didn’t answer before the gateway gave up', 504, 'Gateway Timeout: an upstream was too slow.']
+  ];
+  function playSpeedrun(host, opts) {
+    const game = A.game('speedrun'); const fr = frame(host, game, opts);
+    const LIMIT = 60; let left = LIMIT, score = 0, combo = 0, best = 0, answered = 0, ended = false;
+    const deck = KS.shuffle(CODES.slice()); let di = 0;
+    const timer = h('span.sr-time', LIMIT + 's');
+    const tick = function () { left -= 0.25; timer.textContent = Math.max(0, Math.ceil(left)) + 's'; fr.progress(1 - left / LIMIT); if (left <= 0) end(); };
+    function next() {
+      if (ended) return;
+      KS.clear(fr.stage); KS.clear(fr.hud); fr.hud.appendChild(timer); fr.hud.appendChild(h('span.game-count', score + (combo >= 3 ? ' 🔥' + combo : '')));
+      if (di >= deck.length) { KS.shuffle(deck); di = 0; }
+      const q = deck[di++];
+      const others = KS.shuffle(CODES.filter(function (c) { return c[1] !== q[1]; })).slice(0, 3).map(function (c) { return c[1]; });
+      const opts4 = KS.shuffle([q[1]].concat(others));
+      const fb = h('div.sr-fb');
+      const btns = opts4.map(function (code) {
+        return h('button.sr-code', { type: 'button', onclick: function () { pick(code); } }, String(code));
+      });
+      fr.stage.appendChild(h('div.sr-wrap.pop-in', h('div.sr-kicker', 'Which status code?'), h('div.sr-q', q[0]), h('div.sr-grid', btns), fb));
+      let done = false;
+      function pick(code) {
+        if (done || ended) return; done = true; answered++;
+        const ok = code === q[1];
+        btns.forEach(function (b) { b.disabled = true; if (+b.textContent === q[1]) b.classList.add('right'); else if (+b.textContent === code) b.classList.add('wrong'); });
+        if (ok) { score++; combo++; if (combo > best) best = combo; U.sfx('pop'); U.buzz(8); fb.textContent = '✓ ' + q[2]; }
+        else { combo = 0; left = Math.max(0, left - 3); U.sfx('meh'); U.buzz([30, 30, 30]); fb.textContent = '✗ It’s ' + q[1] + ' — ' + q[2] + ' (−3s)'; }
+        fr.after(ok ? 450 : 1500, next);
+      }
+      fr.keys = function (e) { const n = +e.key; if (n >= 1 && n <= 4) { btns[n - 1].click(); return true; } return false; };
+    }
+    function end() {
+      if (ended) return; ended = true;
+      gameOver(fr, { title: score >= 20 ? 'Speed demon!' : score >= 12 ? 'Sharp!' : 'Warm-up done', score: score, outOf: answered, record: score, xp: Math.min(30, score * 2),
+        lines: [best >= 3 ? '🔥 Best combo: ' + best + ' in a row.' : '', 'Status codes are a conversation with the client: the right one makes your API easy to use.'].filter(Boolean) }, opts.restart || null);
+    }
+    fr.every(250, tick);
+    next();
+    return fr;
+  }
+
+  // ---------- build the request ----------
+  const HDR = [['auth', 'Authorization: Bearer $TOKEN'], ['json', 'Content-Type: application/json'], ['debug', 'X-Debug: true']];
+  const REQUESTS = [
+    { goal: 'Fetch order **ord_7** for the signed-in patient.', method: 'GET', paths: ['/v1/orders/ord_7', '/v1/orders?id=ord_7&delete=false', '/v1/getOrder/ord_7'], path: 0,
+      headers: ['auth'], bodies: ['No body', '{"id":"ord_7"}', '{"order":"ord_7","action":"get"}'], body: 0,
+      why: 'Reading is GET on the resource’s URL. GET has no body, and the patient’s token proves who is asking.' },
+    { goal: 'Create an order for patient **pat_9**: 28 × vmp-amlo.', method: 'POST', paths: ['/v1/orders', '/v1/orders/new', '/v1/createOrder'], path: 0,
+      headers: ['auth', 'json'], bodies: ['{"patientId":"pat_9","items":[{"vmpId":"vmp-amlo","quantity":28}]}', 'No body', '{"action":"create","patient":"pat_9"}'], body: 0,
+      why: 'Creating is POST to the collection, with a JSON body and a Content-Type saying so. Expect 201 Created and a Location header.' },
+    { goal: 'Cancel order **ord_7**, changing only its status.', method: 'PATCH', paths: ['/v1/orders/ord_7', '/v1/orders/ord_7/delete', '/v1/cancelOrder?id=ord_7'], path: 0,
+      headers: ['auth', 'json'], bodies: ['{"status":"cancelled"}', 'No body', '{"id":"ord_7","patientId":"pat_9","items":[],"status":"cancelled"}'], body: 0,
+      why: 'PATCH changes part of a resource. PUT would replace the whole order, so you’d have to send every field.' },
+    { goal: 'Remove saved address **adr_2** from customer **cus_3**.', method: 'DELETE', paths: ['/v1/customers/cus_3/addresses/adr_2', '/v1/addresses/delete?id=adr_2', '/v1/customers/cus_3?removeAddress=adr_2'], path: 0,
+      headers: ['auth'], bodies: ['No body', '{"delete":true}', '{"addressId":"adr_2"}'], body: 0,
+      why: 'DELETE on the nested resource’s URL. Usually no body; expect 204 No Content.' },
+    { goal: 'A brand-new user (no account, no token yet) asks for a sign-in code by email.', method: 'POST', paths: ['/v2/auth/code/start', '/v2/users', '/v2/auth/code/start?email=ana@example.com'], path: 0,
+      headers: ['json'], bodies: ['{"email":"ana@example.com","target":"juniper-ios"}', 'No body', '{"email":"ana@example.com","password":"…"}'], body: 0,
+      why: 'No token exists yet, so no Authorization header. The email goes in the JSON body, never in the URL, where it would end up in access logs.' },
+    { goal: 'List only the **delivered** orders for the signed-in patient.', method: 'GET', paths: ['/v1/orders?status=delivered', '/v1/orders/delivered/list', '/v1/orders'], path: 0,
+      headers: ['auth'], bodies: ['No body', '{"status":"delivered"}', '{"filter":{"status":"delivered"}}'], body: 0,
+      why: 'Filtering a collection is a query parameter on GET. GET requests shouldn’t carry a body.' },
+    { goal: 'Replace customer **cus_3**’s whole contact preferences record.', method: 'PUT', paths: ['/v1/customers/cus_3/preferences', '/v1/preferences/update', '/v1/customers/cus_3?prefs=all'], path: 0,
+      headers: ['auth', 'json'], bodies: ['{"email":true,"push":false,"sms":false}', '{"push":false}', 'No body'], body: 0,
+      why: 'PUT replaces the whole resource, so send every field. Sending only one field would be a PATCH.' },
+    { goal: 'Check the service is up (a public health check).', method: 'GET', paths: ['/health', '/v1/orders?health=1', '/admin/restart'], path: 0,
+      headers: [], bodies: ['No body', '{"check":"health"}', '{"ping":true}'], body: 0,
+      why: 'Health checks are simple unauthenticated GETs that load balancers and monitors call constantly.' }
+  ];
+  function playRequest(host, opts) {
+    const game = A.game('request'); const fr = frame(host, game, opts);
+    const order = KS.shuffle(REQUESTS.map(function (_, i) { return i; })).slice(0, 5);
+    let qi = 0, right = 0;
+    function show() {
+      fr.keys = null; KS.clear(fr.stage); KS.clear(fr.hud); fr.progress(qi / order.length);
+      fr.hud.appendChild(h('span.game-count', right + ' ✓'));
+      if (qi >= order.length) return end();
+      const R = REQUESTS[order[qi]];
+      const pathOrder = KS.shuffle(R.paths.map(function (_, i) { return i; }));
+      const bodyOrder = KS.shuffle(R.bodies.map(function (_, i) { return i; }));
+      const sel = { method: null, path: null, headers: {}, body: null };
+      const preview = h('pre.br-curl');
+      const segRow = function (label, items, onPick) {
+        const row = h('div.br-row', h('div.br-label', label));
+        const btns = items.map(function (it) { const b = h('button.br-chip', { type: 'button', onclick: function () { btns.forEach(function (x) { x.classList.remove('on'); x.setAttribute('aria-pressed', 'false'); }); b.classList.add('on'); b.setAttribute('aria-pressed', 'true'); onPick(it[0]); draw(); } }, it[1]); b.setAttribute('aria-pressed', 'false'); return b; });
+        row.appendChild(h('div.br-chips', btns)); return row;
+      };
+      const methods = segRow('Method', ['GET', 'POST', 'PUT', 'PATCH', 'DELETE'].map(function (m) { return [m, m]; }), function (v) { sel.method = v; });
+      const paths = segRow('Path', pathOrder.map(function (i) { return [i, R.paths[i]]; }), function (v) { sel.path = v; });
+      const hdrRow = h('div.br-row', h('div.br-label', 'Headers (tap all that apply)'));
+      const hdrChips = HDR.map(function (hd) { const b = h('button.br-chip', { type: 'button', 'aria-pressed': 'false', onclick: function () { sel.headers[hd[0]] = !sel.headers[hd[0]]; b.classList.toggle('on', !!sel.headers[hd[0]]); b.setAttribute('aria-pressed', String(!!sel.headers[hd[0]])); draw(); } }, hd[1]); return b; });
+      hdrRow.appendChild(h('div.br-chips', hdrChips));
+      const bodies = segRow('Body', bodyOrder.map(function (i) { return [i, R.bodies[i]]; }), function (v) { sel.body = v; });
+      const check = h('button.btn.primary.lg.block', { type: 'button', onclick: grade }, 'Send it');
+      const fb = h('div.br-fb');
+      function draw() {
+        const parts = ['curl -i -X ' + (sel.method || '…') + ' https://api.juniper.example' + (sel.path != null ? R.paths[sel.path] : '/…')];
+        HDR.forEach(function (hd) { if (sel.headers[hd[0]]) parts.push('  -H "' + hd[1] + '"'); });
+        if (sel.body != null && R.bodies[sel.body] !== 'No body') parts.push("  -d '" + R.bodies[sel.body] + "'");
+        preview.textContent = parts.join(' \\\n');
+      }
+      function grade() {
+        if (!sel.method || sel.path == null || sel.body == null) { fb.className = 'br-fb warn'; fb.textContent = 'Pick a method, a path and a body first.'; return; }
+        const wrong = [];
+        if (sel.method !== R.method) wrong.push('Method: it should be **' + R.method + '**.');
+        if (sel.path !== R.path) wrong.push('Path: **' + R.paths[R.path] + '**.');
+        const wantH = {}; R.headers.forEach(function (x) { wantH[x] = true; });
+        HDR.forEach(function (hd) { if (!!sel.headers[hd[0]] !== !!wantH[hd[0]]) wrong.push((wantH[hd[0]] ? 'Add ' : 'Drop ') + '`' + hd[1] + '`.'); });
+        if (sel.body !== R.body) wrong.push('Body: **' + R.bodies[R.body] + '**.');
+        const ok = !wrong.length; if (ok) right++;
+        [methods, paths, hdrRow, bodies].forEach(function (r) { r.querySelectorAll('button').forEach(function (b) { b.disabled = true; }); });
+        fb.className = 'br-fb ' + (ok ? 'good' : 'bad');
+        fb.innerHTML = KS.md((ok ? '✅ **Perfect request.** ' : '❌ **Not quite.** ' + wrong.join(' ') + '\n\n') + R.why);
+        U.sfx(ok ? 'win' : 'meh'); U.buzz(ok ? 12 : [30, 30]);
+        check.textContent = qi + 1 < order.length ? 'Next ▸' : 'Finish';
+        check.onclick = function () { qi++; show(); };
+        fb.scrollIntoView({ behavior: KS.reduceMotion() ? 'auto' : 'smooth', block: 'center' });
+      }
+      draw();
+      fr.stage.appendChild(h('div.br-wrap.pop-in', h('div.br-goal', { html: '🎯 ' + KS.md.inline(R.goal) }), methods, paths, hdrRow, bodies, h('div.br-label', 'Your request'), preview, check, fb));
+    }
+    function end() {
+      gameOver(fr, { title: right === order.length ? 'API whisperer!' : 'Requests sent', score: right, outOf: order.length, xp: right * 5,
+        lines: ['Every request you built is a real curl command. Try them against the drill API on the Practice page.'] }, opts.restart || null);
+    }
+    show();
+    return fr;
+  }
+
+  // ---------- quick session: a smart mix sized for spare minutes ----------
+  function weakList() {
+    const out = []; const acts = S.state.acts;
+    Object.keys(acts).forEach(function (key) {
+      const v = acts[key]; if (!(v[1] > 0 && v[1] >= v[0])) return;
+      const p = key.split(':'); const L = C.lessons[p[0]]; const a = L && L.activities && L.activities[+p[1]];
+      if (a && QUICK.indexOf(a.type) >= 0) out.push({ key: key, lessonId: p[0], a: a, ts: v[2] });
+    });
+    return out.sort(function (x, y) { return y.ts - x.ts; });
+  }
+  function playQuick(host, opts, base) {
+    const mins = [1, 3, 5].indexOf(+opts.mins) >= 0 ? +opts.mins : 3;
+    const n = ({ 1: 5, 3: 12, 5: 20 })[mins];
+    const flash = KS.srs.due(Math.ceil(n * 0.4)).map(function (c) { return { t: 'flash', card: c }; });
+    const weak = weakList().slice(0, Math.ceil(n * 0.2));
+    const used = {}; weak.forEach(function (w) { used[w.key] = true; });
+    const fresh = KS.sampleN(C.poolSmart({ types: QUICK }, n).filter(function (x) { return !used[x.key]; }), Math.max(0, n - flash.length - weak.length));
+    const acts = KS.shuffle(actItems(weak.concat(fresh)));
+    const items = []; let fi = 0;   // spread the flashcards through the session
+    acts.forEach(function (a, i) { if (fi < flash.length && i % 2 === 0) items.push(flash[fi++]); items.push(a); });
+    while (fi < flash.length) items.push(flash[fi++]);
+    const game = Object.assign({}, A.game('quick'), { title: mins + '-minute session' });
+    return A.playlist(host, Object.assign({}, base, { game: game, items: items, xpPer: 3, endTitle: 'Session done!',
+      lines: [weak.length ? '🩹 ' + KS.plural(weak.length, 'weak spot') + ' revisited.' : ''].filter(Boolean),
+      emptyEmoji: '🌱', emptyTitle: 'Nothing to mix yet', emptySub: 'Finish a lesson or two and your quick sessions fill up.' }));
+  }
+
+  // ---------- jargon deck: Leitner boxes over the glossary terms on your path ----------
+  const JARGON_IVL = [1, 1, 3, 7, 14, 30];   // days until a term comes back, by box
+  function jargonPool() {
+    const seen = {}; const out = [];
+    const add = function (lessonId) {
+      const L = C.lessons[lessonId];
+      ((L && L.glossary) || []).forEach(function (g) { const sl = KS.slug(g.term); const e = C.glossary[sl]; if (e && !seen[sl]) { seen[sl] = 1; out.push(e); } });
+    };
+    C.pathLessons().forEach(function (l) { add(l.id); });
+    return out;
+  }
+  A.jargonStats = function () {
+    const J = S.state.jargon || {}; const today = KS.dayNum(); const pool = jargonPool();
+    let known = 0, due = 0;
+    pool.forEach(function (e) { const st = J[e.slug]; if (!st) return; if (st[0] >= 2) known++; if (today - st[1] >= JARGON_IVL[st[0]]) due++; });
+    return { total: pool.length, known: known, due: due, fresh: pool.filter(function (e) { return !J[e.slug]; }).length };
+  };
+  function playJargon(host, opts) {
+    const game = A.game('jargon'); const fr = frame(host, game, opts);
+    const J = S.state.jargon || (S.state.jargon = {}); const today = KS.dayNum(); const pool = jargonPool();
+    const due = pool.filter(function (e) { const st = J[e.slug]; return st && today - st[1] >= JARGON_IVL[st[0]]; });
+    const fresh = pool.filter(function (e) { return !J[e.slug]; });
+    const queue = due.slice(0, 10).concat(fresh.slice(0, Math.max(0, 12 - Math.min(10, due.length))));
+    if (!queue.length) { nothing(fr, '🎉', 'Jargon all caught up', pool.length ? 'Every term on your path has been seen and nothing is due. Come back tomorrow.' : 'Your path’s lessons are still loading. Try again in a moment.'); return fr; }
+    const start = queue.length; let i = 0, knew = 0, missed = 0; const retried = {};
+    function show() {
+      fr.keys = null; KS.clear(fr.stage); KS.clear(fr.hud); fr.progress(i / queue.length);
+      fr.hud.appendChild(h('span.game-count', knew + ' ✓'));
+      if (i >= queue.length) return end();
+      const e = queue[i]; const meta = C.meta(e.lessons[0]); let flipped = false;
+      const back = h('div.jg-back', h('div.jg-def', { html: KS.md.inline(e.def) }),
+        e.like ? h('div.jg-like', '🎭 ', h('span', { html: KS.md.inline(e.like) })) : null,
+        meta ? h('div.jg-from', 'From: ' + meta.world.emoji + ' ' + meta.title) : null);
+      back.hidden = true;
+      const hint = h('div.jg-hint', 'Tap to reveal');
+      const card = h('button.jg-card', { type: 'button', 'aria-label': 'Reveal the meaning of ' + e.term, onclick: flip },
+        h('div.jg-kicker', 'What does this mean?'), h('div.jg-term', e.term),
+        (e.aka && e.aka.length) ? h('div.jg-aka', 'also: ' + e.aka.slice(0, 3).join(', ')) : null, hint, back);
+      const btns = h('div.jg-btns',
+        h('button.btn.lg.jg-no', { type: 'button', onclick: function () { answer(false); } }, '🤔 Didn’t know'),
+        h('button.btn.lg.primary.jg-yes', { type: 'button', onclick: function () { answer(true); } }, '✅ Knew it'));
+      btns.style.visibility = 'hidden';
+      fr.stage.appendChild(h('div.jg-wrap.pop-in', card, btns, h('div.jg-swipe.muted.small', 'Swipe right if you knew it, left if you didn’t')));
+      function flip() { if (flipped) return; flipped = true; back.hidden = false; hint.remove(); card.classList.add('flipped'); btns.style.visibility = ''; U.sfx('flip'); }
+      function answer(ok) {
+        if (!flipped) return;
+        const st = J[e.slug] || [0, 0];
+        J[e.slug] = ok ? [retried[e.slug] ? 0 : Math.min(5, st[0] + 1), today] : [0, today];
+        if (ok) knew++; else { missed++; if (!retried[e.slug]) { retried[e.slug] = true; queue.push(e); } }
+        S.save(); U.sfx(ok ? 'pop' : 'meh'); U.buzz(ok ? 10 : [20, 30, 20]); i++; show();
+      }
+      let tx = 0;
+      card.addEventListener('touchstart', function (ev) { tx = ev.touches[0].clientX; }, { passive: true });
+      card.addEventListener('touchend', function (ev) { const dx = ev.changedTouches[0].clientX - tx; if (!flipped || Math.abs(dx) < 70) return; answer(dx > 0); }, { passive: true });
+      fr.keys = function (ev) {
+        if (ev.key === ' ' || ev.key === 'Enter') { flip(); return true; }
+        if (flipped && (ev.key === 'ArrowRight' || ev.key === '2')) { answer(true); return true; }
+        if (flipped && (ev.key === 'ArrowLeft' || ev.key === '1')) { answer(false); return true; }
+        return false;
+      };
+    }
+    function end() {
+      const stats = A.jargonStats();
+      gameOver(fr, { title: 'Jargon session done', score: knew, outOf: knew + missed, xp: start,
+        lines: ['🗣️ You know **' + stats.known + ' of ' + stats.total + '** terms on your path.', missed ? '🔁 Terms you didn’t know come back tomorrow.' : '💪 Known terms come back less and less often.'] },
+        opts.restart || null);
+    }
+    show();
+    return fr;
+  }
+
   // ---------- launcher ----------
   const QUICK = ['mcq', 'multi', 'tf', 'cloze', 'order', 'short'];
   /** Mount a game by id. opts: { compact, onExit, onDone }. Returns {destroy}. */
@@ -321,6 +573,11 @@
       const again = function () { opts.restart(); };
       const base = { game: game, compact: opts.compact, onExit: opts.onExit, onDone: opts.onDone, onAgain: again };
       if (id === 'flash') current = playFlash(host, opts);
+      else if (id === 'speedrun') current = playSpeedrun(host, opts);
+      else if (id === 'request') current = playRequest(host, opts);
+      else if (id === 'oncall') current = A.playlist(host, Object.assign(base, { game: A.game('oncall'), items: actItems(KS.sampleN(C.poolSmart({ types: ['scenario'] }, 3), 3)), xpPer: 12, endTitle: 'Shift over. Hand over to the next person.' }));
+      else if (id === 'quick') current = playQuick(host, opts, base);
+      else if (id === 'jargon') current = playJargon(host, opts);
       else if (id === 'swipe') current = playSwipe(host, opts);
       else if (id === 'match') current = playMatch(host, opts);
       else if (id === 'guess') current = playGuess(host, opts);

@@ -121,3 +121,14 @@ test('practice steps are sanitised and merged (earliest tick wins)', () => {
   S.setStep('ex-01', 'tests', false);
   assert.equal(S.stepDone('ex-01', 'tests'), false);
 });
+
+test('jargon deck progress is sanitised and merged (latest review wins)', () => {
+  const KS = boot();
+  const S = KS.store;
+  S.state.jargon = { idempotent: [2, 100], 'dead-letter-queue': [4, 90] };
+  S.importJSON(file({ jargon: { idempotent: [5, 101], 'dead-letter-queue': [1, 80], bad: 'x', huge: [99, 5] } }), 'merge');
+  assert.deepEqual([...S.state.jargon.idempotent], [5, 101]);
+  assert.deepEqual([...S.state.jargon['dead-letter-queue']], [4, 90]);
+  assert.equal(S.state.jargon.bad, undefined);
+  assert.deepEqual([...S.state.jargon.huge], [5, 5]);
+});

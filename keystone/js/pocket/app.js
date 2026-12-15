@@ -7,7 +7,7 @@
   try { localStorage.setItem('keystone.shell', 'pocket'); } catch (e) { /* private mode */ }
 
   const app = document.getElementById('app');
-  const TABS = [['today', 'home', 'Today'], ['learn', 'map', 'Learn'], ['play', 'game', 'Play'], ['me', 'user', 'Me']];
+  const TABS = [['today', 'home', 'Home'], ['scroll', 'cards', 'Scroll'], ['learn', 'map', 'Learn'], ['play', 'game', 'Play'], ['me', 'user', 'Me']];
   let viewEl, tabEl, focusEl, cleanup = null, cur = { name: 'today', args: [] };
 
   // Studio route names (from shared search results, or a link forwarded from Studio) mapped to Pocket's pages.
@@ -35,40 +35,83 @@
   }
 
   const V = {};
+  // Labs that work well one-handed on a phone, used for "today's mission".
+  const MISSION_LABS = ['ticket-lab', 'otp-flow-lab', 'dynamo-lab', 'http-playground', 'jwt-lab', 'rate-limiter', 'queue-lab', 'circuit-breaker', 'cache-sim', 'sql-sandbox', 'race-condition', 'cors-lab'];
+  function todaysMission() {
+    const labs = MISSION_LABS.map(function (id) { return KS.labs.get(id); }).filter(Boolean);
+    if (!labs.length) return null;
+    const open = labs.filter(function (l) { return !KS.labs.isComplete(l.id); });
+    const list = open.length ? open : labs;
+    const lab = list[Math.floor(KS.rng('mission-' + KS.today())() * list.length)];
+    const goal = (lab.goals || []).filter(function (g) { return !KS.labs.goalDone(lab.id, g.id); })[0] || (lab.goals || [])[0];
+    return { lab: lab, goal: goal };
+  }
+
   V.today = function () {
-    const root = h('div.page'); const nx = C.nextUp(); const sr = KS.srs.counts(); const ov = C.overall(); const fresh = !ov.done && !S.totalXp();
+    const root = h('div.page.phome'); const nx = C.nextUp(); const sr = KS.srs.counts();
     const hr = new Date().getHours(); const nm = S.state.profile.name;
     root.appendChild(topBar());
-    root.appendChild(head((hr < 12 ? 'Morning' : hr < 18 ? 'Afternoon' : 'Evening') + (nm ? ', ' + nm : '') + ' 👋', fresh ? 'Short bursts, big payoff. Pick something below.' : ov.done + ' of ' + ov.total + ' lessons done'));
-    root.appendChild(h('div.pcard.goal', P.goalRing(78), h('div', h('div.pc-big', '🔥 ' + KS.plural(S.streak().current, 'day') + ' streak'), P.week())));
-    root.appendChild(P.planStrip());
-    // quick sessions
-    root.appendChild(h('h2.psec', '⏱ Got two minutes?'));
-    const q = function (href, emoji, title, sub, hot) { return h('a.pq' + (hot ? '.hot' : ''), { href: href }, h('span.pq-e', emoji), h('span.pq-t', title), h('span.pq-s', sub)); };
-    root.appendChild(h('div.pq-grid',
-      q('#/play/flash', '🃏', 'Flashcards', sr.due ? sr.due + ' due' : 'caught up', sr.due > 0),
-      q('#/play/swipe', '👆', 'Fact or Cap?', 'swipe, 12 cards'),
-      q('#/play/daily', '📅', 'Daily', S.dayTotals().d ? 'done ✓' : '+15 bonus XP', !S.dayTotals().d),
-      q('#/play/rush', '❤️', 'Quiz Rush', '3 hearts')));
+    root.appendChild(head((hr < 5 ? 'Late one' : hr < 12 ? 'Morning' : hr < 18 ? 'Afternoon' : 'Evening') + (nm ? ', ' + nm : '') + ' 👋', 'Got a few minutes? Do something, don’t just read.'));
+
+    // the big button: a quick, mixed session sized to the time you have
+    root.appendChild(h('div.pquick',
+      h('div.pquick-top', h('span.pquick-e', '⚡'), h('div', h('b', 'Quick session'), h('div.muted.small', 'Due cards, weak spots and fresh questions, mixed for you.'))),
+      h('div.pquick-sizes', [[1, '1 min'], [3, '3 min'], [5, '5 min']].map(function (x) { return h('a.pquick-size', { href: '#/play/quick/' + x[0] }, x[1]); }))));
+
+    // play something interactive
+    root.appendChild(h('h2.psec', '🎮 Play something'));
+    const tile = function (href, emoji, title, sub, hot) { return h('a.ptile' + (hot ? '.hot' : ''), { href: href }, h('span.ptile-e', emoji), h('b', title), h('span.muted.small', sub)); };
+    const js = KS.arcade.jargonStats ? KS.arcade.jargonStats() : { due: 0, total: 0, known: 0 };
+    root.appendChild(h('div.ptiles',
+      tile('#/play/speedrun', '⏱️', 'Status Code Speedrun', KS.arcade.hi('speedrun') ? '60s · best ' + KS.arcade.hi('speedrun') : '60 seconds, go!'),
+      tile('#/play/request', '🧩', 'Build the Request', 'snap together an API call'),
+      tile('#/play/oncall', '📟', 'On-call Shift', 'production is on fire'),
+      tile('#/play/jargon', '🗣️', 'Jargon Deck', js.due ? js.due + ' due' : js.known + '/' + js.total + ' known', js.due > 0),
+      tile('#/play/detective', '🔎', 'Code Detective', 'spot the bug'),
+      tile('#/play/flash', '🃏', 'Flashcards', sr.due ? sr.due + ' due' : 'caught up', sr.due > 0)));
+
+    // today's hands-on mission: one goal in one lab
+    const ms = todaysMission();
+    if (ms) {
+      root.appendChild(h('h2.psec', '🧪 Today’s mission'));
+      root.appendChild(h('a.pcard.pmission', { href: '#/lab/' + ms.lab.id },
+        h('div.pmission-top', h('span.pmission-e', ms.lab.emoji || '🧪'), h('div', h('b', ms.lab.title), h('div.muted.small', KS.labs.progress(ms.lab.id).done + ' / ' + KS.labs.progress(ms.lab.id).total + ' goals done'))),
+        ms.goal ? h('div.pmission-goal', { html: '🎯 ' + KS.md.inline(ms.goal.text || '') }) : null,
+        h('span.btn.primary.block', 'Start the mission ▸')));
+    }
+
+    // carry on learning
     if (nx) {
       const ls = S.peek(nx.id); const inProg = ls && ls.pos > 0 && !ls.done;
-      root.appendChild(h('h2.psec', '📘 ' + (inProg ? 'Pick up where you left off' : fresh ? 'Start here' : 'Up next')));
+      root.appendChild(h('h2.psec', '📘 ' + (inProg ? 'Pick up where you left off' : 'Next lesson')));
       root.appendChild(h('a.pcard.hero', { href: '#/lesson/' + nx.id, style: { '--wc': nx.world.color } }, h('div.hero-k', nx.world.emoji + ' ' + nx.module.title), h('h3', nx.title), h('p.muted', nx.summary), h('span.btn.primary.block', (inProg ? 'Resume' : 'Start') + ' · ' + nx.mins + ' min')));
     }
-    root.appendChild(h('h2.psec', '🧰 For work'));
-    root.appendChild(h('div.pq-grid',
-      q('#/bootcamp', '🚀', 'Bootcamp', 'current project'),
-      q('#/plan', '🎯', 'My plan', 'what’s left'),
-      q('#/practice', '🐹', 'Go practice', 'exercises & projects'),
-      q('#/lib/decoder', '🔍', 'Ticket Decoder', 'explain the jargon')));
-    root.appendChild(h('a.plink', { href: 'index.html?studio', onclick: function () { try { localStorage.setItem('keystone.shell', 'studio'); } catch (e) { /* ok */ } } }, U.icon('monitor', 16), 'Open the full desktop Studio'));
+    root.appendChild(h('a.pcard.pscroll', { href: '#/scroll' }, h('span.pscroll-e', '📱'), h('div', h('b', 'Just want to scroll?'), h('div.muted.small', 'Bite-sized cards from your path, with quick checks mixed in.')), h('span.pscroll-go', '›')));
+    root.appendChild(h('div.pcard.goal', P.goalRing(70), h('div', h('div.pc-big', '🔥 ' + KS.plural(S.streak().current, 'day') + ' streak'), P.week())));
+    root.appendChild(P.planStrip());
+    if (!C.allLoaded) { const off = KS.bus.on('content:all', function () { off(); if (isCur('today')) render(true); }); cleanup = off; }
+    return root;
+  };
+
+  V.scroll = function () {
+    const root = h('div.page.pscroll-page');
+    const feed = KS.snacks.feed(); if (feed._cleanup) cleanup = feed._cleanup;
+    root.appendChild(feed);
     return root;
   };
 
   V.learn = function (args) {
     const root = h('div.page'); root.appendChild(topBar());
     if (args[0] && C.moduleById[args[0]]) return moduleView(root, C.moduleById[args[0]]);
-    root.appendChild(head('Learn', C.worlds.length + ' worlds. Tap one to open its modules.'));
+    root.appendChild(head('Learn', 'Your path first, then every world.'));
+    root.appendChild(P.planStrip());
+    const q = function (href, emoji, title, sub) { return h('a.pq', { href: href }, h('span.pq-e', emoji), h('span.pq-t', title), h('span.pq-s', sub)); };
+    root.appendChild(h('div.pq-grid',
+      q('#/bootcamp', '🚀', 'Bootcamp', 'current project'),
+      q('#/plan', '🎯', 'My plan', 'what’s left'),
+      q('#/practice', '🐹', 'Practice', 'drills & Go'),
+      q('#/lib/decoder', '🔍', 'Ticket Decoder', 'explain the jargon')));
+    root.appendChild(h('h2.psec', '🌍 All ' + C.worlds.length + ' worlds'));
     const nx = C.nextUp();
     C.worlds.forEach(function (w) {
       const p = C.worldProgress(w);
@@ -116,6 +159,7 @@
     root.appendChild(h('h2.psec', 'Activity')); root.appendChild(h('div.pcard', P.heatmap(14)));
     root.appendChild(h('h2.psec', 'Library'));
     root.appendChild(h('div.pq-grid', [['#/lib/glossary', '📖', 'Glossary'], ['#/lib/sheets', '📄', 'Cheat sheets'], ['#/lib/metaphors', '🎭', 'Metaphors'], ['#/lib/oneliners', '💬', 'One-liners'], ['#/lib/roadmaps', '🧭', 'Roadmaps'], ['#/lib/notes', '📝', 'My notes']].map(function (x) { return h('a.pq', { href: x[0] }, h('span.pq-e', x[1]), h('span.pq-t', x[2])); })));
+    root.appendChild(h('h2.psec', '♥ Saved cards')); root.appendChild(h('div.pcard', KS.snacks.saved()));
     root.appendChild(h('h2.psec', 'Achievements')); root.appendChild(P.achievements());
     root.appendChild(h('h2.psec', 'Settings')); root.appendChild(h('div.pcard', P.settings()));
     root.appendChild(h('h2.psec', 'Your data')); root.appendChild(h('div.pcard', P.data()));
@@ -159,7 +203,7 @@
   const FOCUS = {
     lesson: function (host, a) { const meta = C.meta(a[0]); const ctl = KS.player.mount(host, a[0], { compact: true, onExit: function () { go(meta ? '#/learn/' + meta.module.id : '#/learn'); }, onOpenLesson: function (id) { go('#/lesson/' + id); }, onOpenModule: function (id) { go('#/learn/' + id); }, onBoss: function (id) { go('#/boss/' + id); } }); cleanup = function () { ctl.destroy(); }; },
     boss: function (host, a) { const fr = KS.arcade.boss(host, a[0], { compact: true, onExit: function () { go('#/learn/' + a[0]); }, restart: function () { render(true); } }); cleanup = function () { fr.destroy(); }; },
-    play: function (host, a) { const ctl = KS.arcade.mount(host, a[0], { compact: true, onExit: function () { go('#/play'); }, onDone: function () { S.state.games.pocket = S.state.games.pocket || { hi: 0, plays: 0 }; S.state.games.pocket.plays++; S.save(); } }); cleanup = function () { ctl.destroy(); }; },
+    play: function (host, a) { const ctl = KS.arcade.mount(host, a[0], { compact: true, mins: a[1] ? +a[1] : undefined, onExit: function () { go('#/play'); }, onDone: function () { S.state.games.pocket = S.state.games.pocket || { hi: 0, plays: 0 }; S.state.games.pocket.plays++; S.save(); } }); cleanup = function () { ctl.destroy(); }; },
     lab: function (host, a) {
       const wrap = h('div.plab', h('header.game-top', h('button.icon-btn', { type: 'button', 'aria-label': 'Back', onclick: function () { go('#/play'); } }, U.icon('left')), h('div.game-title', (KS.labs.get(a[0]) || {}).title || 'Lab')), h('div.plab-body'));
       host.appendChild(wrap); const body = wrap.querySelector('.plab-body');
@@ -192,7 +236,7 @@
   build(); render();
   if (!S.flag('onboarded')) { S.flag('onboarded', true); }
   KS.bus.on('imported', function () { U.applyTheme(); if (!document.body.classList.contains('focus-mode')) render(true); });
-  KS.bus.on('labs:ready', function () { if (isCur('play')) render(true); });
+  KS.bus.on('labs:ready', function () { if (isCur('play') || isCur('today')) render(true); });
   KS.labs.whenReady().then(function () { return C.loadAll(); }).then(function () { KS.game.check(true); return KS.checkOffline(); }).then(function (ok) { KS.offlineReady = ok; });
   KS.sync.gist.auto();
   if ('serviceWorker' in navigator && /^https?:$/.test(location.protocol) && !/^(localhost|127.0.0.1)$/.test(location.hostname)) window.addEventListener('load', function () { navigator.serviceWorker.register('sw.js').catch(function () {}); });

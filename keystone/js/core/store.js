@@ -26,7 +26,8 @@
       games: {},     // { gameId: { hi, plays } }
       explain: {},   // { actKey: { t: text, r: rating, u: ts } }
       flags: {},     // misc one-way booleans (onboarded, toured...)
-      practice: {}   // { 'itemId#stepId': ts } — Go exercises and project milestones ticked off
+      practice: {},  // { 'itemId#stepId': ts } — Go exercises and project milestones ticked off
+      jargon: {}     // { termSlug: [box 0..5, lastDayNum] } — the Jargon Deck’s spaced repetition
     };
   }
 
@@ -158,6 +159,7 @@
     out.games = each(b.games, function (v) { return isObj(v) ? pick(v, ['hi', 'plays']) : undefined; });
     out.flags = each(b.flags, function (v) { return v ? true : undefined; });
     out.practice = each(b.practice, function (v) { return num(v) || undefined; });
+    out.jargon = each(b.jargon, function (v) { return Array.isArray(v) ? [Math.max(0, Math.min(5, num(v[0]))), num(v[1])] : undefined; });
     return out;
   };
 
@@ -175,7 +177,7 @@
     if (bReset < aReset) return out;
     if (bReset > aReset) {
       const f = fresh();
-      ['days', 'lessons', 'acts', 'srs', 'bosses', 'labs', 'ach', 'notes', 'marks', 'explain', 'games', 'flags', 'practice'].forEach(function (k) { out[k] = f[k]; });
+      ['days', 'lessons', 'acts', 'srs', 'bosses', 'labs', 'ach', 'notes', 'marks', 'explain', 'games', 'flags', 'practice', 'jargon'].forEach(function (k) { out[k] = f[k]; });
       out.profile = f.profile; out.resetAt = bReset; total = null;
     }
     out.created = earliest(a.created, b.created);
@@ -223,6 +225,9 @@
     for (k in (b.flags || {})) out.flags[k] = out.flags[k] || b.flags[k];
     if (!out.practice) out.practice = {};
     for (k in (b.practice || {})) out.practice[k] = earliest(out.practice[k], b.practice[k]);
+    if (!out.jargon) out.jargon = {};
+    // the most recently reviewed copy of a term wins (like flashcards)
+    for (k in (b.jargon || {})) { const x = out.jargon[k], y = b.jargon[k]; if (!x || y[1] > x[1] || (y[1] === x[1] && y[0] > x[0])) out.jargon[k] = y; }
     return out;
   };
 
