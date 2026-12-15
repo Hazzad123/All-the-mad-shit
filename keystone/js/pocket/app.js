@@ -57,6 +57,7 @@
     }
     root.appendChild(h('h2.psec', '🧰 For work'));
     root.appendChild(h('div.pq-grid',
+      q('#/bootcamp', '🚀', 'Bootcamp', 'current project'),
       q('#/plan', '🎯', 'My plan', 'what’s left'),
       q('#/practice', '🐹', 'Go practice', 'exercises & projects'),
       q('#/lib/decoder', '🔍', 'Ticket Decoder', 'explain the jargon')));
@@ -118,6 +119,12 @@
     root.appendChild(h('h2.psec', 'Achievements')); root.appendChild(P.achievements());
     root.appendChild(h('h2.psec', 'Settings')); root.appendChild(h('div.pcard', P.settings()));
     root.appendChild(h('h2.psec', 'Your data')); root.appendChild(h('div.pcard', P.data()));
+    return root;
+  };
+  V.bootcamp = function () {
+    const root = h('div.page'); root.appendChild(h('a.pback', { href: '#/today' }, '‹ Today'));
+    root.appendChild(head('🚀 Project Bootcamp', 'Your immediate focus.'));
+    root.appendChild(P.bootcamp({ compact: true, pocket: true, redraw: function () { render(true); } }));
     return root;
   };
   V.plan = function () {

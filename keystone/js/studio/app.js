@@ -6,7 +6,7 @@
   C.init(); U.applyTheme(); KS.game.touchSession();
 
   const app = document.getElementById('app');
-  const NAV = [['home', 'home', 'Home'], ['plan', 'target', 'My plan'], ['journey', 'map', 'Journey'], ['practice', 'grid', 'Practice'], ['labs', 'flask', 'Labs'], ['arcade', 'game', 'Arcade'], ['library', 'book', 'Library'], ['roadmaps', 'route', 'Roadmaps'], ['me', 'user', 'Profile']];
+  const NAV = [['home', 'home', 'Home'], ['bootcamp', 'bolt', 'Bootcamp'], ['plan', 'target', 'My plan'], ['journey', 'map', 'Journey'], ['practice', 'grid', 'Practice'], ['labs', 'flask', 'Labs'], ['arcade', 'game', 'Arcade'], ['library', 'book', 'Library'], ['roadmaps', 'route', 'Roadmaps'], ['me', 'user', 'Profile']];
   const NAV_OF = { module: 'journey', lab: 'labs', sheet: 'library', boss: 'arcade', lesson: 'journey' };
   let sideEl, topEl, viewEl, focusEl, cleanup = null, cur = { name: 'home', args: [] };
 
@@ -161,6 +161,12 @@
     return root;
   };
 
+  VIEWS.bootcamp = function () {
+    const root = h('div.page.bootcamp-page');
+    root.appendChild(pageHead('🚀 Project Bootcamp', 'Your immediate focus: everything you need to hit the ground running on your current project — the domain, the platform, your dev loop and production.'));
+    root.appendChild(P.bootcamp({ redraw: function () { render(true); } }));
+    return root;
+  };
   VIEWS.plan = function () {
     const root = h('div.page.plan-page');
     root.appendChild(pageHead('My plan', 'Where you are, what’s left, and what to do today to finish on time.'));

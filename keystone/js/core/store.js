@@ -13,7 +13,7 @@
       created: Date.now(),
       updated: 0,
       profile: { name: '', u: 0 },
-      settings: { theme: 'dark', sound: !KS.isTouch, haptics: true, goal: 50, motion: true, autolink: true, scope: 'learned', path: 'job', planEnd: '' },
+      settings: { theme: 'dark', sound: !KS.isTouch, haptics: true, goal: 50, motion: true, autolink: true, scope: 'learned', path: 'project', planEnd: '' },
       days: {},      // { 'YYYY-MM-DD': { deviceId: { x: xp, a: activities, r: reviews, l: lessons } } }
       lessons: {},   // { lessonId: { done: ts, stars, best, pos, t: lastTouched, res: {actIdx: score}, runs } }
       acts: {},      // { 'lessonId:idx': [correct, wrong, lastTs] }

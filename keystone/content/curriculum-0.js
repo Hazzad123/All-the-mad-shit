@@ -1,0 +1,32 @@
+/* Keystone curriculum — part 0: the Project Bootcamp (world 1). See curriculum-1.js for the format.
+   A focused section for joining a real project: a Go backend on AWS behind a pharmacy app.
+   Examples use the fictional Juniper Health; the patterns are the ones real teams use. */
+(function () {
+  'use strict';
+  const L = (id, title, mins, summary, topics, covers, lab) => ({ id, title, mins, summary, topics, covers: covers || [], lab: lab || null });
+
+  KS.world({
+    id: 'project', title: 'Project Bootcamp', emoji: '🚀', color: '#22c55e',
+    blurb: 'Your immediate focus. Join a real project — a Go backend on AWS behind a pharmacy app — and hit the ground running: the domain language, the architecture, your dev loop, event-driven features and production debugging.',
+    modules: [
+      { id: 'pb-landscape', title: 'The Domain & the Platform', emoji: '🏥', tagline: 'Speak the language and read the map before you touch the code.', lessons: [
+        L('pb-pharmacy-lingo', 'Pharmacy Lingo for Backend Developers', 10, 'Prescriptions, nominations, dm+d and the New Medicine Service, in plain English.', 'prescriptions and who is involved: patient, GP, pharmacist; electronic prescriptions (EPS) and nominated pharmacies; repeat prescriptions; direct-to-patient delivery vs branch collection; medicine identifiers: dm+d, VMP and AMP; the New Medicine Service; the patient medication record; patient vs customer vs prospect; health data as special category data'),
+        L('pb-read-architecture', 'Reading Your Team’s Architecture Diagram', 10, 'Every box is a service, every arrow is a promise.', 'common AWS icons: API Gateway, Lambda, SQS and dead-letter queues, DynamoDB, EventBridge buses and schedules, S3, SES and email providers, Kinesis, Cognito; synchronous vs asynchronous arrows; tracing one feature through a diagram; questions to ask of any diagram'),
+        L('pb-service-map', 'One Product, Many Services', 9, 'Who owns what, and how the services talk.', 'service boundaries and ownership; the system of record for each piece of data; calling another service: HTTP with tokens vs events; thin proxies; versioned routes such as v3 and v4; one backend shared by a mobile app and a website; web parity; finding a service’s repository, README and runbook'),
+        L('pb-design-docs', 'Design Docs & Holding Your Own', 10, 'Read a proposal like a senior, and say something useful in the meeting.', 'the shape of a proposal: summary, scope, architecture, flow, business rules, open questions, risks; reading a tech lead’s design comment; good questions: failure modes, legacy data, retention, security; proposing an alternative; stand-up, refinement and design review; writing a helpful comment')
+      ] },
+      { id: 'pb-dev-loop', title: 'Your Dev Loop: Set Up, Build, Change, Ship', emoji: '🛠️', tagline: 'From git clone to a change in production, step by step.', lessons: [
+        L('pb-day-one', 'Day One: Running a Go Service Locally', 10, 'Clone, configure, run, test — and talk to the real cloud safely.', 'cloning and private Go modules (GOPRIVATE); the Makefile and README; environment variables and .env examples; AWS SSO profiles; local DynamoDB and other emulators with Docker Compose; running tests; invoking a Lambda handler with a sample event; calling dev or staging with a token'),
+        L('pb-add-endpoint', 'Adding an Endpoint, Step by Step', 11, 'From ticket to merged: the order real teams do it in.', 'reading the ticket and agreeing the contract; where routes live: API Gateway, a router, a handler prefix; handler, request and response types; validation; the service layer and the repository; config settings with defaults; mapping errors to status codes; tests from acceptance criteria; the PR and deploying to dev and staging'),
+        L('pb-change-api', 'Changing APIs Without Breaking the App', 9, 'Old app versions live for months. Plan for them.', 'why mobile clients lag behind; additive vs breaking changes; new route versions; optional fields and defaults; deprecation; minimum supported app version and forced updates; feature flags; contract tests from an OpenAPI spec; backwards-compatible data changes'),
+        L('pb-qa-release', 'QA, Environments & Releases', 10, 'How a ticket becomes something patients actually use.', 'the delivery workflow: Discovery, Definition, Delivery; Three Amigos; Definition of Ready and Done; dev, UAT and prod environments; test layers: unit, contract, end-to-end, exploratory; bug severity vs priority; release candidates, regression and Go/No-Go; staged rollouts and crash-free rates; backend first, app second; hotfixes')
+      ] },
+      { id: 'pb-pipelines', title: 'Event-Driven Features & Production', emoji: '⚡', tagline: 'Events, queues, Lambdas and schedules — and debugging them at 9 a.m.', lessons: [
+        L('pb-feature-anatomy', 'Anatomy of an Event-Driven Feature', 11, 'A medicine follow-up service, from “order delivered” to the pharmacist’s worklist.', 'an event as the trigger; eligibility rules; a queue with a dead-letter queue; the store as system of record; scheduled senders; one-time links; capturing a response through an API; a daily report in S3 with a presigned link; analytics events; business rules like one invitation per patient'),
+        L('pb-lambda-go', 'Lambdas in Go', 10, 'Handlers, events, retries and partial failures.', 'lambda.Start and handler signatures; API Gateway, SQS, EventBridge and scheduled events; creating clients once outside the handler; partial batch failures; timeouts and retries; idempotency; configuration and IAM roles; the provided runtime and the bootstrap binary; testing a handler with sample events'),
+        L('pb-prod-debugging', 'Debugging Across Lambdas, Queues & Tables', 10, 'Follow one request through five services without panicking.', 'correlation and request IDs across services; CloudWatch Logs Insights queries; reading a dead-letter queue and redriving it; inspecting DynamoDB items; replaying events; classic causes: AccessDenied, missing config, timeouts, schedules in UTC; staging vs production; telling people what is happening'),
+        L('pb-data-safety', 'Health Data, Secrets & Safe Defaults', 9, 'Patient data deserves more care than the average app’s.', 'special category data; data minimisation in events and logs; never logging codes, tokens or contact details; one-time token design; presigned URLs and their expiry; why reports go to S3 not email; least-privilege IAM; retention and TTL; audit trails')
+      ] }
+    ]
+  });
+})();

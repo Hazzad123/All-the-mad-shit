@@ -2,8 +2,9 @@
 
 An interactive learning platform for becoming a working backend engineer. It covers the roadmap.sh **Backend**, **Software Design & Architecture** and **Software Architect** roadmaps, plus the day-to-day job: reading and breaking down tickets, what to search for, debugging, **Go**, and the **AWS** services backend teams use (DynamoDB, Cognito, Lambda, SQS and more).
 
-391 bite-sized lessons in 15 worlds, hands-on simulation labs, 12 arcade games, spaced-repetition flashcards, boss battles, cheat sheets and a glossary, plus:
+403 bite-sized lessons in 16 worlds, hands-on simulation labs, 12 arcade games, spaced-repetition flashcards, boss battles, cheat sheets and a glossary, plus:
 
+- **Project Bootcamp** (World 1, and **Bootcamp** in the menu): a focused section for joining a real project — a Go backend on AWS behind a pharmacy app. Domain language, reading architecture diagrams and design docs, your dev loop (setup, adding and changing APIs, QA and releases), event-driven features, production debugging and handling health data. It is the default path in My plan.
 - **My plan**: pick a path (the *job-ready backend path* or everything) and a finish date. It shows where you are, what's left, the hours remaining, your pace, and what to do today.
 - **Practice**: Go exercises and projects in [`../go-practice`](../go-practice) with real tests (`go test`) and reference solutions.
 - **Ticket Decoder** (Library): paste a ticket from work to see its jargon explained and the lessons that teach it. It runs entirely in the browser; nothing is sent or saved.

@@ -228,6 +228,80 @@
   };
 
   // ====================================================================
+  // Project Bootcamp: the focused section for the current project
+  // ====================================================================
+  // One-time switch: the project path becomes the learner's focus when this version first loads.
+  if (S.state && !S.state.flags['path-project']) { S.state.settings.path = 'project'; S.state.flags['path-project'] = true; S.save(); }
+
+  const BOOTCAMP_PRACTICE = ['proj-otp-signup', 'ex-03', 'ex-10', 'ex-11', 'ex-12', 'ex-13', 'proj-webhook-receiver', 'proj-job-queue'];
+  P.bootcamp = function (opts) {
+    opts = opts || {};
+    const def = (KS.paths || []).filter(function (p) { return p.id === 'project'; })[0];
+    const root = h('div.bootcamp');
+    if (!def) return root;
+    const modules = def.modules.map(function (id) { return C.moduleById[id]; }).filter(Boolean);
+    const lessons = []; modules.forEach(function (m) { m.lessons.forEach(function (l) { lessons.push(l); }); });
+    const left = lessons.filter(function (l) { return !S.isDone(l.id); });
+    const done = lessons.length - left.length; const pct = lessons.length ? done / lessons.length : 0;
+    const minsLeft = left.reduce(function (a, l) { return a + (l.mins || 8); }, 0);
+    const inProg = lessons.filter(function (l) { const x = S.peek(l.id); return x && !x.done && x.pos > 0; })[0];
+    const next = inProg || left[0];
+
+    root.appendChild(h('div.plan-hero.tone-accent',
+      U.ring(pct, opts.compact ? 84 : 112, opts.compact ? 8 : 10, h('div', h('div.goal-num', Math.round(pct * 100) + '%'), h('div.goal-of', 'bootcamp'))),
+      h('div.plan-hero-main',
+        h('h3', next ? (inProg ? 'Pick up where you left off' : done ? 'Up next' : 'Start here') : '🎉 Bootcamp complete'),
+        next ? h('p.muted', next.module.emoji + ' ' + next.module.title + ' · ' + next.title) : h('p.muted', 'Keep going with practice projects and the rest of the course.'),
+        h('div.plan-nums',
+          h('div.plan-num', h('div.plan-num-big', '📘 ' + done + ' / ' + lessons.length), h('div.plan-num-label', 'lessons done')),
+          h('div.plan-num', h('div.plan-num-big', '⏳ ' + fmtTime(minsLeft)), h('div.plan-num-label', 'of lessons left')),
+          h('div.plan-num', h('div.plan-num-big', '🧩 ' + modules.length), h('div.plan-num-label', 'modules'))),
+        next ? h('a.btn.primary', { href: '#/lesson/' + next.id, style: { marginTop: '12px' } }, inProg ? 'Resume ▸' : 'Start ▸') : null)));
+
+    if (C.path().id !== 'project') {
+      root.appendChild(h('div.panel', h('p', 'Your plan is following a different path. '),
+        h('button.btn.sm', { type: 'button', onclick: function () { S.state.settings.path = 'project'; S.save(); if (opts.redraw) opts.redraw(); } }, 'Make the bootcamp my plan')));
+    }
+
+    root.appendChild(h('div.panel', h('h3', '🗓️ How to use the bootcamp'), KS.mdEl(
+      '1. **Week 1 — speak the language.** Work through *The Domain & the Platform* and *Reading & Breaking Down Tickets*. Paste a real ticket into the **Ticket Decoder** and read the lessons it suggests.\n' +
+      '2. **Week 2 — your dev loop.** *Your Dev Loop*, then Go services and testing. Start the **otp-signup** Go project: it builds an endpoint like the ones in your tickets, step by step.\n' +
+      '3. **Week 3 — AWS and pipelines.** DynamoDB, Cognito, queues, then *Event-Driven Features & Production*. Finish with debugging and the worked tickets.\n\n' +
+      'Little and often beats marathons: one lesson plus ten minutes of flashcards a day keeps it all in your head.')));
+
+    root.appendChild(h('h2.section-title', 'The bootcamp, module by module'));
+    const list = h('div.plan-mods'); let lastWorld = null;
+    modules.forEach(function (m, i) {
+      const p = C.moduleProgress(m);
+      if (m.world !== lastWorld) { lastWorld = m.world; list.appendChild(h('div.plan-world', { style: { '--wc': m.world.color } }, m.world.emoji + ' ' + m.world.title)); }
+      const mleft = m.lessons.filter(function (l) { return !S.isDone(l.id); }).reduce(function (a, l) { return a + (l.mins || 8); }, 0);
+      const here = next && next.module === m;
+      list.appendChild(h('a.plan-mod' + (here ? '.here' : '') + (p.complete ? '.done' : ''), { href: '#/module/' + m.id, style: { '--wc': m.world.color } },
+        h('span.plan-mod-n', String(i + 1)), h('span.plan-mod-emoji', m.emoji),
+        h('span.plan-mod-main', h('span.plan-mod-title', m.title, here ? h('span.chip.accent', 'you are here') : null), U.bar(p.pct, 'wc'),
+          h('span.muted.small', p.done + ' / ' + p.total + ' lessons' + (mleft ? ' · ' + fmtTime(mleft) + ' left' : '') + (p.boss ? ' · ⚔️ boss beaten' : ''))),
+        h('span.plan-mod-state', p.complete ? (p.boss ? '✓' : '⚔️') : p.done ? Math.round(p.pct * 100) + '%' : '')));
+    });
+    root.appendChild(list);
+
+    root.appendChild(h('h2.section-title', 'Hands-on: Go practice for this project'));
+    const pr = h('div.decoder-lessons');
+    BOOTCAMP_PRACTICE.map(function (id) { return C.practiceItems().filter(function (x) { return x.id === id; })[0]; }).filter(Boolean).forEach(function (item) {
+      const prog = C.practiceProgress(item);
+      pr.appendChild(h('a.plan-item', { href: '#/practice/' + item.id }, h('span.plan-item-emoji', item.emoji),
+        h('span.plan-item-main', h('b', (prog.complete ? '✓ ' : '') + item.title), h('span.muted.small', (item.kind === 'project' ? 'Project · ' : 'Exercise · ') + prog.done + ' / ' + prog.total + ' · ~' + fmtTime(item.mins)))));
+    });
+    root.appendChild(pr);
+
+    root.appendChild(h('h2.section-title', 'Quick tools'));
+    root.appendChild(h('div.plan-extras',
+      h('a.qa', { href: '#/' + (opts.pocket ? 'lib/decoder' : 'library/decoder') }, h('div.qa-emoji', '🔍'), h('div', h('div.qa-title', 'Ticket Decoder'), h('div.qa-sub', 'Paste a work ticket: jargon explained, lessons suggested.'))),
+      h('a.qa', { href: '#/sheet/pb-landscape' }, h('div.qa-emoji', '📄'), h('div', h('div.qa-title', 'Bootcamp cheat sheets'), h('div.qa-sub', 'Domain, dev loop and pipelines on one page each.'))),
+      h('a.qa', { href: '#/plan' }, h('div.qa-emoji', '🎯'), h('div', h('div.qa-title', 'My plan'), h('div.qa-sub', 'Set a finish date and see what to do today.')))));
+    return root;
+  };
+
+  // ====================================================================
   // Ticket Decoder
   // ====================================================================
   const STATUS = {

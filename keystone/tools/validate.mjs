@@ -33,7 +33,7 @@ function run(file, quiet) {
   try { vm.runInContext(fs.readFileSync(file, 'utf8'), ctx, { filename: file }); return true; }
   catch (e) { if (!quiet) problems.push(['error', currentFile, '-', 'JavaScript error: ' + (e && e.message) + (e && e.stack ? ' @ ' + String(e.stack).split('\n').slice(0, 2).join(' ') : '')]); return false; }
 }
-for (const f of ['curriculum-1.js', 'curriculum-2.js', 'curriculum-3.js', 'curriculum-4.js', 'roadmaps.js']) run(path.join(root, 'content', f));
+for (const f of ['curriculum-0.js', 'curriculum-1.js', 'curriculum-2.js', 'curriculum-3.js', 'curriculum-4.js', 'roadmaps.js']) run(path.join(root, 'content', f));
 
 const modules = []; const metaById = {}; const moduleOf = {};
 for (const w of KS.curriculum.worlds) for (const m of w.modules) { modules.push(m); m.world = w; for (const l of m.lessons) { if (metaById[l.id]) problems.push(['error', 'curriculum', l.id, 'duplicate lesson id in curriculum']); metaById[l.id] = l; moduleOf[l.id] = m.id; } }
