@@ -58,8 +58,22 @@
       h('div.pquick-top', h('span.pquick-e', '⚡'), h('div', h('b', 'Quick session'), h('div.muted.small', 'Due cards, weak spots and fresh questions, mixed for you.'))),
       h('div.pquick-sizes', [[1, '1 min'], [3, '3 min'], [5, '5 min']].map(function (x) { return h('a.pquick-size', { href: '#/play/quick/' + x[0] }, x[1]); }))));
 
+    // the work simulator
+    const sims = KS.sims ? KS.sims.list : []; const simDone = sims.filter(function (m) { return KS.sims.best(m.id); }).length;
+    root.appendChild(h('a.pcard.psim', { href: '#/play/worksim' }, h('div.psim-top', h('span.psim-e', '🎬'), h('div', h('div.hero-k', 'Work simulator'), h('b', 'Be the engineer for 10 minutes'))),
+      h('p.muted', 'Tickets, 3am pages, code reviews, design calls. Make the decisions, write the Go, review the PR, get a scorecard.'),
+      h('div.psim-foot', h('span.muted.small', simDone + ' of ' + sims.length + ' missions done'), h('span.btn.primary', 'Start a mission ▸'))));
+
+    root.appendChild(h('h2.psec', '🕹️ Proper games'));
+    const big = function (href, emoji, title, sub) { return h('a.pbig', { href: href }, h('span.pbig-e', emoji), h('b', title), h('span.muted.small', sub)); };
+    root.appendChild(h('div.pbigs',
+      big('#/play/firewall', '🛡️', 'Firewall Frenzy', KS.arcade.hi('firewall') ? 'best ' + KS.arcade.hi('firewall') : 'block the attacks'),
+      big('#/play/autoscale', '📈', 'Autoscaler', 'survive a day of traffic'),
+      big('#/play/whack', '🔨', 'Whack-a-Bug', KS.arcade.hi('whack') ? 'best ' + KS.arcade.hi('whack') : 'smash buggy Go'),
+      big('#/play/plumber', '🔧', 'Pipeline Plumber', 'connect the AWS pipes')));
+
     // play something interactive
-    root.appendChild(h('h2.psec', '🎮 Play something'));
+    root.appendChild(h('h2.psec', '🛠️ Work skills'));
     const tile = function (href, emoji, title, sub, hot) { return h('a.ptile' + (hot ? '.hot' : ''), { href: href }, h('span.ptile-e', emoji), h('b', title), h('span.muted.small', sub)); };
     const js = KS.arcade.jargonStats ? KS.arcade.jargonStats() : { due: 0, total: 0, known: 0 };
     root.appendChild(h('div.ptiles',

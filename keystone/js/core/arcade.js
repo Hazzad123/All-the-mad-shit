@@ -4,10 +4,15 @@
   const KS = window.KS, h = KS.h, S = KS.store, C = KS.content, U = KS.ui;
   const A = (KS.arcade = {});
 
-  A.cats = [['work', '🛠️ Work skills', 'Hands-on games for the things you actually do at work.'], ['review', '🧠 Review and remember', 'Keep what you have learned from fading.'], ['quiz', '⚡ Quick-fire quizzes', 'Fast rounds from the lessons you have done.'], ['sim', '🎮 Simulations', 'Longer games to play with ideas.']];
+  A.cats = [['action', '🕹️ Proper games', 'Real arcade games, with the learning hidden inside.'], ['simulator', '🎬 Work simulator', 'Simulated work: make the calls, write the code, review the PR. Scored at the end.'], ['work', '🛠️ Work skills', 'Hands-on games for the things you actually do at work.'], ['review', '🧠 Review and remember', 'Keep what you have learned from fading.'], ['quiz', '⚡ Quick-fire quizzes', 'Fast rounds from the lessons you have done.'], ['sim', '🎮 Simulations', 'Longer games to play with ideas.']];
   A.games = [
     { id: 'speedrun', cat: 'work', emoji: '⏱️', title: 'Status Code Speedrun', blurb: 'A real situation on each card. Tap the right HTTP status code. 60 seconds, combos count.', mins: 1 },
     { id: 'request', cat: 'work', emoji: '🧩', title: 'Build the Request', blurb: 'Snap together method, path, headers and body to hit the goal — then see the curl.', mins: 4 },
+    { id: 'worksim', cat: 'simulator', emoji: '🎬', title: 'Work Simulator', blurb: 'Missions from a backend job: tickets, incidents, code reviews and design calls. Every choice is scored.', mins: 10 },
+    { id: 'firewall', cat: 'action', emoji: '🛡️', title: 'Firewall Frenzy', blurb: 'Requests rain down on your API. Tap the attacks, let real patients through. It gets faster.', mins: 3 },
+    { id: 'autoscale', cat: 'action', emoji: '📈', title: 'Autoscaler', blurb: 'Run the servers through a day of traffic. Spikes, bots, cold starts, a budget. Keep users happy.', mins: 2 },
+    { id: 'whack', cat: 'action', emoji: '🔨', title: 'Whack-a-Bug', blurb: 'Lines of Go pop up. Whack the buggy ones, leave the good ones alone. 60 seconds.', mins: 1 },
+    { id: 'plumber', cat: 'action', emoji: '🔧', title: 'Pipeline Plumber', blurb: 'Rotate the pipes to connect real AWS architectures from source to finish.', mins: 5 },
     { id: 'gocheck', cat: 'work', emoji: '🐹', title: 'Compile, Crash or Run?', blurb: 'Read a Go snippet. Will it compile, crash at runtime, or run? The classic gotchas.', mins: 4 },
     { id: 'loghunt', cat: 'work', emoji: '🪵', title: 'Log Hunter', blurb: 'Tap the slow requests, the leaked emails, the root cause. Real-looking logs.', mins: 4 },
     { id: 'awssnap', cat: 'work', emoji: '☁️', title: 'AWS Service Snap', blurb: 'A need flashes up. Name the AWS service before the clock runs out.', mins: 1 },
@@ -33,6 +38,7 @@
   A.hi = function (id) { const g = S.state.games[id]; return g ? g.hi || 0 : 0; };
   function record(id, score) { const g = S.state.games[id] || (S.state.games[id] = { hi: 0, plays: 0 }); g.plays++; const best = score > (g.hi || 0); if (best) g.hi = score; S.save(); KS.game.queueCheck(); return best; }
   A.record = record;
+  A.extra = {};   // games defined in other files: A.extra[id] = function (host, opts) { return frame }
 
   // ---------- frame ----------
   function frame(host, game, opts) {
@@ -838,6 +844,8 @@
     return fr;
   }
 
+  A._frame = frame; A._over = gameOver; A._nothing = nothing;
+
   // ---------- launcher ----------
   const QUICK = ['mcq', 'multi', 'tf', 'cloze', 'order', 'short'];
   /** Mount a game by id. opts: { compact, onExit, onDone }. Returns {destroy}. */
@@ -860,7 +868,8 @@
     function start() {
       const again = function () { opts.restart(); };
       const base = { game: game, compact: opts.compact, onExit: opts.onExit, onDone: opts.onDone, onAgain: again };
-      if (id === 'flash') current = playFlash(host, opts);
+      if (A.extra[id]) current = A.extra[id](host, opts);
+      else if (id === 'flash') current = playFlash(host, opts);
       else if (id === 'speedrun') current = playSpeedrun(host, opts);
       else if (id === 'request') current = playRequest(host, opts);
       else if (id === 'awssnap') current = playAwsSnap(host, opts);
