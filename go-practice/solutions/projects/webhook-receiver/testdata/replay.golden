@@ -1,0 +1,20 @@
+deliveries:
+  001_payment_succeeded.json -> 202
+  002_payment_failed.json -> 202
+  003_refund_created.json -> 202
+  004_duplicate_of_001.json -> 200
+  005_malformed_truncated.json -> 400
+  006_payout_paid.json -> 202
+  007_customer_updated.json -> 202
+  008_forged_refund.json -> 401
+  009_payment_succeeded.json -> 202
+processed:
+  evt_1001 payment.succeeded pay_7Hq2 25.00 GBP
+  evt_1002 payment.failed pay_9Lm4 reason=card_declined
+  evt_1003 refund.created re_3Xp1 10.00 GBP
+  evt_1009 payment.succeeded pay_4Wn6 8.75 EUR
+dead_letters:
+  evt_1006 payout.paid attempts=3 error="ledger unavailable"
+backoff_sleeps:
+  500ms
+  1s

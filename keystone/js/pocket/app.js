@@ -41,6 +41,7 @@
     root.appendChild(topBar());
     root.appendChild(head((hr < 12 ? 'Morning' : hr < 18 ? 'Afternoon' : 'Evening') + (nm ? ', ' + nm : '') + ' 👋', fresh ? 'Short bursts, big payoff. Pick something below.' : ov.done + ' of ' + ov.total + ' lessons done'));
     root.appendChild(h('div.pcard.goal', P.goalRing(78), h('div', h('div.pc-big', '🔥 ' + KS.plural(S.streak().current, 'day') + ' streak'), P.week())));
+    root.appendChild(P.planStrip());
     // quick sessions
     root.appendChild(h('h2.psec', '⏱ Got two minutes?'));
     const q = function (href, emoji, title, sub, hot) { return h('a.pq' + (hot ? '.hot' : ''), { href: href }, h('span.pq-e', emoji), h('span.pq-t', title), h('span.pq-s', sub)); };
@@ -54,6 +55,11 @@
       root.appendChild(h('h2.psec', '📘 ' + (inProg ? 'Pick up where you left off' : fresh ? 'Start here' : 'Up next')));
       root.appendChild(h('a.pcard.hero', { href: '#/lesson/' + nx.id, style: { '--wc': nx.world.color } }, h('div.hero-k', nx.world.emoji + ' ' + nx.module.title), h('h3', nx.title), h('p.muted', nx.summary), h('span.btn.primary.block', (inProg ? 'Resume' : 'Start') + ' · ' + nx.mins + ' min')));
     }
+    root.appendChild(h('h2.psec', '🧰 For work'));
+    root.appendChild(h('div.pq-grid',
+      q('#/plan', '🎯', 'My plan', 'what’s left'),
+      q('#/practice', '🐹', 'Go practice', 'exercises & projects'),
+      q('#/lib/decoder', '🔍', 'Ticket Decoder', 'explain the jargon')));
     root.appendChild(h('a.plink', { href: 'index.html?studio', onclick: function () { try { localStorage.setItem('keystone.shell', 'studio'); } catch (e) { /* ok */ } } }, U.icon('monitor', 16), 'Open the full desktop Studio'));
     return root;
   };
@@ -61,7 +67,7 @@
   V.learn = function (args) {
     const root = h('div.page'); root.appendChild(topBar());
     if (args[0] && C.moduleById[args[0]]) return moduleView(root, C.moduleById[args[0]]);
-    root.appendChild(head('Learn', 'Twelve worlds. Tap one to open its modules.'));
+    root.appendChild(head('Learn', C.worlds.length + ' worlds. Tap one to open its modules.'));
     const nx = C.nextUp();
     C.worlds.forEach(function (w) {
       const p = C.worldProgress(w);
@@ -114,12 +120,24 @@
     root.appendChild(h('h2.psec', 'Your data')); root.appendChild(h('div.pcard', P.data()));
     return root;
   };
+  V.plan = function () {
+    const root = h('div.page'); root.appendChild(h('a.pback', { href: '#/today' }, '‹ Today'));
+    root.appendChild(head('🎯 My plan', 'Where you are and what’s left.'));
+    root.appendChild(P.plan({ compact: true, pocket: true, redraw: function () { render(true); } }));
+    return root;
+  };
+  V.practice = function (args) {
+    const root = h('div.page'); root.appendChild(h('a.pback', { href: '#/today' }, '‹ Today'));
+    root.appendChild(head('🐹 Go practice', 'Real code, real tests. Do these at your computer.'));
+    root.appendChild(P.practice({ focus: args[0] || null }));
+    return root;
+  };
   V.lib = function (args) {
     const root = h('div.page'); const t = args[0] || 'glossary';
     root.appendChild(h('a.pback', { href: '#/me' }, '‹ Me'));
-    const body = ({ glossary: P.glossary, sheets: P.sheetsIndex, metaphors: P.metaphors, oneliners: P.oneLiners, notes: P.notes })[t];
+    const body = ({ glossary: P.glossary, decoder: P.decoder, sheets: P.sheetsIndex, metaphors: P.metaphors, oneliners: P.oneLiners, notes: P.notes })[t];
     if (t === 'roadmaps') { (KS.roadmaps || []).forEach(function (rm) { root.appendChild(P.roadmap(rm)); }); return root; }
-    root.appendChild(head(({ glossary: '📖 Glossary', sheets: '📄 Cheat sheets', metaphors: '🎭 Metaphor bank', oneliners: '💬 One-liners', notes: '📝 My notes' })[t] || 'Library'));
+    root.appendChild(head(({ glossary: '📖 Glossary', decoder: '🔍 Ticket Decoder', sheets: '📄 Cheat sheets', metaphors: '🎭 Metaphor bank', oneliners: '💬 One-liners', notes: '📝 My notes' })[t] || 'Library'));
     const el = (body || P.glossary)(); if (el._cleanup) cleanup = el._cleanup; root.appendChild(el);
     if (!C.allLoaded) { const off = KS.bus.on('content:all', function () { off(); if (isCur('lib')) render(true); }); const prev = cleanup; cleanup = function () { off(); if (prev) prev(); }; }
     return root;

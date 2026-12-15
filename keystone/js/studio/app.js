@@ -6,7 +6,7 @@
   C.init(); U.applyTheme(); KS.game.touchSession();
 
   const app = document.getElementById('app');
-  const NAV = [['home', 'home', 'Home'], ['journey', 'map', 'Journey'], ['labs', 'flask', 'Labs'], ['arcade', 'game', 'Arcade'], ['library', 'book', 'Library'], ['roadmaps', 'route', 'Roadmaps'], ['me', 'user', 'Profile']];
+  const NAV = [['home', 'home', 'Home'], ['plan', 'target', 'My plan'], ['journey', 'map', 'Journey'], ['practice', 'grid', 'Practice'], ['labs', 'flask', 'Labs'], ['arcade', 'game', 'Arcade'], ['library', 'book', 'Library'], ['roadmaps', 'route', 'Roadmaps'], ['me', 'user', 'Profile']];
   const NAV_OF = { module: 'journey', lab: 'labs', sheet: 'library', boss: 'arcade', lesson: 'journey' };
   let sideEl, topEl, viewEl, focusEl, cleanup = null, cur = { name: 'home', args: [] };
 
@@ -84,6 +84,7 @@
     } else hero = h('div.hero.all-done', h('div.hero-main', h('div.hero-kicker', 'Curriculum complete'), h('h2', '🎓 You finished every lesson.'), h('p', 'Keep the knowledge alive with flashcards, boss rematches and the capstones.')));
     const today = h('div.panel.today', h('h3', 'Today'), h('div.today-row', P.goalRing(96), h('div.today-main', h('div.today-streak', '🔥 ' + KS.plural(S.streak().current, 'day') + ' streak'), P.week())), P.levelBar());
     root.appendChild(h('div.home-top', hero, today));
+    root.appendChild(P.planStrip());
 
     // quick actions
     const sr = KS.srs.counts(); const dailyDone = !!S.dayTotals().d;
@@ -93,7 +94,7 @@
       qa('#/arcade/flash', '🃏', 'Review flashcards', sr.due ? sr.due + ' due now' : sr.total ? 'All caught up' : 'Unlock by finishing lessons', sr.due ? 'hot' : ''),
       qa('#/arcade/daily', '📅', 'Daily challenge', dailyDone ? 'Done for today ✓' : '5 questions · +15 bonus XP', dailyDone ? '' : 'hot'),
       rndLab ? qa('#/lab/' + rndLab.id, rndLab.emoji || '🧪', 'Lab of the day', rndLab.title) : qa('#/labs', '🧪', 'Labs', 'Hands-on simulations'),
-      qa('#/arcade', '🕹️', 'Arcade', 'Twelve quick games')));
+      qa('#/library/decoder', '🔍', 'Ticket Decoder', 'Paste a work ticket, see its jargon explained')));
 
     // worlds
     root.appendChild(h('h2.section-title', 'Your worlds'));
@@ -113,7 +114,7 @@
 
   VIEWS.journey = function (args) {
     const nx = C.nextUp(); const root = h('div.page.journey');
-    root.appendChild(pageHead('Your journey', 'Twelve worlds, ordered so each one makes the next easier. Nothing is locked — jump in wherever you like.'));
+    root.appendChild(pageHead('Your journey', C.worlds.length + ' worlds, ordered so each one makes the next easier. Nothing is locked — jump in wherever you like. Want a route? See My plan.'));
     root.appendChild(h('div.world-chips', C.worlds.map(function (w) { return h('a.world-chip', { href: '#/journey/' + w.id, style: { '--wc': w.color } }, w.emoji + ' ' + w.title); })));
     C.worlds.forEach(function (w, wi) {
       const p = C.worldProgress(w);
@@ -151,11 +152,25 @@
 
     const side = h('div.module-side');
     const labIds = []; m.lessons.forEach(function (l) { (Array.isArray(l.lab) ? l.lab : l.lab ? [l.lab] : []).forEach(function (id) { if (labIds.indexOf(id) < 0 && KS.labs.get(id)) labIds.push(id); }); });
+    const pside = P.practiceSide(m.lessons.map(function (l) { return l.id; })); if (pside) side.appendChild(pside);
     if (C.sheets[m.id]) side.appendChild(h('a.side-card', { href: '#/sheet/' + m.id }, h('div.side-card-emoji', '📄'), h('div', h('b', 'Cheat sheet'), h('div.muted.small', 'The whole module on one page.'))));
     if (labIds.length) side.appendChild(h('div.side-card.col', h('b', '🧪 Labs in this module'), labIds.map(function (id) { const lab = KS.labs.get(id); const pr = KS.labs.progress(id); return h('a.side-lab', { href: '#/lab/' + id }, h('span', (lab.emoji || '🧪') + ' ' + lab.title), h('span.muted.small', pr.done + '/' + pr.total)); })));
     const nextM = C.modules[m.index + 1], prevM = C.modules[m.index - 1];
     side.appendChild(h('div.side-card.col', h('b', 'Nearby'), prevM ? h('a.side-lab', { href: '#/module/' + prevM.id }, h('span', '← ' + prevM.title)) : null, nextM ? h('a.side-lab', { href: '#/module/' + nextM.id }, h('span', nextM.title + ' →')) : null));
     root.appendChild(h('div.module-body', list, side));
+    return root;
+  };
+
+  VIEWS.plan = function () {
+    const root = h('div.page.plan-page');
+    root.appendChild(pageHead('My plan', 'Where you are, what’s left, and what to do today to finish on time.'));
+    root.appendChild(P.plan({ redraw: function () { render(true); } }));
+    return root;
+  };
+  VIEWS.practice = function (args) {
+    const root = h('div.page.practice-page');
+    root.appendChild(pageHead('Practice', 'Go exercises and projects with real tests. The fastest way to make the lessons stick.'));
+    root.appendChild(P.practice({ focus: args[0] || null }));
     return root;
   };
 
@@ -205,9 +220,9 @@
   VIEWS.library = function (args) {
     const tab = args[0] || 'glossary'; const root = h('div.page.library');
     root.appendChild(pageHead('Library', 'Forgot what something means? Everything you have met — and everything you will — lives here.', h('button.btn', { type: 'button', onclick: function () { P.openSearch(); } }, U.icon('search', 16), 'Search everything')));
-    root.appendChild(tabs([['glossary', '📖 Glossary'], ['sheets', '📄 Cheat sheets'], ['metaphors', '🎭 Metaphor bank'], ['oneliners', '💬 One-liners'], ['notes', '📝 My notes']], tab, '#/library/'));
+    root.appendChild(tabs([['glossary', '📖 Glossary'], ['decoder', '🔍 Ticket Decoder'], ['sheets', '📄 Cheat sheets'], ['metaphors', '🎭 Metaphor bank'], ['oneliners', '💬 One-liners'], ['notes', '📝 My notes']], tab, '#/library/'));
     let body;
-    if (tab === 'sheets') body = P.sheetsIndex(); else if (tab === 'metaphors') body = P.metaphors(); else if (tab === 'oneliners') body = P.oneLiners(); else if (tab === 'notes') body = P.notes(); else body = P.glossary();
+    if (tab === 'decoder') body = P.decoder(); else if (tab === 'sheets') body = P.sheetsIndex(); else if (tab === 'metaphors') body = P.metaphors(); else if (tab === 'oneliners') body = P.oneLiners(); else if (tab === 'notes') body = P.notes(); else body = P.glossary();
     if (body._cleanup) cleanup = body._cleanup;
     root.appendChild(h('div.library-body', body));
     if (!C.allLoaded) { const off = KS.bus.on('content:all', function () { off(); if (isCur('library')) render(true); }); const prev = cleanup; cleanup = function () { off(); if (prev) prev(); }; }

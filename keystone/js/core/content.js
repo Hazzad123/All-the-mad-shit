@@ -128,11 +128,35 @@
     C.order.forEach(function (id) { if (KS.store.isDone(id)) done++; });
     return { done: done, total: C.order.length, pct: C.order.length ? done / C.order.length : 0 };
   };
-  /** The lesson to continue: most recently touched unfinished lesson, else the first not-done lesson in order. */
+  // ---------- study paths (content/practice.js) ----------
+  /** The chosen path: { id, title, emoji, blurb, modules: [module objects] }. "all" means the whole curriculum. */
+  C.path = function () {
+    const paths = KS.paths || []; const want = (KS.store.state.settings || {}).path || 'job';
+    const p = paths.filter(function (x) { return x.id === want; })[0] || paths[0];
+    if (!p || !p.modules) return { id: 'all', title: (p && p.title) || 'Everything', emoji: (p && p.emoji) || '🌍', blurb: (p && p.blurb) || '', modules: C.modules.slice() };
+    return { id: p.id, title: p.title, emoji: p.emoji, blurb: p.blurb, modules: p.modules.map(function (id) { return C.moduleById[id]; }).filter(Boolean) };
+  };
+  C.pathLessons = function () { const out = []; C.path().modules.forEach(function (m) { m.lessons.forEach(function (l) { out.push(l); }); }); return out; };
+  C.inPath = function (moduleId) { return C.path().modules.some(function (m) { return m.id === moduleId; }); };
+
+  // ---------- practice (content/practice.js) ----------
+  C.practiceItems = function () { return KS.practice || []; };
+  C.practiceProgress = function (item) {
+    const done = item.steps.filter(function (st) { return KS.store.stepDone(item.id, st.id); }).length;
+    return { done: done, total: item.steps.length, complete: done === item.steps.length, started: done > 0 };
+  };
+  /** Practice items that practise any of these lessons. */
+  C.practiceFor = function (lessonIds) { return C.practiceItems().filter(function (p) { return p.lessons.some(function (l) { return lessonIds.indexOf(l) >= 0; }); }); };
+  /** Is this item ready to try? (all its lessons in the curriculum done) */
+  C.practiceReady = function (item) { return item.lessons.every(function (l) { return !C.metaById[l] || KS.store.isDone(l); }); };
+
+  /** The lesson to continue: most recently touched unfinished lesson; else the next lesson on the chosen path;
+   *  else the lesson after the most recently completed one; else the first not-done lesson in order. */
   C.nextUp = function () {
     const L = KS.store.state.lessons; let best = null, bestT = 0;
     for (const id in L) { const l = L[id]; if (!l.done && l.pos > 0 && (l.t || 0) > bestT && C.metaById[id]) { best = id; bestT = l.t; } }
     if (best) return C.metaById[best];
+    if (C.path().id !== 'all') { const nx = C.pathLessons().filter(function (l) { return !KS.store.isDone(l.id); })[0]; if (nx) return nx; }
     // prefer continuing after the most recently completed lesson
     let last = null, lastT = 0;
     for (const id in L) { if (L[id].done && (L[id].t || L[id].done) > lastT && C.metaById[id]) { last = id; lastT = L[id].t || L[id].done; } }

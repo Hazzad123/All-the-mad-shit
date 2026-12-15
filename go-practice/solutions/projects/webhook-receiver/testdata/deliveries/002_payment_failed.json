@@ -1,0 +1,1 @@
+{"id":"evt_1002","type":"payment.failed","created":1777895460,"data":{"payment_id":"pay_9Lm4","amount":4999,"currency":"GBP","customer":"cus_ben","failure_reason":"card_declined"}}

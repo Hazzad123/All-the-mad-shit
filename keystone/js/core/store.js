@@ -13,7 +13,7 @@
       created: Date.now(),
       updated: 0,
       profile: { name: '', u: 0 },
-      settings: { theme: 'dark', sound: !KS.isTouch, haptics: true, goal: 50, motion: true, autolink: true, scope: 'learned' },
+      settings: { theme: 'dark', sound: !KS.isTouch, haptics: true, goal: 50, motion: true, autolink: true, scope: 'learned', path: 'job', planEnd: '' },
       days: {},      // { 'YYYY-MM-DD': { deviceId: { x: xp, a: activities, r: reviews, l: lessons } } }
       lessons: {},   // { lessonId: { done: ts, stars, best, pos, t: lastTouched, res: {actIdx: score}, runs } }
       acts: {},      // { 'lessonId:idx': [correct, wrong, lastTs] }
@@ -25,7 +25,8 @@
       marks: {},     // { key: { on: bool, u: ts } }
       games: {},     // { gameId: { hi, plays } }
       explain: {},   // { actKey: { t: text, r: rating, u: ts } }
-      flags: {}      // misc one-way booleans (onboarded, toured...)
+      flags: {},     // misc one-way booleans (onboarded, toured...)
+      practice: {}   // { 'itemId#stepId': ts } — Go exercises and project milestones ticked off
     };
   }
 
@@ -110,6 +111,14 @@
     S.state.marks[key] = { on: !!on, u: Date.now() }; S.save();
   };
 
+  // ---------- practice (Go exercises and projects) ----------
+  S.stepDone = function (itemId, stepId) { return !!(S.state.practice || {})[itemId + '#' + stepId]; };
+  S.setStep = function (itemId, stepId, on) {
+    const P = S.state.practice || (S.state.practice = {}); const k = itemId + '#' + stepId;
+    if (on) { if (!P[k]) P[k] = Date.now(); } else delete P[k];
+    S.save(); KS.bus.emit('practice');
+  };
+
   // ---------- import / export / merge ----------
   S.exportJSON = function () { S.saveNow(); return JSON.stringify(S.state); };
 
@@ -148,6 +157,7 @@
     out.explain = each(b.explain, function (v) { return isObj(v) ? { t: str(v.t, 5000), r: num(v.r), u: num(v.u) } : undefined; });
     out.games = each(b.games, function (v) { return isObj(v) ? pick(v, ['hi', 'plays']) : undefined; });
     out.flags = each(b.flags, function (v) { return v ? true : undefined; });
+    out.practice = each(b.practice, function (v) { return num(v) || undefined; });
     return out;
   };
 
@@ -165,7 +175,7 @@
     if (bReset < aReset) return out;
     if (bReset > aReset) {
       const f = fresh();
-      ['days', 'lessons', 'acts', 'srs', 'bosses', 'labs', 'ach', 'notes', 'marks', 'explain', 'games', 'flags'].forEach(function (k) { out[k] = f[k]; });
+      ['days', 'lessons', 'acts', 'srs', 'bosses', 'labs', 'ach', 'notes', 'marks', 'explain', 'games', 'flags', 'practice'].forEach(function (k) { out[k] = f[k]; });
       out.profile = f.profile; out.resetAt = bReset; total = null;
     }
     out.created = earliest(a.created, b.created);
@@ -211,6 +221,8 @@
       if (!x) out.games[k] = y; else { x.hi = mergeNum(x.hi, y.hi); x.plays = mergeNum(x.plays, y.plays); }
     }
     for (k in (b.flags || {})) out.flags[k] = out.flags[k] || b.flags[k];
+    if (!out.practice) out.practice = {};
+    for (k in (b.practice || {})) out.practice[k] = earliest(out.practice[k], b.practice[k]);
     return out;
   };
 

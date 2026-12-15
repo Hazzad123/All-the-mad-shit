@@ -166,3 +166,82 @@ kbd { font-family: var(--mono); font-size: .7rem; padding: 2px 6px; border-radiu
   .no-print, .side, .topbar, .crumbs, .tabbar, .toasts { display: none !important; }
   body { background: #fff; color: #000; } .sheet-sec { border-color: #bbb; background: #fff; } .shell { display: block !important; } .view { padding: 0 !important; }
 }
+
+/* ===================== My plan ===================== */
+.plan-strip { display: flex; gap: 14px; align-items: center; padding: 14px 16px; margin-top: 16px; border-radius: var(--r); background: var(--panel); border: 1px solid var(--line); color: var(--text); text-decoration: none; }
+.plan-strip:hover { border-color: var(--accent); text-decoration: none; }
+.plan-strip-emoji { font-size: 1.8rem; flex: none; }
+.plan-strip-main { flex: 1; min-width: 0; display: grid; gap: 6px; }
+.plan-strip-title { font-weight: 800; }
+.plan { display: grid; gap: 16px; }
+.plan-setup { display: grid; gap: 14px; }
+.plan-setup-row { display: flex; gap: 16px; align-items: center; justify-content: space-between; flex-wrap: wrap; }
+.plan-setup-row > div:first-child { flex: 1 1 260px; }
+.plan-setup input[type="date"] { padding: 9px 12px; border-radius: 10px; border: 1px solid var(--line-2); background: var(--panel-2); color: var(--text); min-height: 44px; }
+.plan-hero { display: flex; gap: 22px; align-items: center; padding: 20px 22px; border-radius: var(--r-lg); background: var(--panel); border: 1px solid var(--line); border-left: 5px solid var(--accent); }
+.plan-hero.tone-good { border-left-color: var(--good); } .plan-hero.tone-warn { border-left-color: var(--warn); }
+.plan-hero-main { flex: 1; min-width: 0; } .plan-hero-main h3 { margin-bottom: 4px; }
+.plan-nums { display: grid; grid-template-columns: repeat(auto-fit, minmax(130px, 1fr)); gap: 10px; margin-top: 12px; }
+.plan-num { padding: 10px 12px; border-radius: 12px; background: var(--panel-2); }
+.plan-num-big { font-weight: 850; font-size: 1.02rem; } .plan-num-label { color: var(--muted); font-size: .8rem; }
+.plan-list { list-style: none; margin: 8px 0; padding: 0; display: grid; gap: 8px; }
+.plan-item { display: flex; gap: 12px; align-items: center; padding: 10px 12px; border-radius: 12px; background: var(--panel-2); border: 1px solid var(--line); border-left: 4px solid var(--wc, var(--accent)); color: var(--text); text-decoration: none; }
+.plan-item:hover { border-color: var(--wc, var(--accent)); text-decoration: none; }
+.plan-item-emoji { font-size: 1.4rem; flex: none; } .plan-item-main { flex: 1; min-width: 0; display: grid; gap: 2px; }
+.plan-extras { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 10px; margin-top: 12px; }
+.plan-extras .qa { display: flex; gap: 12px; align-items: center; padding: 12px 14px; border-radius: var(--r); background: var(--panel-2); border: 1px solid var(--line); color: var(--text); text-decoration: none; }
+.plan-extras .qa:hover { border-color: var(--accent); text-decoration: none; } .plan-extras .qa.hot { border-color: var(--warn); }
+.plan-extras .qa-emoji { font-size: 1.5rem; } .plan-extras .qa-title { font-weight: 750; } .plan-extras .qa-sub { color: var(--muted); font-size: .82rem; }
+.plan-toggle { display: inline-flex; gap: 8px; align-items: center; font-size: .9rem; color: var(--muted); cursor: pointer; min-height: 32px; }
+.plan-mods { display: grid; gap: 6px; }
+.plan-world { margin: 12px 0 2px; font-weight: 850; font-size: .82rem; letter-spacing: .06em; text-transform: uppercase; color: var(--wc, var(--muted)); }
+.plan-mod { display: flex; gap: 12px; align-items: center; padding: 10px 12px; border-radius: 12px; background: var(--panel); border: 1px solid var(--line); color: var(--text); text-decoration: none; }
+.plan-mod:hover { border-color: var(--wc, var(--accent)); text-decoration: none; }
+.plan-mod.here { border-color: var(--accent); box-shadow: 0 0 0 2px var(--accent-soft); }
+.plan-mod.done { opacity: .72; }
+.plan-mod-n { width: 26px; text-align: center; color: var(--faint); font-weight: 800; font-size: .85rem; flex: none; }
+.plan-mod-emoji { font-size: 1.35rem; flex: none; }
+.plan-mod-main { flex: 1; min-width: 0; display: grid; gap: 4px; }
+.plan-mod-title { font-weight: 750; display: flex; gap: 8px; align-items: center; flex-wrap: wrap; }
+.plan-mod-state { font-weight: 850; color: var(--good); min-width: 34px; text-align: right; }
+.plan-after { margin-top: 8px; }
+
+/* ===================== Practice ===================== */
+.practice { display: grid; gap: 14px; }
+.practice-intro { display: grid; gap: 8px; }
+.cmd-row { display: flex; gap: 8px; align-items: center; }
+.cmd { flex: 1; min-width: 0; overflow-x: auto; white-space: nowrap; padding: 8px 10px; border-radius: 9px; background: var(--code-bg); border: 1px solid var(--line); font-family: var(--mono); font-size: .84rem; }
+.copy-btn { flex: none; min-width: 64px; }
+.practice-list { display: grid; gap: 14px; }
+.practice-card { padding: 16px 18px; border-radius: var(--r); background: var(--panel); border: 1px solid var(--line); display: grid; gap: 10px; scroll-margin-top: 80px; }
+.practice-card.done { border-color: var(--good); }
+.practice-card.focus { box-shadow: 0 0 0 3px var(--accent-soft); border-color: var(--accent); }
+.practice-head { display: flex; gap: 14px; align-items: flex-start; flex-wrap: wrap; }
+.practice-emoji { font-size: 2rem; flex: none; } .practice-main { flex: 1 1 240px; min-width: 0; } .practice-main h3 { margin-bottom: 2px; } .practice-main p { margin-bottom: 6px; }
+.practice-meta, .practice-skills, .practice-lessons { display: flex; gap: 6px; flex-wrap: wrap; align-items: center; }
+.practice-lessons a.chip { text-decoration: none; }
+.level-dots { display: inline-flex; gap: 3px; align-items: center; padding: 0 4px; } .level-dots i { width: 8px; height: 8px; border-radius: 50%; background: var(--panel-3); border: 1px solid var(--line-2); } .level-dots i.on { background: var(--accent); border-color: var(--accent); }
+.practice-steps { display: grid; gap: 8px; }
+.practice-step { padding: 10px 12px; border-radius: 11px; background: var(--panel-2); display: grid; gap: 6px; }
+.practice-step.done { opacity: .8; } .practice-step.done .practice-step-head span { text-decoration: line-through; text-decoration-color: var(--good); }
+.practice-step-head { display: flex; gap: 10px; align-items: center; font-weight: 700; cursor: pointer; min-height: 32px; }
+.practice-step-head input { width: 20px; height: 20px; accent-color: var(--good); flex: none; }
+
+/* ===================== Ticket Decoder ===================== */
+.decoder { display: grid; gap: 14px; }
+.decoder-intro { display: grid; gap: 10px; }
+.decoder-input { width: 100%; min-height: 200px; padding: 12px; border-radius: 12px; border: 1px solid var(--line-2); background: var(--code-bg); color: var(--text); font-family: var(--mono); font-size: .85rem; line-height: 1.5; resize: vertical; }
+.decoder-btns { display: flex; gap: 8px; flex-wrap: wrap; }
+.decoder-out { display: grid; gap: 14px; }
+.decoder-text { white-space: pre-wrap; word-break: break-word; font-family: var(--mono); font-size: .85rem; line-height: 1.7; padding: 12px; border-radius: 12px; background: var(--code-bg); border: 1px solid var(--line); max-height: 520px; overflow: auto; }
+mark.dec-term { background: var(--accent-soft); color: var(--text); border-bottom: 2px solid var(--accent); border-radius: 3px; padding: 0 2px; cursor: pointer; }
+mark.dec-status { background: var(--warn-soft); color: var(--text); border-bottom: 2px solid var(--warn); border-radius: 3px; padding: 0 2px; cursor: help; }
+.decoder-terms { display: grid; gap: 8px; }
+.dec-def { padding: 8px 10px; border-radius: 10px; background: var(--panel-2); line-height: 1.5; }
+.decoder-lessons { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 8px; }
+.dec-cat { display: grid; gap: 6px; padding: 10px 0; border-top: 1px solid var(--line); }
+.dec-words { display: flex; gap: 6px; flex-wrap: wrap; } .dec-words code { font-size: .8rem; }
+@media (max-width: 640px) {
+  .plan-hero { flex-direction: column; align-items: stretch; text-align: left; padding: 16px; }
+  .plan-setup-row .seg { width: 100%; } .plan-setup-row .seg button { flex: 1; }
+}

@@ -45,6 +45,7 @@
   function labGoals() { let n = 0; const L = S.state.labs; for (const k in L) n += Object.keys(L[k]).length; return n; }
   function plays(id) { const g = S.state.games[id]; return g ? g.plays || 0 : 0; }
   function allPlays() { let n = 0; for (const k in S.state.games) if (k !== 'pocket') n += S.state.games[k].plays || 0; return n; }
+  function practiceDone(kind) { return (KS.practice || []).filter(function (p) { return p.kind === kind && KS.content.practiceProgress(p).complete; }).length; }
   function worldsDone() { return KS.content.worlds.filter(function (w) { const p = KS.content.worldProgress(w); return p.total && p.done === p.total; }).length; }
 
   const ACH = [
@@ -84,6 +85,12 @@
     ['arcade-10', '🕹️', 'Arcade Regular', 'Play 10 arcade rounds', function () { return allPlays() >= 10; }],
     ['pocket-5', '🚽', 'Throne Scholar', 'Finish 5 Pocket sessions', function () { return plays('pocket') >= 5; }],
     ['pocket-50', '🚆', 'Commuter', 'Finish 50 Pocket sessions', function () { return plays('pocket') >= 50; }],
+    ['practice-1', '🐹', 'Gopher', 'Finish your first Go exercise', function () { return practiceDone('exercise') >= 1; }],
+    ['practice-5', '🛠️', 'Hands Dirty', 'Finish 5 Go exercises', function () { return practiceDone('exercise') >= 5; }],
+    ['project-1', '🚢', 'Shipped It', 'Finish a whole Go project', function () { return practiceDone('project') >= 1; }],
+    ['project-3', '🏭', 'Service Builder', 'Finish 3 Go projects', function () { return practiceDone('project') >= 3; }],
+    ['decode', '🔍', 'Codebreaker', 'Finish the “Reading & Breaking Down Tickets” module', function () { const m = KS.content.moduleById['dev-tickets']; return !!m && KS.content.moduleProgress(m).complete; }],
+    ['path-done', '🎯', 'Job Ready', 'Finish the job-ready backend path', function () { const p = (KS.paths || [])[0]; if (!p || !p.modules) return false; return p.modules.every(function (id) { const m = KS.content.moduleById[id]; return m && KS.content.moduleProgress(m).complete; }); }],
     ['tycoon', '📈', 'Hockey Stick', 'Scale to 10 million users in Startup Survival', function () { return S.flag('tycoon-won'); }],
     ['night-owl', '🦉', 'Night Owl', 'Study after 11pm', function () { return S.flag('night-owl'); }],
     ['early-bird', '🐦', 'Early Bird', 'Study before 7am', function () { return S.flag('early-bird'); }],

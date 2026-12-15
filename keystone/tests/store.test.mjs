@@ -107,3 +107,17 @@ test('another tab writing poisoned data is ignored safely', () => {
   env.fire('storage', { key: 'keystone.v1', newValue: '{"lessons":{},"days":{},"labs":{"__proto__":{"html":"x"}}}' });
   assert.equal(polluted(env), false);
 });
+
+test('practice steps are sanitised and merged (earliest tick wins)', () => {
+  const KS = boot();
+  const S = KS.store;
+  S.setStep('ex-01', 'tests', true);
+  const mine = S.state.practice['ex-01#tests'];
+  S.importJSON(file({ practice: { 'ex-01#tests': 5, 'proj-otp-signup#m1': 7, bad: 'x', ['__proto__']: 1 } }), 'merge');
+  assert.equal(S.state.practice['ex-01#tests'], 5);
+  assert.equal(S.state.practice['proj-otp-signup#m1'], 7);
+  assert.equal(S.state.practice.bad, undefined);
+  assert.ok(mine > 5);
+  S.setStep('ex-01', 'tests', false);
+  assert.equal(S.stepDone('ex-01', 'tests'), false);
+});

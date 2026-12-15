@@ -1,0 +1,1 @@
+{"id":"evt_1009","type":"payment.succeeded","created":1777895820,"data":{"payment_id":"pay_4Wn6","amount":875,"currency":"EUR","customer":"cus_cai"}}

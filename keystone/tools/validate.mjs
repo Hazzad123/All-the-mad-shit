@@ -33,7 +33,7 @@ function run(file, quiet) {
   try { vm.runInContext(fs.readFileSync(file, 'utf8'), ctx, { filename: file }); return true; }
   catch (e) { if (!quiet) problems.push(['error', currentFile, '-', 'JavaScript error: ' + (e && e.message) + (e && e.stack ? ' @ ' + String(e.stack).split('\n').slice(0, 2).join(' ') : '')]); return false; }
 }
-for (const f of ['curriculum-1.js', 'curriculum-2.js', 'curriculum-3.js', 'roadmaps.js']) run(path.join(root, 'content', f));
+for (const f of ['curriculum-1.js', 'curriculum-2.js', 'curriculum-3.js', 'curriculum-4.js', 'roadmaps.js']) run(path.join(root, 'content', f));
 
 const modules = []; const metaById = {}; const moduleOf = {};
 for (const w of KS.curriculum.worlds) for (const m of w.modules) { modules.push(m); m.world = w; for (const l of m.lessons) { if (metaById[l.id]) problems.push(['error', 'curriculum', l.id, 'duplicate lesson id in curriculum']); metaById[l.id] = l; moduleOf[l.id] = m.id; } }
@@ -370,6 +370,19 @@ for (const id of targets) {
       if (jac < 0.08) console.log(`glossary "${s}": ${first.lesson} → ${first.def.slice(0, 70)}…\n${' '.repeat(12 + s.length)}${d.lesson} → ${d.def.slice(0, 70)}…`);
     }
   }
+}
+
+// ---------- practice items and study paths (content/practice.js) ----------
+if (!wanted.length) {
+  run(path.join(root, 'content', 'practice.js'));
+  const practiceRoot = path.join(root, '..', 'go-practice');
+  for (const p of KS.practice || []) {
+    for (const l of p.lessons || []) if (!metaById[l]) err('practice', p.id, `links lesson "${l}", which is not in the curriculum`);
+    if (!Array.isArray(p.steps) || !p.steps.length) err('practice', p.id, 'needs at least one step');
+    if (!fs.existsSync(path.join(practiceRoot, p.dir))) err('practice', p.id, `folder go-practice/${p.dir} does not exist`);
+    else if (!fs.existsSync(path.join(practiceRoot, p.dir, 'README.md'))) err('practice', p.id, `go-practice/${p.dir} has no README.md`);
+  }
+  for (const pth of KS.paths || []) for (const m of pth.modules || []) if (!moduleById[m]) err('practice', 'path ' + pth.id, `includes unknown module "${m}"`);
 }
 
 // ---------- global checks ----------

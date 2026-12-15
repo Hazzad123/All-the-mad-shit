@@ -17,3 +17,12 @@ jobs:
         with:
           node-version: 22
       - run: npm run check
+      - uses: actions/setup-go@v5
+        with:
+          go-version: 'stable'
+      - name: Go practice (formatted, vets, solutions pass)
+        working-directory: go-practice
+        run: |
+          test -z "$(gofmt -l .)" || (gofmt -l . && exit 1)
+          go vet ./...
+          go test -race -count=1 ./solutions/...

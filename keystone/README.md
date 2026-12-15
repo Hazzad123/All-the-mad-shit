@@ -1,6 +1,12 @@
 # Keystone
 
-An interactive learning platform covering the roadmap.sh **Backend**, **Software Design & Architecture** and **Software Architect** roadmaps: 317 bite-sized lessons in 12 worlds, hands-on simulation labs, 12 arcade games, spaced-repetition flashcards, boss battles, cheat sheets, a glossary and a roadmap coverage map.
+An interactive learning platform for becoming a working backend engineer. It covers the roadmap.sh **Backend**, **Software Design & Architecture** and **Software Architect** roadmaps, plus the day-to-day job: reading and breaking down tickets, what to search for, debugging, **Go**, and the **AWS** services backend teams use (DynamoDB, Cognito, Lambda, SQS and more).
+
+391 bite-sized lessons in 15 worlds, hands-on simulation labs, 12 arcade games, spaced-repetition flashcards, boss battles, cheat sheets and a glossary, plus:
+
+- **My plan**: pick a path (the *job-ready backend path* or everything) and a finish date. It shows where you are, what's left, the hours remaining, your pace, and what to do today.
+- **Practice**: Go exercises and projects in [`../go-practice`](../go-practice) with real tests (`go test`) and reference solutions.
+- **Ticket Decoder** (Library): paste a ticket from work to see its jargon explained and the lessons that teach it. It runs entirely in the browser; nothing is sent or saved.
 
 It is a static website: plain HTML, CSS and JavaScript. No build step, no server code, no accounts.
 
@@ -48,10 +54,11 @@ Updates show up for visitors straight away: the offline cache is only used when 
 ```
 index.html / pocket.html     the two shells
 css/                         base (tokens + components), app (panels, games), labs, studio, pocket
-js/core/                     engine: store, markdown, content registry, activities, player, game, arcade, labkit, sync, panels
+js/core/                     engine: store, markdown, content registry, activities, player, game, arcade, labkit, sync, panels, plan (plan, practice, decoder)
 js/studio/ js/pocket/        the two shells' routing and pages
 js/labs/                     one file per interactive lab (+ manifest.js)
 content/curriculum-*.js      the course structure: worlds → modules → lessons, and which roadmap topics each covers
+content/practice.js          Go practice items (exercises/projects) and study paths for My plan
 content/roadmaps.js          every node of the three roadmaps
 content/modules/<id>.js      lesson content, a boss battle and a cheat sheet per module
 docs/                        authoring guides (CONTENT_GUIDE, LAB_GUIDE, LAB_SPECS, WRITER_BRIEF)

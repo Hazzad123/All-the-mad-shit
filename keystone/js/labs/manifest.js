@@ -20,5 +20,7 @@ KS.labFiles = [
   // Ship It + The Architect
   'k8s-lab', 'cicd-pipeline', 'kanban-sim',
   // System Design Studio
-  'startup-survival'
+  'startup-survival',
+  // On the Job + AWS
+  'ticket-lab', 'otp-flow-lab', 'dynamo-lab'
 ];
