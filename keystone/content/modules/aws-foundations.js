@@ -1092,6 +1092,176 @@ KS.lesson('aws-config-secrets', {
 });
 
 // ═══════════════════════════════════════════════════════════════════════════
+KS.lesson('aws-networking', {
+  eli5: 'A VPC is your own private network inside AWS. Most "Lambda times out connecting to X" tickets are networking: the wrong subnet, a missing route or a security group that doesn’t allow the traffic.',
+
+  cards: [
+    { kind: 'concept', title: 'The timeout that isn’t a code bug',
+      body: `A ticket lands: *"orders-api Lambda times out connecting to the orders database since we moved it into the VPC."* The code hasn’t changed. Nothing in the logs except \`dial tcp 10.0.12.40:5432: i/o timeout\`.
+
+        This is one of the most common backend tickets, and it is almost never the Go code. It is **networking**: which private network a resource lives in, which way traffic is allowed to flow, and which doors are open.
+
+        You don’t need to be a network engineer. You need five words — **VPC, subnet, route table, security group, NAT gateway** — and a routine for checking them. This lesson gives you both.` },
+
+    { kind: 'metaphor', title: 'An office building',
+      body: `Think of a **VPC** as your company’s own office building inside AWS.
+
+        **Subnets** are floors. The **public** floor has a door to the street (an **internet gateway**). **Private** floors have no street door: the database and most Lambdas live there.
+
+        **Security groups** are badge readers on each office door, with an allow-list: "people from the Lambda office may enter the database office on door 5432".
+
+        A **NAT gateway** is the post room: people on private floors can send letters *out* to the world and get replies, but nobody outside can walk *in*. A **VPC endpoint** is a private corridor straight to a supplier (S3, DynamoDB) without going outside at all.
+
+        Where the metaphor stops: buildings have one front door. A VPC can have many routes, and each subnet’s **route table** decides where its traffic goes.` },
+
+    { kind: 'diagram', title: 'A typical backend VPC',
+      body: 'The database and Lambdas live in private subnets. Outbound internet goes through a NAT gateway in a public subnet; AWS services can be reached privately through endpoints.',
+      nodes: [
+        { id: 'net', label: 'Internet', x: 0, y: 0 },
+        { id: 'igw', label: 'Internet gateway', x: 1, y: 0, tone: 'info' },
+        { id: 'nat', label: 'NAT gateway (public)', x: 1, y: 1, tone: 'warn' },
+        { id: 'lambda', label: 'Lambda (private)', x: 2, y: 2 },
+        { id: 'db', label: 'Database (private)', x: 3, y: 2, tone: 'accent' },
+        { id: 'ep', label: 'VPC endpoint', x: 2, y: 3, tone: 'good' },
+        { id: 'ddb', label: 'DynamoDB / S3', x: 3, y: 3 }
+      ],
+      edges: [
+        { from: 'net', to: 'igw' },
+        { from: 'igw', to: 'nat' },
+        { from: 'lambda', to: 'nat', label: 'outbound only' },
+        { from: 'lambda', to: 'db', label: 'port 5432' },
+        { from: 'lambda', to: 'ep', label: 'private route' },
+        { from: 'ep', to: 'ddb' }
+      ] },
+
+    { kind: 'compare', title: 'Public and private subnets',
+      body: 'The difference is one line in the route table: whether there is a route to an internet gateway.',
+      cols: ['Public subnet', 'Private subnet'],
+      rows: [
+        ['Route to the internet', 'Via an internet gateway', 'Only out, via a NAT gateway (if any)'],
+        ['Reachable from the internet', 'Yes, if it has a public IP and rules allow', 'No'],
+        ['Typical residents', 'Load balancers, NAT gateways', 'Databases, Lambdas, app servers'],
+        ['Use for patient data stores', 'Never', 'Yes']
+      ] },
+
+    { kind: 'concept', title: 'Security groups: allow-lists on each resource',
+      body: `A **security group** is a firewall attached to a resource (a database, a Lambda’s network interface, a load balancer). It lists what traffic is **allowed**; everything else is silently dropped.
+
+        - Rules name a **port** and a **source**: an IP range in CIDR notation (\`10.0.0.0/16\`) or, better, **another security group** ("anything in the lambda-sg").
+        - They are **stateful**: if a request is allowed in, its reply is allowed out automatically.
+        - Traffic that isn’t allowed doesn’t get "denied" — it just never arrives, so the caller sees a **timeout**.
+
+        The classic setup: the database’s group allows port 5432 **from the Lambda’s group**, and nothing else.` },
+
+    { kind: 'concept', title: 'Lambda in a VPC: the trade-off',
+      body: `By default a Lambda runs outside your VPC: it can reach the internet and AWS services, but not your private database.
+
+        When you **attach a Lambda to private subnets**, it can reach the database, but it **loses direct internet access**. Now calls to the email provider, a third-party API, or even AWS services can time out, unless the subnets route through a **NAT gateway**, or you add **VPC endpoints** for the AWS services you use.
+
+        So "we put the Lambda in the VPC to reach Postgres, and now the email step times out" is a networking ticket with a networking fix. Knowing this trade-off will save you hours.` },
+
+    { kind: 'steps', title: 'Debugging a networking timeout',
+      body: 'Work through these in order. Write down what you find at each step.',
+      steps: [
+        { title: 'Timeout, refused or denied?', body: '**Timeout**: traffic is being dropped (routes or security groups). **Connection refused**: it arrived but nothing is listening. **AccessDenied**: IAM, not networking.' },
+        { title: 'What, where and which port?', body: 'Note the destination (host, IP), the port, and which subnets and security groups the caller is in.' },
+        { title: 'Routes', body: 'Does the caller’s subnet route table have a path to the destination: local, NAT gateway, or a VPC endpoint?' },
+        { title: 'Security groups, both sides', body: 'Outbound allowed from the caller? Inbound allowed on the destination’s group, from the caller’s group, on that port?' },
+        { title: 'DNS and the rest', body: 'Does the name resolve to the private address? Network ACLs are rarer, but check them if all else looks right.' }
+      ] },
+
+    { kind: 'pitfall', title: '"Just open it to 0.0.0.0/0"',
+      body: `When a connection times out, someone will suggest allowing **all traffic from anywhere** (\`0.0.0.0/0\`) to "see if it works". On a database holding patient data, that is how breaches happen.
+
+        Fix the specific rule instead: the right **port**, from the right **source security group**. If you are unsure, ask the team that owns the network; many companies manage VPCs in a shared infrastructure repository with its own reviewers.
+
+        The same goes for moving a database into a public subnet to make it reachable from your laptop. Use the team’s approved access route (a bastion, Session Manager or a VPN) instead.` },
+
+    { kind: 'tip', title: 'What to search for',
+      body: `- \`aws vpc public vs private subnet route table\`
+        - \`security group reference another security group\`
+        - \`lambda in vpc no internet access nat gateway\`
+        - \`vpc endpoint dynamodb s3 gateway endpoint\`
+        - \`dial tcp i/o timeout vs connection refused\`
+
+        Read: the Amazon VPC User Guide, the Lambda guide on connecting functions to a VPC, and your company’s network diagrams in the infrastructure repository.` }
+  ],
+
+  activities: [
+    { type: 'match', after: 1, prompt: 'Match each networking word to its meaning.',
+      pairs: [['VPC', 'Your own private network inside AWS'], ['Subnet', 'A slice of the VPC’s addresses, public or private'], ['Security group', 'An allow-list of traffic for a resource'], ['NAT gateway', 'Lets private resources reach out, not be reached'], ['VPC endpoint', 'A private route to an AWS service']] },
+
+    { type: 'bucket', after: 3, prompt: 'Public or private subnet?', buckets: ['Public subnet', 'Private subnet'],
+      items: [['An internet-facing load balancer', 0], ['A NAT gateway', 0], ['A Postgres database with patient records', 1], ['A Lambda that queries that database', 1], ['An internal app server', 1]],
+      explain: 'Only things that must be reached from, or route to, the internet sit in public subnets. Data and the code that touches it stay private.' },
+
+    { type: 'tf', statement: 'Traffic blocked by a security group usually shows up as a connection timeout, not "connection refused".', answer: true,
+      explain: 'True. Security groups silently drop traffic that isn’t allowed, so the caller waits until it gives up. "Refused" means the packets arrived but nothing was listening on that port.' },
+
+    { type: 'mcq', after: 5, q: 'A Lambda was moved into private subnets to reach the database. Now its calls to the email provider’s API time out. Most likely fix?',
+      options: ['Route the subnets through a NAT gateway', 'Give the Lambda more memory', 'Raise the Lambda timeout to 15 minutes', 'Open the database to 0.0.0.0/0'],
+      answer: 0,
+      why: [null, 'Memory doesn’t create a network path.', 'A longer timeout just waits longer for packets that never arrive.', 'That exposes patient data and doesn’t fix outbound traffic.'],
+      explain: 'Private subnets have no route to the internet. A NAT gateway (or a VPC endpoint, for AWS services) gives the Lambda an outbound path again.' },
+
+    { type: 'order', prompt: 'Put the networking debugging routine in order.',
+      items: ['Is it a timeout, refused or AccessDenied?', 'Note the destination, port and the caller’s subnets', 'Check the subnet’s route table', 'Check security groups on both sides', 'Check DNS and network ACLs'],
+      explain: 'Classify the error first, then follow the path: routes, then the allow-lists, then the rarer causes.' },
+
+    { type: 'spot', prompt: 'These are the inbound rules on the database’s security group. Tap the dangerous one.',
+      code: { lang: 'text', src: `
+        Rule 1: TCP 5432 from sg-lambda-orders (orders Lambda)
+        Rule 2: TCP 5432 from sg-migrations (migration job)
+        Rule 3: TCP 5432 from 0.0.0.0/0 (added "temporarily" to debug)
+        Rule 4: TCP 5432 from sg-reporting (reporting Lambda)` },
+      lines: [3],
+      explain: '`0.0.0.0/0` means "from anywhere". On a database with patient data that is a serious exposure, and "temporary" rules have a habit of staying. Remove it and fix the specific rule.' },
+
+    { type: 'scenario', title: '"Times out since the VPC move"', intro: 'orders-api’s Lambda now times out on `dial tcp 10.0.12.40:5432: i/o timeout` after being attached to the VPC.',
+      meters: { Diagnosis: 20, Safety: 60 },
+      steps: [
+        { text: 'First move?',
+          choices: [
+            { label: 'Check the database’s security group allows 5432 from the Lambda’s group', feedback: 'Spot on: the Lambda has a new security group since the move, and the database rule probably doesn’t mention it.', score: 2, effects: { Diagnosis: 30 } },
+            { label: 'Increase the Lambda timeout', feedback: 'It will just wait longer for packets that are being dropped.', score: 0, effects: { Diagnosis: -10 } }
+          ] },
+        { text: 'The rule only allowed the old IP range. A teammate suggests 0.0.0.0/0 "for now".',
+          choices: [
+            { label: 'Add a rule allowing 5432 from the Lambda’s security group instead', feedback: 'Precise and safe: only that Lambda can connect.', score: 2, effects: { Safety: 20, Diagnosis: 20 } },
+            { label: 'Do it for an hour, then remove it', feedback: 'Exposing a patient database to the internet even briefly is a real risk, and temporary rules get forgotten.', score: 0, effects: { Safety: -40 } }
+          ] }
+      ],
+      outro: 'Timeouts after a network change are usually routes or security groups. Fix the specific rule; never open data stores to the world.' }
+  ],
+
+  flashcards: [
+    { q: 'Public vs private subnet?', a: 'A public subnet routes to an internet gateway; a private one doesn’t (it can only reach out via a NAT gateway).' },
+    { q: 'What does a security group do?', a: 'It allow-lists traffic to a resource by port and source; everything else is silently dropped.' },
+    { q: 'Timeout vs connection refused?', a: 'Timeout: traffic dropped (routes or security groups). Refused: it arrived, nothing listening.' },
+    { q: 'Why might a Lambda lose internet access?', a: 'Attaching it to private subnets with no NAT gateway or VPC endpoints.' },
+    { q: 'What does 0.0.0.0/0 mean in a rule?', a: 'Any address at all. Never allow it to a data store.' }
+  ],
+
+  glossary: [
+    { term: 'VPC', aka: ['Virtual Private Cloud'], def: 'Your own isolated private network inside AWS, where databases, Lambdas and servers can live.' },
+    { term: 'Subnet', aka: ['public subnet', 'private subnet'], def: 'A range of addresses within a VPC. Public subnets route to the internet; private ones don’t.' },
+    { term: 'Route table', def: 'Rules saying where a subnet’s traffic goes: inside the VPC, to an internet gateway, a NAT gateway or an endpoint.' },
+    { term: 'Security group', aka: ['SG'], def: 'A stateful firewall on a resource that allows listed traffic by port and source and drops everything else.' },
+    { term: 'NAT gateway', def: 'A managed service that lets resources in private subnets make outbound internet connections without being reachable from outside.' },
+    { term: 'Internet gateway', def: 'The VPC component that connects public subnets to the internet.' },
+    { term: 'VPC endpoint', def: 'A private connection from a VPC to an AWS service such as S3 or DynamoDB, without going over the internet.' },
+    { term: 'CIDR block', aka: ['CIDR'], def: 'A way of writing an IP address range, such as 10.0.0.0/16; 0.0.0.0/0 means every address.' }
+  ],
+
+  takeaways: [
+    'VPC, subnet, route table, security group, NAT gateway: five words behind most networking tickets.',
+    'Timeouts mean dropped traffic; refused means nothing listening; AccessDenied is IAM.',
+    'Lambdas in private subnets need a NAT gateway or VPC endpoints to reach the outside.',
+    'Allow traffic from specific security groups on specific ports. Never 0.0.0.0/0 to a data store.'
+  ]
+});
+
+// ═══════════════════════════════════════════════════════════════════════════
 KS.boss('aws-foundations', {
   title: 'The Gatekeeper of Account 123456789012',
   intro: 'A stern guardian blocks the way to production. It will test your ARNs, your policies, your Go SDK habits and your secrets hygiene, and it reads AccessDenied messages for fun.',

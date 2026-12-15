@@ -36,6 +36,25 @@
   // ====================================================================
   const P = (KS.player = {});
 
+  /** "What to search for" on the recap, for lessons that don't end with their own search tip card.
+   *  Built from the lesson's glossary terms and topics, with the right context word (golang, aws) added. */
+  P.searchBox = function (meta, L) {
+    if ((L.cards || []).some(function (c) { return /what to search for/i.test(c.title || ''); })) return null;
+    const ctx = ({ golang: 'golang', aws: 'aws' })[meta.world.id] || '';
+    const clean = function (t) { return String(t || '').replace(/\s*\([^)]*\)\s*/g, ' ').trim(); };
+    const qs = [];
+    (L.glossary || []).slice(0, 3).forEach(function (g) { qs.push(clean(g.term) + (ctx ? ' ' + ctx : '') + ' explained'); });
+    (meta.topicList || []).slice(0, 2).forEach(function (t) { qs.push(clean(t).split(':')[0].slice(0, 60) + (ctx ? ' ' + ctx : '') + ' example'); });
+    if (!qs.length) return null;
+    const copy = function (q, el) {
+      if (!navigator.clipboard) return;
+      navigator.clipboard.writeText(q).then(function () { el.classList.add('copied'); setTimeout(function () { el.classList.remove('copied'); }, 1200); }, function () {});
+    };
+    return h('div.recap-box.recap-search', h('h3', '🔎 What to search for'),
+      h('p.muted.small', 'Still fuzzy? Try these searches (tap to copy). Read official documentation first, then the source and examples; check dates and versions on anything else.'),
+      h('div.search-chips', qs.map(function (q) { const b = h('button.chip.search-chip', { type: 'button', title: 'Copy this search' }, q); b.addEventListener('click', function () { copy(q, b); }); return b; })));
+  };
+
   P.steps = function (meta, L) {
     const steps = [{ t: 'intro' }]; const acts = L.activities || []; const cards = L.cards || []; const byAfter = {};
     acts.forEach(function (a, i) { if (a.after != null && a.after >= 0 && a.after < cards.length) (byAfter[a.after] = byAfter[a.after] || []).push(i); });
@@ -215,6 +234,7 @@
           (L.takeaways && L.takeaways.length) ? h('div.recap-box', h('h3', '📌 Take these with you'), h('ul.recap-take', L.takeaways.map(function (t) { return h('li', { html: KS.md.inline(t) }); }))) : null,
           sum.cardsAdded ? h('div.recap-note', '🃏 ' + KS.plural(sum.cardsAdded, 'flashcard') + ' added to your review deck — they\'ll come back just before you forget them.') : null,
           (L.glossary && L.glossary.length) ? h('div.recap-terms', h('span.muted', 'New words: '), L.glossary.map(function (g) { return h('span.term', { dataset: { term: KS.slug(g.term) }, tabindex: '0', role: 'button' }, g.term); })) : null,
+          P.searchBox(meta, L),
           btns));
       }
       function reviewMistakes(list) {

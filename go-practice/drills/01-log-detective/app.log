@@ -1,0 +1,325 @@
+{"time":"2027-01-06T07:00:10Z","level":"INFO","service":"notifications","msg":"report written","request_id":"req_087743","status":200,"duration_ms":612}
+{"time":"2027-01-06T07:00:40Z","level":"ERROR","service":"notifications","msg":"conditional check failed: duplicate follow-up","request_id":"req_102670","status":409,"duration_ms":2432}
+{"time":"2027-01-06T07:01:09Z","level":"INFO","service":"customer-profile","msg":"invite sent","request_id":"req_7e805d","status":200,"duration_ms":112}
+{"time":"2027-01-06T07:01:17Z","level":"INFO","service":"notifications","msg":"processed delivery","request_id":"req_c3bb81","status":201,"duration_ms":88}
+{"time":"2027-01-06T07:01:55Z","level":"INFO","service":"customer-profile","msg":"invite sent","request_id":"req_9b6217","status":200,"duration_ms":397}
+{"time":"2027-01-06T07:02:15Z","level":"INFO","service":"notifications","msg":"processed delivery","request_id":"req_eb5bb6","status":204,"duration_ms":658}
+{"time":"2027-01-06T07:02:28Z","level":"INFO","service":"notifications","msg":"processed delivery","request_id":"req_75ec87","status":200,"duration_ms":849}
+{"time":"2027-01-06T07:02:33Z","level":"INFO","service":"medicine-followup","msg":"fetched contact details","request_id":"req_ac826a","status":201,"duration_ms":154}
+{"time":"2027-01-06T07:02:52Z","level":"INFO","service":"medicine-followup","msg":"invite sent","request_id":"req_478dcb","status":204,"duration_ms":513}
+{"time":"2027-01-06T07:03:00Z","level":"INFO","service":"customer-profile","msg":"fetched contact details","request_id":"req_1345d2","status":204,"duration_ms":265}
+{"time":"2027-01-06T07:03:38Z","level":"ERROR","service":"customer-profile","msg":"email provider timeout","request_id":"req_038a39","status":504,"duration_ms":3157}
+{"time":"2027-01-06T07:03:57Z","level":"INFO","service":"medicine-followup","msg":"report written","request_id":"req_53964b","status":200,"duration_ms":621}
+{"time":"2027-01-06T07:04:20Z","level":"INFO","service":"medicine-followup","msg":"report written","request_id":"req_f03b97","status":200,"duration_ms":95}
+{"time":"2027-01-06T07:04:54Z","level":"INFO","service":"notifications","msg":"fetched contact details","request_id":"req_244f58","status":200,"duration_ms":560}
+{"time":"2027-01-06T07:05:09Z","level":"INFO","service":"medicine-followup","msg":"response recorded","request_id":"req_9cbee3","status":200,"duration_ms":610}
+{"time":"2027-01-06T07:05:47Z","level":"INFO","service":"medicine-followup","msg":"response recorded","request_id":"req_770217","status":200,"duration_ms":534}
+{"time":"2027-01-06T07:06:05Z","level":"INFO","service":"customer-profile","msg":"invite sent","request_id":"req_8f64f7","status":200,"duration_ms":107}
+{"time":"2027-01-06T07:06:35Z","level":"INFO","service":"medicine-followup","msg":"response recorded","request_id":"req_bdde13","status":200,"duration_ms":262}
+{"time":"2027-01-06T07:06:50Z","level":"INFO","service":"customer-profile","msg":"processed delivery","request_id":"req_6e4d58","status":201,"duration_ms":835}
+{"time":"2027-01-06T07:07:28Z","level":"INFO","service":"customer-profile","msg":"invite sent","request_id":"req_310275","status":201,"duration_ms":68}
+{"time":"2027-01-06T07:07:41Z","level":"INFO","service":"customer-profile","msg":"report written","request_id":"req_c0c8e9","status":201,"duration_ms":166}
+{"time":"2027-01-06T07:07:56Z","level":"INFO","service":"medicine-followup","msg":"report written","request_id":"req_9611a1","status":204,"duration_ms":169}
+{"time":"2027-01-06T07:08:02Z","level":"INFO","service":"medicine-followup","msg":"report written","request_id":"req_25227c","status":200,"duration_ms":600}
+{"time":"2027-01-06T07:08:07Z","level":"INFO","service":"medicine-followup","msg":"invite sent","request_id":"req_2da86a","status":200,"duration_ms":476}
+{"time":"2027-01-06T07:08:30Z","level":"INFO","service":"notifications","msg":"response recorded","request_id":"req_20e326","status":200,"duration_ms":258}
+{"time":"2027-01-06T07:08:56Z","level":"ERROR","service":"notifications","msg":"invalid response value","request_id":"req_95e909","status":400,"duration_ms":1283}
+{"time":"2027-01-06T07:09:06Z","level":"INFO","service":"medicine-followup","msg":"response recorded","request_id":"req_34896a","status":204,"duration_ms":508}
+{"time":"2027-01-06T07:09:25Z","level":"INFO","service":"customer-profile","msg":"response recorded","request_id":"req_12d810","status":200,"duration_ms":767}
+{"time":"2027-01-06T07:09:56Z","level":"INFO","service":"customer-profile","msg":"invite sent","request_id":"req_d03241","status":201,"duration_ms":138}
+{"time":"2027-01-06T07:10:01Z","level":"ERROR","service":"notifications","msg":"customer profile unavailable","request_id":"req_9b1b67","status":503,"duration_ms":1864}
+{"time":"2027-01-06T07:10:13Z","level":"INFO","service":"notifications","msg":"fetched contact details","request_id":"req_755d05","status":200,"duration_ms":281}
+{"time":"2027-01-06T07:10:26Z","level":"INFO","service":"customer-profile","msg":"invite sent","request_id":"req_3c1f76","status":200,"duration_ms":32}
+{"time":"2027-01-06T07:10:41Z","level":"INFO","service":"notifications","msg":"report written","request_id":"req_ca828b","status":200,"duration_ms":36}
+{"time":"2027-01-06T07:10:51Z","level":"INFO","service":"customer-profile","msg":"response recorded","request_id":"req_85813d","status":201,"duration_ms":628}
+{"time":"2027-01-06T07:11:26Z","level":"INFO","service":"medicine-followup","msg":"report written","request_id":"req_3c681d","status":200,"duration_ms":380}
+{"time":"2027-01-06T07:11:56Z","level":"INFO","service":"notifications","msg":"fetched contact details","request_id":"req_2aa399","status":200,"duration_ms":575}
+{"time":"2027-01-06T07:12:07Z","level":"INFO","service":"notifications","msg":"response recorded","request_id":"req_6dc59c","status":200,"duration_ms":223}
+{"time":"2027-01-06T07:12:37Z","level":"ERROR","service":"notifications","msg":"email provider timeout","request_id":"req_aeee6f","status":504,"duration_ms":2311}
+{"time":"2027-01-06T07:13:01Z","level":"ERROR","service":"medicine-followup","msg":"access denied writing report","request_id":"req_279764","status":500,"duration_ms":2703}
+{"time":"2027-01-06T07:13:08Z","level":"ERROR","service":"medicine-followup","msg":"customer profile unavailable","request_id":"req_ed6cfc","status":503,"duration_ms":3275}
+{"time":"2027-01-06T07:13:17Z","level":"INFO","service":"medicine-followup","msg":"fetched contact details","request_id":"req_d75e17","status":204,"duration_ms":580}
+{"time":"2027-01-06T07:13:40Z","level":"INFO","service":"customer-profile","msg":"response recorded","request_id":"req_ede5fe","status":204,"duration_ms":504}
+{"time":"2027-01-06T07:13:58Z","level":"INFO","service":"customer-profile","msg":"report written","request_id":"req_8e2978","status":200,"duration_ms":149}
+{"time":"2027-01-06T07:14:10Z","level":"INFO","service":"customer-profile","msg":"fetched contact details","request_id":"req_7c462d","status":201,"duration_ms":71}
+{"time":"2027-01-06T07:14:26Z","level":"INFO","service":"customer-profile","msg":"fetched contact details","request_id":"req_dc0cf0","status":201,"duration_ms":559}
+{"time":"2027-01-06T07:15:03Z","level":"INFO","service":"medicine-followup","msg":"fetched contact details","request_id":"req_7f78df","status":200,"duration_ms":868}
+{"time":"2027-01-06T07:15:35Z","level":"INFO","service":"medicine-followup","msg":"invite sent","request_id":"req_40c02d","status":200,"duration_ms":274}
+{"time":"2027-01-06T07:16:02Z","level":"INFO","service":"customer-profile","msg":"fetched contact details","request_id":"req_a6eaac","status":200,"duration_ms":862}
+{"time":"2027-01-06T07:16:10Z","level":"ERROR","service":"notifications","msg":"email provider timeout","request_id":"req_f01b72","status":504,"duration_ms":1212}
+{"time":"2027-01-06T07:16:25Z","level":"INFO","service":"notifications","msg":"fetched contact details","request_id":"req_0474f3","status":200,"duration_ms":793}
+{"time":"2027-01-06T07:16:51Z","level":"INFO","service":"customer-profile","msg":"fetched contact details","request_id":"req_535930","status":201,"duration_ms":740}
+{"time":"2027-01-06T07:17:06Z","level":"INFO","service":"customer-profile","msg":"response recorded","request_id":"req_273931","status":200,"duration_ms":526}
+{"time":"2027-01-06T07:17:30Z","level":"INFO","service":"notifications","msg":"fetched contact details","request_id":"req_0df3db","status":200,"duration_ms":453}
+{"time":"2027-01-06T07:17:44Z","level":"INFO","service":"medicine-followup","msg":"processed delivery","request_id":"req_8fed8a","status":200,"duration_ms":469}
+{"time":"2027-01-06T07:18:02Z","level":"INFO","service":"medicine-followup","msg":"response recorded","request_id":"req_eca0fa","status":200,"duration_ms":356}
+{"time":"2027-01-06T07:18:22Z","level":"INFO","service":"customer-profile","msg":"invite sent","request_id":"req_80627d","status":201,"duration_ms":669}
+{"time":"2027-01-06T07:18:56Z","level":"INFO","service":"notifications","msg":"report written","request_id":"req_e0297c","status":200,"duration_ms":492}
+{"time":"2027-01-06T07:19:34Z","level":"INFO","service":"customer-profile","msg":"processed delivery","request_id":"req_bdabe8","status":200,"duration_ms":331}
+{"time":"2027-01-06T07:19:44Z","level":"INFO","service":"medicine-followup","msg":"response recorded","request_id":"req_566f89","status":200,"duration_ms":377}
+{"time":"2027-01-06T07:19:58Z","level":"INFO","service":"notifications","msg":"invite sent","request_id":"req_904811","status":201,"duration_ms":113}
+{"time":"2027-01-06T07:20:01Z","level":"INFO","service":"medicine-followup","msg":"fetched contact details","request_id":"req_9ffea5","status":200,"duration_ms":849}
+{"time":"2027-01-06T07:20:08Z","level":"INFO","service":"notifications","msg":"processed delivery","request_id":"req_cf2144","status":200,"duration_ms":129}
+{"time":"2027-01-06T07:20:46Z","level":"INFO","service":"notifications","msg":"response recorded","request_id":"req_d7cee9","status":204,"duration_ms":643}
+{"time":"2027-01-06T07:20:52Z","level":"ERROR","service":"medicine-followup","msg":"email provider timeout","request_id":"req_366825","status":504,"duration_ms":210}
+{"time":"2027-01-06T07:21:21Z","level":"INFO","service":"notifications","msg":"fetched contact details","request_id":"req_ef9179","status":200,"duration_ms":711}
+{"time":"2027-01-06T07:21:38Z","level":"INFO","service":"customer-profile","msg":"processed delivery","request_id":"req_86d374","status":200,"duration_ms":177}
+{"time":"2027-01-06T07:22:00Z","level":"INFO","service":"customer-profile","msg":"fetched contact details","request_id":"req_9e3e9c","status":201,"duration_ms":90}
+{"time":"2027-01-06T07:22:05Z","level":"INFO","service":"notifications","msg":"report written","request_id":"req_da8027","status":204,"duration_ms":29}
+{"time":"2027-01-06T07:22:25Z","level":"INFO","service":"notifications","msg":"fetched contact details","request_id":"req_15fe85","status":200,"duration_ms":489}
+{"time":"2027-01-06T07:22:50Z","level":"INFO","service":"customer-profile","msg":"response recorded","request_id":"req_daa35a","status":201,"duration_ms":841}
+{"time":"2027-01-06T07:23:28Z","level":"INFO","service":"medicine-followup","msg":"fetched contact details","request_id":"req_1e2a8a","status":204,"duration_ms":852}
+{"time":"2027-01-06T07:23:31Z","level":"INFO","service":"notifications","msg":"processed delivery","request_id":"req_ed16bf","status":200,"duration_ms":281}
+{"time":"2027-01-06T07:24:09Z","level":"INFO","service":"notifications","msg":"invite sent","request_id":"req_49ef30","status":200,"duration_ms":326}
+{"time":"2027-01-06T07:24:47Z","level":"INFO","service":"medicine-followup","msg":"invite sent","request_id":"req_0d273e","status":201,"duration_ms":741}
+{"time":"2027-01-06T07:25:08Z","level":"ERROR","service":"notifications","msg":"email provider timeout","request_id":"req_8dff7e","status":504,"duration_ms":2655}
+{"time":"2027-01-06T07:25:43Z","level":"INFO","service":"medicine-followup","msg":"response recorded","request_id":"req_428da8","status":204,"duration_ms":601}
+{"time":"2027-01-06T07:26:17Z","level":"INFO","service":"customer-profile","msg":"invite sent","request_id":"req_4efbac","status":200,"duration_ms":593}
+{"time":"2027-01-06T07:26:44Z","level":"INFO","service":"customer-profile","msg":"invite sent","request_id":"req_7d1afc","status":201,"duration_ms":45}
+{"time":"2027-01-06T07:26:55Z","level":"ERROR","service":"notifications","msg":"invalid response value","request_id":"req_a3e3e0","status":400,"duration_ms":832}
+{"time":"2027-01-06T07:27:02Z","level":"INFO","service":"notifications","msg":"fetched contact details","request_id":"req_f8ac2a","status":200,"duration_ms":649}
+{"time":"2027-01-06T07:27:36Z","level":"INFO","service":"customer-profile","msg":"processed delivery","request_id":"req_127972","status":201,"duration_ms":178}
+{"time":"2027-01-06T07:27:58Z","level":"INFO","service":"customer-profile","msg":"invite sent","request_id":"req_01a19b","status":204,"duration_ms":429}
+{"time":"2027-01-06T07:28:37Z","level":"INFO","service":"customer-profile","msg":"invite sent","request_id":"req_5552c7","status":200,"duration_ms":480}
+{"time":"2027-01-06T07:28:56Z","level":"INFO","service":"medicine-followup","msg":"response recorded","request_id":"req_e80e95","status":204,"duration_ms":314}
+{"time":"2027-01-06T07:29:26Z","level":"INFO","service":"medicine-followup","msg":"report written","request_id":"req_8e96cf","status":200,"duration_ms":596}
+{"time":"2027-01-06T07:29:47Z","level":"INFO","service":"notifications","msg":"response recorded","request_id":"req_90c801","status":200,"duration_ms":629}
+{"time":"2027-01-06T07:30:12Z","level":"INFO","service":"customer-profile","msg":"processed delivery","request_id":"req_768431","status":204,"duration_ms":381}
+{"time":"2027-01-06T07:30:23Z","level":"INFO","service":"medicine-followup","msg":"response recorded","request_id":"req_29ad56","status":204,"duration_ms":521}
+{"time":"2027-01-06T07:30:43Z","level":"INFO","service":"customer-profile","msg":"invite sent","request_id":"req_58f9a3","status":200,"duration_ms":888}
+{"time":"2027-01-06T07:31:11Z","level":"INFO","service":"customer-profile","msg":"response recorded","request_id":"req_b2c083","status":204,"duration_ms":398}
+{"time":"2027-01-06T07:31:37Z","level":"ERROR","service":"notifications","msg":"customer profile unavailable","request_id":"req_37f0a7","status":503,"duration_ms":3071}
+{"time":"2027-01-06T07:31:59Z","level":"ERROR","service":"customer-profile","msg":"email provider timeout","request_id":"req_d34119","status":504,"duration_ms":2401}
+{"time":"2027-01-06T07:32:10Z","level":"ERROR","service":"notifications","msg":"conditional check failed: duplicate follow-up","request_id":"req_cebd4d","status":409,"duration_ms":1871}
+{"time":"2027-01-06T07:32:30Z","level":"ERROR","service":"customer-profile","msg":"customer profile unavailable","request_id":"req_1b6ee7","status":503,"duration_ms":2430}
+{"time":"2027-01-06T07:32:55Z","level":"INFO","service":"medicine-followup","msg":"report written","request_id":"req_1c863e","status":200,"duration_ms":59}
+{"time":"2027-01-06T07:33:19Z","level":"INFO","service":"medicine-followup","msg":"invite sent","request_id":"req_746266","status":204,"duration_ms":10}
+{"time":"2027-01-06T07:33:39Z","level":"ERROR","service":"medicine-followup","msg":"customer profile unavailable","request_id":"req_448530","status":503,"duration_ms":1174}
+{"time":"2027-01-06T07:34:19Z","level":"INFO","service":"notifications","msg":"processed delivery","request_id":"req_a05814","status":200,"duration_ms":495}
+{"time":"2027-01-06T07:34:50Z","level":"INFO","service":"customer-profile","msg":"processed delivery","request_id":"req_b3e719","status":200,"duration_ms":498}
+{"time":"2027-01-06T07:35:18Z","level":"INFO","service":"customer-profile","msg":"processed delivery","request_id":"req_d3fe22","status":200,"duration_ms":289}
+{"time":"2027-01-06T07:35:58Z","level":"ERROR","service":"notifications","msg":"conditional check failed: duplicate follow-up","request_id":"req_ac9ed3","status":409,"duration_ms":3349}
+{"time":"2027-01-06T07:36:36Z","level":"INFO","service":"customer-profile","msg":"processed delivery","request_id":"req_6de7da","status":200,"duration_ms":445}
+{"time":"2027-01-06T07:36:59Z","level":"ERROR","service":"medicine-followup","msg":"email provider timeout","request_id":"req_8b4f22","status":504,"duration_ms":3226}
+{"time":"2027-01-06T07:37:25Z","level":"INFO","service":"notifications","msg":"fetched contact details","request_id":"req_41a3db","status":200,"duration_ms":302}
+{"time":"2027-01-06T07:37:47Z","level":"INFO","service":"medicine-followup","msg":"report written","request_id":"req_b364f7","status":200,"duration_ms":125}
+{"time":"2027-01-06T07:38:07Z","level":"INFO","service":"customer-profile","msg":"response recorded","request_id":"req_7d0805","status":200,"duration_ms":367}
+{"time":"2027-01-06T07:38:10Z","level":"INFO","service":"medicine-followup","msg":"invite sent","request_id":"req_54c240","status":201,"duration_ms":437}
+{"time":"2027-01-06T07:38:42Z","level":"ERROR","service":"medicine-followup","msg":"customer profile unavailable","request_id":"req_a5b9a2","status":503,"duration_ms":403}
+{"time":"2027-01-06T07:38:50Z","level":"ERROR","service":"customer-profile","msg":"conditional check failed: duplicate follow-up","request_id":"req_8edfed","status":409,"duration_ms":1613}
+{"time":"2027-01-06T07:39:20Z","level":"INFO","service":"customer-profile","msg":"processed delivery","request_id":"req_39f917","status":200,"duration_ms":217}
+{"time":"2027-01-06T07:39:42Z","level":"INFO","service":"medicine-followup","msg":"fetched contact details","request_id":"req_6489a3","status":200,"duration_ms":140}
+{"time":"2027-01-06T07:40:09Z","level":"INFO","service":"medicine-followup","msg":"processed delivery","request_id":"req_7b2c1d","status":200,"duration_ms":597}
+{"time":"2027-01-06T07:40:39Z","level":"ERROR","service":"customer-profile","msg":"invalid response value","request_id":"req_cd93c0","status":400,"duration_ms":2084}
+{"time":"2027-01-06T07:41:05Z","level":"ERROR","service":"notifications","msg":"invalid response value","request_id":"req_2d37dc","status":400,"duration_ms":3254}
+{"time":"2027-01-06T07:41:29Z","level":"INFO","service":"customer-profile","msg":"invite sent","request_id":"req_7a5236","status":200,"duration_ms":113}
+{"time":"2027-01-06T07:41:41Z","level":"INFO","service":"notifications","msg":"report written","request_id":"req_865425","status":204,"duration_ms":467}
+{"time":"2027-01-06T07:42:20Z","level":"INFO","service":"customer-profile","msg":"response recorded","request_id":"req_aa4e2f","status":204,"duration_ms":65}
+{"time":"2027-01-06T07:42:45Z","level":"INFO","service":"customer-profile","msg":"processed delivery","request_id":"req_29ee11","status":200,"duration_ms":637}
+{"time":"2027-01-06T07:43:20Z","level":"INFO","service":"notifications","msg":"invite sent","request_id":"req_ce1e6a","status":200,"duration_ms":469}
+{"time":"2027-01-06T07:43:29Z","level":"INFO","service":"customer-profile","msg":"report written","request_id":"req_a2517e","status":200,"duration_ms":380}
+{"time":"2027-01-06T07:43:55Z","level":"INFO","service":"medicine-followup","msg":"report written","request_id":"req_9cda1a","status":201,"duration_ms":298}
+{"time":"2027-01-06T07:44:14Z","level":"INFO","service":"notifications","msg":"fetched contact details","request_id":"req_4a24b9","status":200,"duration_ms":617}
+{"time":"2027-01-06T07:44:22Z","level":"INFO","service":"notifications","msg":"response recorded","request_id":"req_9ca42d","status":200,"duration_ms":192}
+{"time":"2027-01-06T07:44:38Z","level":"INFO","service":"medicine-followup","msg":"processed delivery","request_id":"req_af6744","status":204,"duration_ms":797}
+{"time":"2027-01-06T07:45:15Z","level":"INFO","service":"medicine-followup","msg":"report written","request_id":"req_1a4c45","status":200,"duration_ms":746}
+{"time":"2027-01-06T07:45:46Z","level":"INFO","service":"notifications","msg":"invite sent","request_id":"req_1db7e9","status":204,"duration_ms":252}
+{"time":"2027-01-06T07:46:08Z","level":"INFO","service":"customer-profile","msg":"fetched contact details","request_id":"req_f6bee9","status":200,"duration_ms":844}
+{"time":"2027-01-06T07:46:23Z","level":"INFO","service":"notifications","msg":"processed delivery","request_id":"req_481fb3","status":200,"duration_ms":93}
+{"time":"2027-01-06T07:46:36Z","level":"INFO","service":"customer-profile","msg":"processed delivery","request_id":"req_8e4d27","status":201,"duration_ms":62}
+{"time":"2027-01-06T07:47:04Z","level":"INFO","service":"medicine-followup","msg":"processed delivery","request_id":"req_b7c2b7","status":200,"duration_ms":818}
+{"time":"2027-01-06T07:47:16Z","level":"INFO","service":"customer-profile","msg":"processed delivery","request_id":"req_419f4f","status":200,"duration_ms":270}
+{"time":"2027-01-06T07:47:32Z","level":"ERROR","service":"medicine-followup","msg":"email provider timeout","request_id":"req_4d3979","status":504,"duration_ms":3451}
+{"time":"2027-01-06T07:48:04Z","level":"INFO","service":"customer-profile","msg":"report written","request_id":"req_23f074","status":200,"duration_ms":254}
+{"time":"2027-01-06T07:48:43Z","level":"INFO","service":"customer-profile","msg":"processed delivery","request_id":"req_d52b20","status":201,"duration_ms":390}
+{"time":"2027-01-06T07:49:02Z","level":"INFO","service":"notifications","msg":"response recorded","request_id":"req_0b2b73","status":200,"duration_ms":53}
+{"time":"2027-01-06T07:49:27Z","level":"INFO","service":"medicine-followup","msg":"fetched contact details","request_id":"req_a5ef54","status":200,"duration_ms":308}
+{"time":"2027-01-06T07:49:42Z","level":"INFO","service":"notifications","msg":"processed delivery","request_id":"req_161a9c","status":200,"duration_ms":300}
+{"time":"2027-01-06T07:50:07Z","level":"INFO","service":"customer-profile","msg":"fetched contact details","request_id":"req_1a83bd","status":200,"duration_ms":199}
+{"time":"2027-01-06T07:50:41Z","level":"INFO","service":"customer-profile","msg":"invite sent","request_id":"req_fb82d2","status":204,"duration_ms":308}
+{"time":"2027-01-06T07:51:04Z","level":"INFO","service":"notifications","msg":"invite sent","request_id":"req_32a99e","status":201,"duration_ms":367}
+{"time":"2027-01-06T07:51:35Z","level":"INFO","service":"notifications","msg":"response recorded","request_id":"req_1bd812","status":204,"duration_ms":828}
+{"time":"2027-01-06T07:51:48Z","level":"INFO","service":"medicine-followup","msg":"response recorded","request_id":"req_04e142","status":200,"duration_ms":400}
+{"time":"2027-01-06T07:52:27Z","level":"INFO","service":"medicine-followup","msg":"report written","request_id":"req_14ebbe","status":200,"duration_ms":415}
+{"time":"2027-01-06T07:52:50Z","level":"INFO","service":"notifications","msg":"report written","request_id":"req_87305f","status":200,"duration_ms":276}
+{"time":"2027-01-06T07:53:09Z","level":"INFO","service":"medicine-followup","msg":"fetched contact details","request_id":"req_e69f63","status":200,"duration_ms":738}
+{"time":"2027-01-06T07:53:40Z","level":"INFO","service":"medicine-followup","msg":"invite sent","request_id":"req_2ab299","status":200,"duration_ms":528}
+{"time":"2027-01-06T07:53:57Z","level":"INFO","service":"customer-profile","msg":"response recorded","request_id":"req_3647f0","status":201,"duration_ms":830}
+{"time":"2027-01-06T07:54:35Z","level":"INFO","service":"notifications","msg":"fetched contact details","request_id":"req_4229cf","status":204,"duration_ms":83}
+{"time":"2027-01-06T07:54:46Z","level":"INFO","service":"notifications","msg":"invite sent","request_id":"req_a2eeb4","status":200,"duration_ms":451}
+{"time":"2027-01-06T07:55:21Z","level":"INFO","service":"customer-profile","msg":"invite sent","request_id":"req_134955","status":200,"duration_ms":539}
+{"time":"2027-01-06T07:55:42Z","level":"INFO","service":"notifications","msg":"report written","request_id":"req_286849","status":200,"duration_ms":614}
+{"time":"2027-01-06T07:56:22Z","level":"INFO","service":"medicine-followup","msg":"report written","request_id":"req_45a102","status":200,"duration_ms":674}
+{"time":"2027-01-06T07:56:38Z","level":"INFO","service":"medicine-followup","msg":"fetched contact details","request_id":"req_d0f99f","status":200,"duration_ms":472}
+{"time":"2027-01-06T07:56:45Z","level":"INFO","service":"medicine-followup","msg":"invite sent","request_id":"req_15edfe","status":200,"duration_ms":890}
+{"time":"2027-01-06T07:57:08Z","level":"INFO","service":"medicine-followup","msg":"response recorded","request_id":"req_bc4b3a","status":201,"duration_ms":261}
+{"time":"2027-01-06T07:57:20Z","level":"INFO","service":"medicine-followup","msg":"report written","request_id":"req_319cd7","status":200,"duration_ms":202}
+{"time":"2027-01-06T07:57:33Z","level":"INFO","service":"medicine-followup","msg":"report written","request_id":"req_fef9f0","status":201,"duration_ms":254}
+{"time":"2027-01-06T07:57:49Z","level":"INFO","service":"customer-profile","msg":"processed delivery","request_id":"req_b119ff","status":201,"duration_ms":145}
+{"time":"2027-01-06T07:58:08Z","level":"INFO","service":"notifications","msg":"response recorded","request_id":"req_bcb1c1","status":204,"duration_ms":303}
+{"time":"2027-01-06T07:58:15Z","level":"INFO","service":"customer-profile","msg":"response recorded","request_id":"req_ce8343","status":204,"duration_ms":382}
+{"time":"2027-01-06T07:58:27Z","level":"INFO","service":"notifications","msg":"fetched contact details","request_id":"req_6c1114","status":204,"duration_ms":475}
+{"time":"2027-01-06T07:58:39Z","level":"INFO","service":"notifications","msg":"report written","request_id":"req_4aa5c9","status":204,"duration_ms":509}
+{"time":"2027-01-06T07:59:18Z","level":"INFO","service":"customer-profile","msg":"processed delivery","request_id":"req_9f0ba3","status":204,"duration_ms":493}
+{"time":"2027-01-06T07:59:37Z","level":"INFO","service":"notifications","msg":"report written","request_id":"req_71f5c4","status":200,"duration_ms":203}
+{"time":"2027-01-06T07:59:41Z","level":"INFO","service":"customer-profile","msg":"report written","request_id":"req_ead4d6","status":201,"duration_ms":876}
+{"time":"2027-01-06T07:59:47Z","level":"INFO","service":"medicine-followup","msg":"report written","request_id":"req_46afca","status":200,"duration_ms":567}
+{"time":"2027-01-06T08:00:12Z","level":"INFO","service":"medicine-followup","msg":"response recorded","request_id":"req_8f6789","status":200,"duration_ms":729}
+{"time":"2027-01-06T08:00:28Z","level":"INFO","service":"medicine-followup","msg":"report written","request_id":"req_fafb89","status":201,"duration_ms":412}
+{"time":"2027-01-06T08:00:53Z","level":"INFO","service":"customer-profile","msg":"fetched contact details","request_id":"req_49192b","status":200,"duration_ms":214}
+{"time":"2027-01-06T08:01:30Z","level":"INFO","service":"medicine-followup","msg":"report written","request_id":"req_884377","status":200,"duration_ms":661}
+{"time":"2027-01-06T08:01:47Z","level":"INFO","service":"notifications","msg":"processed delivery","request_id":"req_13daf3","status":204,"duration_ms":169}
+{"time":"2027-01-06T08:02:16Z","level":"ERROR","service":"notifications","msg":"customer profile unavailable","request_id":"req_ff69a9","status":503,"duration_ms":2871}
+{"time":"2027-01-06T08:02:55Z","level":"INFO","service":"customer-profile","msg":"invite sent","request_id":"req_715d51","status":200,"duration_ms":46}
+{"time":"2027-01-06T08:02:58Z","level":"INFO","service":"medicine-followup","msg":"fetched contact details","request_id":"req_93a9ef","status":200,"duration_ms":205}
+{"time":"2027-01-06T08:03:08Z","level":"INFO","service":"notifications","msg":"response recorded","request_id":"req_a5e850","status":204,"duration_ms":698}
+{"time":"2027-01-06T08:03:23Z","level":"ERROR","service":"notifications","msg":"access denied writing report","request_id":"req_5cda2c","status":500,"duration_ms":2155}
+{"time":"2027-01-06T08:03:46Z","level":"INFO","service":"customer-profile","msg":"response recorded","request_id":"req_708c7e","status":204,"duration_ms":748}
+{"time":"2027-01-06T08:04:25Z","level":"INFO","service":"customer-profile","msg":"fetched contact details","request_id":"req_08b713","status":204,"duration_ms":728}
+{"time":"2027-01-06T08:04:47Z","level":"ERROR","service":"customer-profile","msg":"customer profile unavailable","request_id":"req_39b774","status":503,"duration_ms":2681}
+{"time":"2027-01-06T08:05:13Z","level":"INFO","service":"notifications","msg":"processed delivery","request_id":"req_df672e","status":204,"duration_ms":122}
+{"time":"2027-01-06T08:05:19Z","level":"ERROR","service":"notifications","msg":"conditional check failed: duplicate follow-up","request_id":"req_645ae3","status":409,"duration_ms":572}
+{"time":"2027-01-06T08:05:54Z","level":"ERROR","service":"notifications","msg":"conditional check failed: duplicate follow-up","request_id":"req_e1e4de","status":409,"duration_ms":1462}
+{"time":"2027-01-06T08:05:58Z","level":"INFO","service":"customer-profile","msg":"processed delivery","request_id":"req_c80621","status":204,"duration_ms":69}
+{"time":"2027-01-06T08:06:05Z","level":"INFO","service":"notifications","msg":"fetched contact details","request_id":"req_f19d54","status":200,"duration_ms":399}
+{"time":"2027-01-06T08:06:36Z","level":"INFO","service":"medicine-followup","msg":"fetched contact details","request_id":"req_cc24b3","status":204,"duration_ms":138}
+{"time":"2027-01-06T08:06:53Z","level":"INFO","service":"medicine-followup","msg":"response recorded","request_id":"req_009edc","status":200,"duration_ms":290}
+{"time":"2027-01-06T08:07:08Z","level":"ERROR","service":"medicine-followup","msg":"email provider timeout","request_id":"req_31d076","status":504,"duration_ms":2648}
+{"time":"2027-01-06T08:07:14Z","level":"ERROR","service":"medicine-followup","msg":"access denied writing report","request_id":"req_71ce76","status":500,"duration_ms":1159}
+{"time":"2027-01-06T08:07:53Z","level":"INFO","service":"customer-profile","msg":"processed delivery","request_id":"req_aa7947","status":204,"duration_ms":613}
+{"time":"2027-01-06T08:08:07Z","level":"INFO","service":"notifications","msg":"invite sent","request_id":"req_df1bca","status":200,"duration_ms":393}
+{"time":"2027-01-06T08:08:21Z","level":"INFO","service":"medicine-followup","msg":"fetched contact details","request_id":"req_f7794e","status":204,"duration_ms":550}
+{"time":"2027-01-06T08:08:32Z","level":"INFO","service":"customer-profile","msg":"processed delivery","request_id":"req_c786a2","status":204,"duration_ms":749}
+{"time":"2027-01-06T08:08:47Z","level":"INFO","service":"notifications","msg":"report written","request_id":"req_18c126","status":200,"duration_ms":498}
+{"time":"2027-01-06T08:09:03Z","level":"INFO","service":"notifications","msg":"fetched contact details","request_id":"req_a90663","status":200,"duration_ms":720}
+{"time":"2027-01-06T08:09:19Z","level":"INFO","service":"notifications","msg":"response recorded","request_id":"req_c7a9ce","status":200,"duration_ms":376}
+{"time":"2027-01-06T08:09:54Z","level":"INFO","service":"customer-profile","msg":"processed delivery","request_id":"req_fe3fa6","status":204,"duration_ms":892}
+{"time":"2027-01-06T08:10:11Z","level":"INFO","service":"medicine-followup","msg":"fetched contact details","request_id":"req_408d94","status":204,"duration_ms":861}
+{"time":"2027-01-06T08:10:29Z","level":"INFO","service":"medicine-followup","msg":"response recorded","request_id":"req_fa8ffe","status":200,"duration_ms":151}
+{"time":"2027-01-06T08:11:06Z","level":"INFO","service":"medicine-followup","msg":"invite sent","request_id":"req_f51121","status":200,"duration_ms":732}
+{"time":"2027-01-06T08:11:18Z","level":"INFO","service":"notifications","msg":"processed delivery","request_id":"req_06eb1f","status":204,"duration_ms":572}
+{"time":"2027-01-06T08:11:47Z","level":"ERROR","service":"medicine-followup","msg":"email provider timeout","request_id":"req_00890d","status":504,"duration_ms":809}
+{"time":"2027-01-06T08:12:05Z","level":"INFO","service":"customer-profile","msg":"fetched contact details","request_id":"req_68b8c2","status":204,"duration_ms":257}
+{"time":"2027-01-06T08:12:22Z","level":"INFO","service":"customer-profile","msg":"processed delivery","request_id":"req_9212cc","status":200,"duration_ms":727}
+{"time":"2027-01-06T08:12:35Z","level":"ERROR","service":"medicine-followup","msg":"invalid response value","request_id":"req_2fda31","status":400,"duration_ms":2521}
+{"time":"2027-01-06T08:13:08Z","level":"ERROR","service":"customer-profile","msg":"email provider timeout","request_id":"req_812815","status":504,"duration_ms":790}
+{"time":"2027-01-06T08:13:36Z","level":"INFO","service":"customer-profile","msg":"invite sent","request_id":"req_2957ca","status":200,"duration_ms":520}
+{"time":"2027-01-06T08:14:01Z","level":"INFO","service":"notifications","msg":"report written","request_id":"req_13d72a","status":201,"duration_ms":800}
+{"time":"2027-01-06T08:14:05Z","level":"INFO","service":"medicine-followup","msg":"invite sent","request_id":"req_7f3a2c","status":202,"duration_ms":120}
+{"time":"2027-01-06T08:14:06Z","level":"INFO","service":"customer-profile","msg":"fetched contact details","request_id":"req_7f3a2c","status":200,"duration_ms":85}
+{"time":"2027-01-06T08:14:07Z","level":"ERROR","service":"notifications","msg":"email provider timeout","request_id":"req_7f3a2c","status":504,"duration_ms":3012}
+{"time":"2027-01-06T08:14:24Z","level":"INFO","service":"notifications","msg":"fetched contact details","request_id":"req_08ef7b","status":200,"duration_ms":704}
+{"time":"2027-01-06T08:15:04Z","level":"ERROR","service":"customer-profile","msg":"customer profile unavailable","request_id":"req_c29722","status":503,"duration_ms":2796}
+{"time":"2027-01-06T08:15:16Z","level":"INFO","service":"customer-profile","msg":"response recorded","request_id":"req_cab320","status":200,"duration_ms":143}
+{"time":"2027-01-06T08:15:24Z","level":"INFO","service":"medicine-followup","msg":"processed delivery","request_id":"req_5ded30","status":204,"duration_ms":620}
+{"time":"2027-01-06T08:15:47Z","level":"INFO","service":"notifications","msg":"invite sent","request_id":"req_c09dc2","status":204,"duration_ms":541}
+{"time":"2027-01-06T08:16:00Z","level":"ERROR","service":"customer-profile","msg":"email provider timeout","request_id":"req_c54898","status":504,"duration_ms":1330}
+{"time":"2027-01-06T08:16:29Z","level":"INFO","service":"notifications","msg":"report written","request_id":"req_9f2b87","status":204,"duration_ms":208}
+{"time":"2027-01-06T08:17:01Z","level":"INFO","service":"notifications","msg":"response recorded","request_id":"req_3490ca","status":201,"duration_ms":350}
+{"time":"2027-01-06T08:17:31Z","level":"INFO","service":"medicine-followup","msg":"response recorded","request_id":"req_49a6fa","status":200,"duration_ms":760}
+{"time":"2027-01-06T08:18:05Z","level":"INFO","service":"medicine-followup","msg":"invite sent","request_id":"req_7ac8cb","status":204,"duration_ms":566}
+{"time":"2027-01-06T08:18:19Z","level":"INFO","service":"customer-profile","msg":"invite sent","request_id":"req_0e6e92","status":200,"duration_ms":255}
+{"time":"2027-01-06T08:18:38Z","level":"INFO","service":"notifications","msg":"report written","request_id":"req_4dc2ef","status":201,"duration_ms":564}
+{"time":"2027-01-06T08:18:43Z","level":"INFO","service":"notifications","msg":"report written","request_id":"req_b237b5","status":201,"duration_ms":778}
+{"time":"2027-01-06T08:19:07Z","level":"INFO","service":"notifications","msg":"report written","request_id":"req_d30387","status":204,"duration_ms":712}
+{"time":"2027-01-06T08:19:46Z","level":"INFO","service":"customer-profile","msg":"fetched contact details","request_id":"req_7ebce4","status":200,"duration_ms":310}
+{"time":"2027-01-06T08:20:15Z","level":"INFO","service":"customer-profile","msg":"report written","request_id":"req_234b9a","status":201,"duration_ms":364}
+{"time":"2027-01-06T08:20:48Z","level":"INFO","service":"medicine-followup","msg":"processed delivery","request_id":"req_3eea29","status":200,"duration_ms":877}
+{"time":"2027-01-06T08:21:12Z","level":"INFO","service":"notifications","msg":"fetched contact details","request_id":"req_35755a","status":200,"duration_ms":824}
+{"time":"2027-01-06T08:21:40Z","level":"INFO","service":"customer-profile","msg":"fetched contact details","request_id":"req_55dc06","status":200,"duration_ms":729}
+{"time":"2027-01-06T08:21:56Z","level":"ERROR","service":"customer-profile","msg":"email provider timeout","request_id":"req_68235b","status":504,"duration_ms":2947}
+{"time":"2027-01-06T08:22:30Z","level":"INFO","service":"customer-profile","msg":"response recorded","request_id":"req_acc3bb","status":204,"duration_ms":612}
+{"time":"2027-01-06T08:22:38Z","level":"INFO","service":"medicine-followup","msg":"invite sent","request_id":"req_4a3793","status":204,"duration_ms":405}
+{"time":"2027-01-06T08:23:07Z","level":"ERROR","service":"notifications","msg":"email provider timeout","request_id":"req_4cd5f5","status":504,"duration_ms":966}
+{"time":"2027-01-06T08:23:30Z","level":"INFO","service":"medicine-followup","msg":"report written","request_id":"req_e1b0f4","status":204,"duration_ms":676}
+{"time":"2027-01-06T08:24:04Z","level":"INFO","service":"medicine-followup","msg":"invite sent","request_id":"req_dfdef5","status":200,"duration_ms":41}
+{"time":"2027-01-06T08:24:24Z","level":"ERROR","service":"notifications","msg":"customer profile unavailable","request_id":"req_795ef3","status":503,"duration_ms":1702}
+{"time":"2027-01-06T08:25:01Z","level":"INFO","service":"customer-profile","msg":"processed delivery","request_id":"req_1e6d37","status":201,"duration_ms":277}
+{"time":"2027-01-06T08:25:26Z","level":"INFO","service":"notifications","msg":"fetched contact details","request_id":"req_2e376b","status":200,"duration_ms":638}
+{"time":"2027-01-06T08:25:37Z","level":"INFO","service":"customer-profile","msg":"response recorded","request_id":"req_661b85","status":200,"duration_ms":594}
+{"time":"2027-01-06T08:25:57Z","level":"INFO","service":"notifications","msg":"invite sent","request_id":"req_34d184","status":200,"duration_ms":736}
+{"time":"2027-01-06T08:26:20Z","level":"INFO","service":"customer-profile","msg":"processed delivery","request_id":"req_7cf48d","status":201,"duration_ms":535}
+{"time":"2027-01-06T08:26:40Z","level":"INFO","service":"notifications","msg":"response recorded","request_id":"req_befa02","status":200,"duration_ms":822}
+{"time":"2027-01-06T08:27:17Z","level":"INFO","service":"customer-profile","msg":"response recorded","request_id":"req_c6d6f8","status":204,"duration_ms":599}
+{"time":"2027-01-06T08:27:28Z","level":"ERROR","service":"medicine-followup","msg":"invalid response value","request_id":"req_fa113e","status":400,"duration_ms":2007}
+{"time":"2027-01-06T08:28:00Z","level":"ERROR","service":"customer-profile","msg":"email provider timeout","request_id":"req_0d6495","status":504,"duration_ms":537}
+{"time":"2027-01-06T08:28:26Z","level":"ERROR","service":"notifications","msg":"email provider timeout","request_id":"req_51c97d","status":504,"duration_ms":1074}
+{"time":"2027-01-06T08:28:59Z","level":"INFO","service":"notifications","msg":"processed delivery","request_id":"req_247e00","status":201,"duration_ms":718}
+{"time":"2027-01-06T08:29:10Z","level":"INFO","service":"medicine-followup","msg":"response recorded","request_id":"req_f27c23","status":200,"duration_ms":399}
+{"time":"2027-01-06T08:29:21Z","level":"ERROR","service":"notifications","msg":"customer profile unavailable","request_id":"req_4205eb","status":503,"duration_ms":1886}
+{"time":"2027-01-06T08:29:52Z","level":"INFO","service":"customer-profile","msg":"response recorded","request_id":"req_62343c","status":200,"duration_ms":261}
+{"time":"2027-01-06T08:30:12Z","level":"INFO","service":"notifications","msg":"invite sent","request_id":"req_279096","status":201,"duration_ms":310}
+{"time":"2027-01-06T08:30:18Z","level":"INFO","service":"notifications","msg":"report written","request_id":"req_7fc37f","status":200,"duration_ms":377}
+{"time":"2027-01-06T08:30:41Z","level":"ERROR","service":"medicine-followup","msg":"email provider timeout","request_id":"req_4cdb5f","status":504,"duration_ms":1273}
+{"time":"2027-01-06T08:30:57Z","level":"INFO","service":"notifications","msg":"report written","request_id":"req_11c9dd","status":204,"duration_ms":638}
+{"time":"2027-01-06T08:31:09Z","level":"INFO","service":"notifications","msg":"report written","request_id":"req_829264","status":200,"duration_ms":325}
+{"time":"2027-01-06T08:31:39Z","level":"INFO","service":"customer-profile","msg":"processed delivery","request_id":"req_7172d3","status":200,"duration_ms":690}
+{"time":"2027-01-06T08:31:53Z","level":"INFO","service":"customer-profile","msg":"response recorded","request_id":"req_30405f","status":200,"duration_ms":388}
+{"time":"2027-01-06T08:32:04Z","level":"ERROR","service":"notifications","msg":"customer profile unavailable","request_id":"req_830ad8","status":503,"duration_ms":2561}
+{"time":"2027-01-06T08:32:11Z","level":"ERROR","service":"customer-profile","msg":"customer profile unavailable","request_id":"req_feb1f5","status":503,"duration_ms":2550}
+{"time":"2027-01-06T08:32:21Z","level":"INFO","service":"customer-profile","msg":"invite sent","request_id":"req_701071","status":200,"duration_ms":886}
+{"time":"2027-01-06T08:32:26Z","level":"INFO","service":"customer-profile","msg":"report written","request_id":"req_d7a7da","status":200,"duration_ms":130}
+{"time":"2027-01-06T08:33:01Z","level":"INFO","service":"customer-profile","msg":"response recorded","request_id":"req_1571c2","status":200,"duration_ms":96}
+{"time":"2027-01-06T08:33:39Z","level":"INFO","service":"notifications","msg":"fetched contact details","request_id":"req_e0b699","status":200,"duration_ms":613}
+{"time":"2027-01-06T08:34:13Z","level":"INFO","service":"medicine-followup","msg":"processed delivery","request_id":"req_6740d0","status":200,"duration_ms":9}
+{"time":"2027-01-06T08:34:40Z","level":"INFO","service":"medicine-followup","msg":"invite sent","request_id":"req_9367df","status":200,"duration_ms":103}
+{"time":"2027-01-06T08:34:45Z","level":"ERROR","service":"notifications","msg":"customer profile unavailable","request_id":"req_7dbe23","status":503,"duration_ms":506}
+{"time":"2027-01-06T08:35:25Z","level":"INFO","service":"customer-profile","msg":"fetched contact details","request_id":"req_1d4798","status":200,"duration_ms":333}
+{"time":"2027-01-06T08:35:56Z","level":"ERROR","service":"medicine-followup","msg":"conditional check failed: duplicate follow-up","request_id":"req_872643","status":409,"duration_ms":1486}
+{"time":"2027-01-06T08:36:25Z","level":"INFO","service":"customer-profile","msg":"processed delivery","request_id":"req_3b6e9e","status":200,"duration_ms":834}
+{"time":"2027-01-06T08:36:47Z","level":"INFO","service":"customer-profile","msg":"processed delivery","request_id":"req_16a427","status":200,"duration_ms":274}
+{"time":"2027-01-06T08:37:01Z","level":"INFO","service":"medicine-followup","msg":"invite sent","request_id":"req_0ce73e","status":200,"duration_ms":20}
+{"time":"2027-01-06T08:37:07Z","level":"INFO","service":"notifications","msg":"processed delivery","request_id":"req_746cb2","status":200,"duration_ms":74}
+{"time":"2027-01-06T08:37:22Z","level":"ERROR","service":"customer-profile","msg":"invalid response value","request_id":"req_e42a31","status":400,"duration_ms":1974}
+{"time":"2027-01-06T08:37:50Z","level":"INFO","service":"medicine-followup","msg":"response recorded","request_id":"req_f0cd5b","status":200,"duration_ms":464}
+{"time":"2027-01-06T08:38:02Z","level":"ERROR","service":"medicine-followup","msg":"email provider timeout","request_id":"req_179fdf","status":504,"duration_ms":1917}
+{"time":"2027-01-06T08:38:17Z","level":"INFO","service":"customer-profile","msg":"report written","request_id":"req_70cbff","status":200,"duration_ms":405}
+{"time":"2027-01-06T08:38:37Z","level":"INFO","service":"medicine-followup","msg":"fetched contact details","request_id":"req_50a708","status":204,"duration_ms":374}
+{"time":"2027-01-06T08:39:17Z","level":"INFO","service":"notifications","msg":"processed delivery","request_id":"req_753778","status":200,"duration_ms":597}
+{"time":"2027-01-06T08:39:44Z","level":"ERROR","service":"notifications","msg":"customer profile unavailable","request_id":"req_b557ab","status":503,"duration_ms":2525}
+{"time":"2027-01-06T08:40:23Z","level":"ERROR","service":"medicine-followup","msg":"email provider timeout","request_id":"req_46f95f","status":504,"duration_ms":1096}
+{"time":"2027-01-06T08:40:27Z","level":"ERROR","service":"notifications","msg":"customer profile unavailable","request_id":"req_f0a64a","status":503,"duration_ms":1525}
+{"time":"2027-01-06T08:40:33Z","level":"INFO","service":"customer-profile","msg":"fetched contact details","request_id":"req_0443b2","status":204,"duration_ms":111}
+{"time":"2027-01-06T08:40:57Z","level":"INFO","service":"notifications","msg":"report written","request_id":"req_9a45df","status":204,"duration_ms":813}
+{"time":"2027-01-06T08:41:22Z","level":"INFO","service":"medicine-followup","msg":"report written","request_id":"req_75c994","status":201,"duration_ms":879}
+{"time":"2027-01-06T08:42:01Z","level":"INFO","service":"medicine-followup","msg":"processed delivery","request_id":"req_15a73f","status":200,"duration_ms":363}
+{"time":"2027-01-06T08:42:24Z","level":"INFO","service":"medicine-followup","msg":"processed delivery","request_id":"req_52ae08","status":200,"duration_ms":270}
+{"time":"2027-01-06T08:42:33Z","level":"INFO","service":"customer-profile","msg":"fetched contact details","request_id":"req_01ced5","status":200,"duration_ms":567}
+{"time":"2027-01-06T08:43:00Z","level":"INFO","service":"medicine-followup","msg":"response recorded","request_id":"req_3f75e2","status":200,"duration_ms":115}
+{"time":"2027-01-06T08:43:07Z","level":"INFO","service":"customer-profile","msg":"report written","request_id":"req_a5c522","status":201,"duration_ms":729}
+{"time":"2027-01-06T08:43:11Z","level":"ERROR","service":"customer-profile","msg":"email provider timeout","request_id":"req_d5d513","status":504,"duration_ms":3055}
+{"time":"2027-01-06T08:43:49Z","level":"INFO","service":"customer-profile","msg":"fetched contact details","request_id":"req_899731","status":200,"duration_ms":63}
+{"time":"2027-01-06T08:44:15Z","level":"ERROR","service":"medicine-followup","msg":"email provider timeout","request_id":"req_0d29f6","status":504,"duration_ms":1395}
+{"time":"2027-01-06T08:44:23Z","level":"INFO","service":"notifications","msg":"report written","request_id":"req_f39cff","status":201,"duration_ms":197}
+{"time":"2027-01-06T08:44:49Z","level":"INFO","service":"customer-profile","msg":"invite sent","request_id":"req_cb5e18","status":200,"duration_ms":585}
+{"time":"2027-01-06T08:44:55Z","level":"ERROR","service":"notifications","msg":"email provider timeout","request_id":"req_432bd7","status":504,"duration_ms":2340}
+{"time":"2027-01-06T08:45:24Z","level":"ERROR","service":"notifications","msg":"conditional check failed: duplicate follow-up","request_id":"req_f7f92c","status":409,"duration_ms":2316}
+{"time":"2027-01-06T08:46:03Z","level":"ERROR","service":"medicine-followup","msg":"email provider timeout","request_id":"req_43e556","status":504,"duration_ms":2998}
+{"time":"2027-01-06T08:46:33Z","level":"INFO","service":"customer-profile","msg":"report written","request_id":"req_648a22","status":200,"duration_ms":885}
+{"time":"2027-01-06T08:46:53Z","level":"INFO","service":"medicine-followup","msg":"report written","request_id":"req_e0d3d4","status":200,"duration_ms":116}
+{"time":"2027-01-06T08:47:32Z","level":"INFO","service":"notifications","msg":"report written","request_id":"req_39bd8c","status":201,"duration_ms":46}
+{"time":"2027-01-06T08:47:46Z","level":"INFO","service":"customer-profile","msg":"processed delivery","request_id":"req_8c4c1c","status":201,"duration_ms":283}
+{"time":"2027-01-06T08:48:12Z","level":"INFO","service":"notifications","msg":"invite sent","request_id":"req_0a998f","status":200,"duration_ms":315}
+{"time":"2027-01-06T08:48:43Z","level":"INFO","service":"medicine-followup","msg":"fetched contact details","request_id":"req_a8d26e","status":201,"duration_ms":785}
+{"time":"2027-01-06T08:49:19Z","level":"INFO","service":"medicine-followup","msg":"report written","request_id":"req_b1529c","status":204,"duration_ms":37}
+{"time":"2027-01-06T08:49:33Z","level":"INFO","service":"medicine-followup","msg":"invite sent","request_id":"req_66171e","status":200,"duration_ms":385}
+{"time":"2027-01-06T08:50:05Z","level":"INFO","service":"notifications","msg":"fetched contact details","request_id":"req_c307bf","status":204,"duration_ms":572}
+{"time":"2027-01-06T08:50:30Z","level":"ERROR","service":"customer-profile","msg":"customer profile unavailable","request_id":"req_b58290","status":503,"duration_ms":3394}
+{"time":"2027-01-06T08:50:46Z","level":"ERROR","service":"notifications","msg":"invalid response value","request_id":"req_7768d0","status":400,"duration_ms":2851}
+{"time":"2027-01-06T08:51:00Z","level":"INFO","service":"customer-profile","msg":"fetched contact details","request_id":"req_07898d","status":200,"duration_ms":231}
+{"time":"2027-01-06T08:51:32Z","level":"INFO","service":"customer-profile","msg":"fetched contact details","request_id":"req_9c30b9","status":200,"duration_ms":352}
+{"time":"2027-01-06T08:51:52Z","level":"INFO","service":"notifications","msg":"processed delivery","request_id":"req_a88964","status":204,"duration_ms":421}
+{"time":"2027-01-06T08:52:15Z","level":"INFO","service":"customer-profile","msg":"processed delivery","request_id":"req_40f98d","status":204,"duration_ms":733}
+{"time":"2027-01-06T08:52:54Z","level":"INFO","service":"medicine-followup","msg":"report written","request_id":"req_6a7fb9","status":200,"duration_ms":308}
+{"time":"2027-01-06T08:53:03Z","level":"INFO","service":"medicine-followup","msg":"response recorded","request_id":"req_f485a2","status":201,"duration_ms":815}
+{"time":"2027-01-06T08:53:27Z","level":"INFO","service":"medicine-followup","msg":"report written","request_id":"req_b89e3f","status":204,"duration_ms":643}
+{"time":"2027-01-06T08:53:34Z","level":"INFO","service":"medicine-followup","msg":"invite sent","request_id":"req_f63c9d","status":200,"duration_ms":213}
+{"time":"2027-01-06T08:53:58Z","level":"INFO","service":"customer-profile","msg":"invite sent","request_id":"req_de4a52","status":200,"duration_ms":657}
+{"time":"2027-01-06T08:54:04Z","level":"INFO","service":"customer-profile","msg":"processed delivery","request_id":"req_0e8655","status":200,"duration_ms":637}
+{"time":"2027-01-06T08:54:34Z","level":"INFO","service":"medicine-followup","msg":"response recorded","request_id":"req_dcdfc0","status":200,"duration_ms":337}
+{"time":"2027-01-06T08:55:10Z","level":"ERROR","service":"customer-profile","msg":"email provider timeout","request_id":"req_60077b","status":504,"duration_ms":2611}
+{"time":"2027-01-06T08:55:32Z","level":"INFO","service":"notifications","msg":"report written","request_id":"req_52199e","status":200,"duration_ms":452}
+{"time":"2027-01-06T08:55:43Z","level":"INFO","service":"medicine-followup","msg":"invite sent","request_id":"req_afb65c","status":200,"duration_ms":759}
+{"time":"2027-01-06T08:55:47Z","level":"INFO","service":"notifications","msg":"report written","request_id":"req_53b1c8","status":200,"duration_ms":685}
+{"time":"2027-01-06T09:02:11Z","level":"INFO","service":"notifications","msg":"sending invite to ana.k@example.com","request_id":"req_leak01","status":200,"duration_ms":66}
+{"time":"2027-01-06T09:40:58Z","level":"INFO","service":"notifications","msg":"sending invite to tom.r@example.com","request_id":"req_leak02","status":200,"duration_ms":71}

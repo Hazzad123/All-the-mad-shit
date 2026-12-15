@@ -1146,7 +1146,7 @@ KS.lesson('au-oauth', {
   ],
 
   glossary: [
-    { term: 'OAuth 2.0', def: 'A standard for delegated authorization: letting an app act on a user’s behalf with limited, revocable access, without sharing their password.', like: 'A valet key.' },
+    { term: 'OAuth 2.0', aka: ['OAuth'], def: 'A standard for delegated authorization: letting an app act on a user’s behalf with limited, revocable access, without sharing their password.', like: 'A valet key.' },
     { term: 'Scope', def: 'A named slice of permission that an app requests and the user approves, such as `photos.read`.', like: 'Which doors the valet key opens.' },
     { term: 'Authorization code', def: 'A short-lived, one-time value returned after the user approves, which the app swaps for tokens.', like: 'A claim slip you exchange at the counter for the real item.' },
     { term: 'PKCE', def: 'Proof Key for Code Exchange: the app sends a hash of a secret first and reveals the secret when exchanging the code, so a stolen code is useless.', like: 'Tearing a ticket in half and matching the halves later.' },

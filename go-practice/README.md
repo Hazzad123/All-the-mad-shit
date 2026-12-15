@@ -15,6 +15,16 @@ Every exercise and project has:
 
 Run everything from this folder (`go-practice/`). You need Go 1.22 or newer; the latest version is best (`go version`).
 
+## Drills: hands-on terminal and Git practice (45–60 minutes)
+
+Each drill folder has a `README.md` with tasks and an `ANSWERS.md` to check yourself against.
+
+| Drill | What you do |
+|---|---|
+| `drills/01-log-detective` | Interrogate a morning of JSON logs with `grep`, `jq`, `sort` and `uniq`; find what failed and the personal data that leaked |
+| `drills/02-curl-jq` | Run a local orders API (`go run ./drills/02-curl-jq/server`) and drive it with `curl` and `jq` |
+| `drills/03-git-rescue` | `bash drills/03-git-rescue/setup.sh` builds a practice repo: resolve a rebase conflict, cherry-pick a hotfix, find a bug with `git bisect`, recover with `reflog` |
+
 ## Exercises: one skill each (20–60 minutes)
 
 ```bash
@@ -50,6 +60,7 @@ go test ./projects/otp-signup/...            # everything so far
 
 | Project | What you build |
 |---|---|
+| `followup-pipeline` | An event-driven pipeline like real backend work: SQS-style queue with a DLQ, idempotent processor, claim-then-send emails with one-time links, a response endpoint and a daily report |
 | `otp-signup` | Passwordless sign-up: validation, one-time codes, resend limits (429), verification with attempt limits, a signed onboarding token |
 | `url-shortener` | A URL shortener API: base62 codes, a store interface, JSON persistence, rate limiting |
 | `webhook-receiver` | Receive another company's webhooks safely: signatures, idempotency, a queue, retries, dead letters |

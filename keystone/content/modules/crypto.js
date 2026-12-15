@@ -156,7 +156,8 @@ KS.lesson('cr-hashing', {
   ],
 
   glossary: [
-    { term: 'Hash function', def: 'A function that turns data of any size into a short, fixed-size fingerprint. The same input always gives the same output, and it cannot be run backwards.', like: 'A blender: easy to use, impossible to reverse.', aka: ['digest function'] },
+    { term: 'Password hashing algorithm', aka: ['bcrypt', 'Argon2', 'scrypt'], def: 'A deliberately slow, salted hash designed for storing passwords, so stolen hashes are expensive to crack.' },
+    { term: 'Hash function', def: 'A function that turns data of any size into a short, fixed-size fingerprint. The same input always gives the same output, and it cannot be run backwards.', like: 'A blender: easy to use, impossible to reverse.', aka: ['digest function', 'hashing'] },
     { term: 'Hash', def: 'The fixed-size output of a hash function, usually written as hex characters.', like: 'A fingerprint of the data.', aka: ['digest', 'checksum'] },
     { term: 'Avalanche effect', def: 'The property that changing one tiny piece of input changes about half of the output bits.', like: 'Nudging one pebble and triggering a whole landslide.' },
     { term: 'Collision', def: 'Two different inputs that produce the same hash. A hash is "broken" when collisions can be found deliberately.', like: 'Two guests handed the same hotel room key.' },
@@ -533,6 +534,7 @@ KS.lesson('cr-encryption', {
   ],
 
   glossary: [
+    { term: 'Encryption at rest', def: 'Encrypting stored data, such as database tables, disks and S3 objects, so a stolen copy is unreadable without the key.' },
     { term: 'Encryption', def: 'Scrambling data with a key so that only someone with the right key can read it back.', like: 'A lockbox that opens only with its key.' },
     { term: 'Symmetric encryption', def: 'Encryption where the same key locks and unlocks. AES is the standard example.', like: 'One front-door key, copied for both people.', aka: ['shared-key encryption'] },
     { term: 'Public/private key pair', def: 'Two matched keys: a public one you share and a private one you keep. What one locks, only the other unlocks.', like: 'A padlock anyone can snap shut, with the only key held by you.', aka: ['asymmetric keys'] },

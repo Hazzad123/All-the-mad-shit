@@ -16,6 +16,12 @@
     steps: milestones.map(function (m, i) { return { id: 'm' + (i + 1), title: 'M' + (i + 1) + ' · ' + m, cmd: 'go test ./projects/' + slug + '/... -run M' + (i + 1) }; })
   });
 
+  const drill = (slug, title, emoji, mins, summary, skills, lessons, tasks) => ({
+    id: 'drill-' + slug, kind: 'drill', title, emoji, mins, level: 1, summary, skills, lessons,
+    dir: 'drills/' + slug, url: REPO + 'drills/' + slug,
+    steps: tasks.map(function (t, i) { return { id: 't' + (i + 1), title: t[0], cmd: t[1] }; })
+  });
+
   KS.practice = [
     ex('01', 'wordfreq', 'Word Frequency', '🔤', 30, 1, 'Count words in text and list the most common.', ['maps', 'strings', 'sorting'], ['go-slices-maps', 'go-types-structs']),
     ex('02', 'bank', 'Bank Account', '🏦', 30, 1, 'Deposits, withdrawals and transfers that never lose a penny.', ['structs', 'methods', 'sentinel errors'], ['go-pointers-methods', 'go-errors']),
@@ -33,6 +39,14 @@
 
     proj('otp-signup', 'Passwordless Sign-up Service', '✉️', 420, 'Build a sign-in-by-email-code service end to end: validation, codes, resend limits, attempt limits and a signed onboarding token.', ['HTTP API', 'security', 'rate limiting', 'JWT', 'testing from acceptance criteria'], ['wt-feature-endpoint', 'dt-acceptance', 'go-http-server', 'cog-custom-auth', 'au-jwt', 'pb-add-endpoint'],
       ['Validation', 'Start a challenge', 'Resend limit (429)', 'Verify with attempt limits', 'Onboarding token']),
+    drill('01-log-detective', 'Log Detective', '🕵️', 45, 'A morning of real-looking JSON logs from three services. Find out what went wrong using grep, jq, sort and uniq — and spot the personal data that shouldn’t be there.', ['grep', 'jq', 'pipes', 'structured logs'], ['cli-essentials', 'cli-http-json', 'pb-prod-debugging'],
+      [['Count lines and errors', "grep -c '\"level\":\"ERROR\"' app.log"], ['Find the most common errors', 'grep -o … | sort | uniq -c | sort -nr | head'], ['Errors by service and status', "jq -r 'select(.level==\"ERROR\") | .service' app.log | sort | uniq -c"], ['Count slow requests', "jq -c 'select(.duration_ms > 1000)' app.log | wc -l"], ['Follow one request across services', 'grep req_7f3a2c app.log'], ['Find leaked personal data', "grep -E '…@…\\.…' app.log"]]),
+    drill('02-curl-jq', 'curl & jq Against a Real API', '🌐', 45, 'Run a small local orders API and drive it from the terminal: status codes, headers, auth, validation errors and jq filters.', ['curl', 'jq', 'HTTP status codes', 'auth headers'], ['cli-http-json', 'pb-add-endpoint', 'http-status'],
+      [['Start the API', 'go run ./drills/02-curl-jq/server'], ['Health check with headers', 'curl -i http://localhost:8080/health'], ['Count and filter orders with jq', "curl -s localhost:8080/v1/orders | jq '.items | length'"], ['Sum delivered orders in pounds', "jq '[.items[] | select(.status==\"delivered\") | .total] | add / 100'"], ['Trigger 401, 415 and 400 on purpose', 'curl -i -X POST localhost:8080/v1/orders …'], ['Create an order and read Location', 'curl -i -X POST … -H "Authorization: Bearer $TOKEN"']]),
+    drill('03-git-rescue', 'Git Rescue Missions', '🛟', 60, 'A practice repo with a real rebase conflict, a hotfix to cherry-pick onto a release branch, a hidden bug to find with git bisect, and a "lost" commit to recover.', ['rebase', 'merge conflicts', 'cherry-pick', 'bisect', 'reflog'], ['git-team', 'pb-qa-release'],
+      [['Build the practice repo', 'bash drills/03-git-rescue/setup.sh'], ['Rebase and resolve the conflict', 'git rebase main'], ['Cherry-pick the hotfix onto the release', 'git cherry-pick hotfix/subject-typo'], ['Find the bad commit with bisect', 'git bisect run ./check.sh'], ['Revert it safely on main', 'git revert <sha>'], ['Recover lost commits with reflog', 'git reflog']]),
+    proj('followup-pipeline', 'Medicine Follow-up Pipeline', '📬', 420, 'An event-driven pipeline like real backend work: an SQS-style queue with a DLQ, an idempotent processor, a claim-then-send sender with one-time links, a response endpoint and a daily report.', ['queues and DLQs', 'idempotency', 'conditional writes', 'one-time links', 'concurrency'], ['pb-feature-anatomy', 'pb-lambda-go', 'pb-prod-debugging', 'pb-data-safety', 'aws-sqs', 'ddb-writes'],
+      ['Queue with retries and a DLQ', 'Idempotent processor', 'Claim-then-send sender', 'One-time response endpoint', 'Daily report']),
     proj('url-shortener', 'URL Shortener API', '🔗', 360, 'A small but complete JSON API with a store, persistence and rate limiting.', ['HTTP API', 'interfaces', 'persistence', 'middleware'], ['go-http-server', 'go-json', 'cap-url-shortener'],
       ['Base62 codes', 'Store with collisions', 'HTTP API', 'File persistence', 'Rate limiting']),
     proj('webhook-receiver', 'Webhook Receiver', '🪝', 420, 'Receive another company’s webhooks safely: signatures, duplicates, a queue, retries and dead letters.', ['security', 'idempotency', 'queues', 'retries'], ['wt-integration', 'aws-sqs', 'mq-guarantees', 'pb-feature-anatomy'],
@@ -45,12 +59,12 @@
 
   KS.paths = [
     { id: 'project', title: 'Current project bootcamp', emoji: '🚀',
-      blurb: 'Your immediate focus: the Project Bootcamp first, then the job, Go and AWS modules your project uses most — tickets, Go services and tests, DynamoDB, Cognito, queues, debugging and worked tickets. About ten hours of lessons.',
-      modules: ['pb-landscape', 'dev-tickets', 'pb-dev-loop', 'go-services', 'go-testing', 'aws-compute-storage', 'aws-dynamodb', 'aws-cognito',
+      blurb: 'Your immediate focus: the Project Bootcamp first, then the job, Go and AWS modules your project uses most — tickets, Go services and tests, DynamoDB, Cognito, queues, debugging and worked tickets. About thirteen hours of lessons, plus hands-on drills and Go projects.',
+      modules: ['pb-landscape', 'dev-tickets', 'pb-dev-loop', 'dev-tools', 'go-services', 'go-testing', 'aws-foundations', 'aws-compute-storage', 'aws-dynamodb', 'aws-cognito',
         'aws-messaging', 'pb-pipelines', 'dev-debugging', 'dev-walkthrough', 'go-interfaces-errors', 'go-concurrency'] },
     { id: 'job', title: 'Job-ready backend path', emoji: '🎯',
       blurb: 'The shortest route to understanding your tickets: how to work, Go, the AWS services backend teams use, and the foundations behind them. About a third of the course, in the order that makes each step easier.',
-      modules: ['dev-tickets', 'dev-research', 'http', 'api-design', 'go-core', 'go-interfaces-errors', 'go-testing', 'dev-debugging',
+      modules: ['dev-tickets', 'dev-research', 'dev-tools', 'http', 'api-design', 'go-core', 'go-interfaces-errors', 'go-testing', 'dev-debugging',
         'go-services', 'authn', 'crypto', 'go-concurrency', 'aws-foundations', 'aws-compute-storage', 'aws-dynamodb', 'aws-cognito', 'aws-messaging',
         'relational', 'dev-codebase', 'dev-walkthrough', 'resilience', 'observability', 'dev-teamwork', 'go-tooling'] },
     { id: 'all', title: 'Everything', emoji: '🌍', blurb: 'Every world, in curriculum order: from how the internet works to software architecture, then the job, Go and AWS.', modules: null }

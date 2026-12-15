@@ -274,7 +274,7 @@ KS.lesson('aws-lambda', {
   ],
 
   glossary: [
-    { term: 'AWS Lambda', def: 'AWS’s service that runs your function in response to events, scaling automatically and billing per request and duration.', like: 'An on-call chef who arrives only when an order comes in.', aka: ['Lambda function'] },
+    { term: 'AWS Lambda', def: 'AWS’s service that runs your function in response to events, scaling automatically and billing per request and duration.', like: 'An on-call chef who arrives only when an order comes in.', aka: ['Lambda function', 'Lambda'] },
     { term: 'Lambda handler', def: 'The function Lambda calls for each event. In Go, it is passed to lambda.Start and takes a context and an event.', like: 'The chef’s recipe for one order.', aka: ['lambda.Start', 'aws-lambda-go'] },
     { term: 'Execution environment', def: 'The isolated, temporary runtime Lambda creates to run your function. It handles one event at a time and may be reused while warm.', like: 'A chef’s station, set up for the shift.', aka: ['warm start', 'Lambda instance'] },
     { term: 'Init phase', def: 'The part of a Lambda cold start where your code’s setup (in Go, main before lambda.Start) runs once per environment.', like: 'The chef lighting the stove before the first order.', aka: ['init code', 'INIT'] },

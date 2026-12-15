@@ -1147,7 +1147,7 @@ KS.lesson('sd-distributed-tx', {
     { term: 'Two-phase commit', def: 'A protocol where a coordinator asks all participants to prepare, then tells them to commit if all agree. Strong, but can block when the coordinator fails.', aka: ['2PC'], like: 'Asking everyone "are you in?" before telling them all "go".' },
     { term: 'Saga', def: 'A long job split into local transactions, each with a compensating action to undo it if a later step fails.', like: 'Booking a trip step by step and cancelling bookings if something falls through.' },
     { term: 'Compensating action', def: 'A new action that reverses the effect of an earlier step, such as a refund after a charge.' },
-    { term: 'Outbox pattern', def: 'Saving an event to an outbox table in the same transaction as the data change, then publishing it with a separate relay. Prevents lost events.', like: 'Putting the letter in the out-tray on your desk, so the postman picks it up even if you go home sick.' }
+    { term: 'Outbox pattern', aka: ['outbox'], def: 'Saving an event to an outbox table in the same transaction as the data change, then publishing it with a separate relay. Prevents lost events.', like: 'Putting the letter in the out-tray on your desk, so the postman picks it up even if you go home sick.' }
   ],
 
   takeaways: [

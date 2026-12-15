@@ -743,6 +743,8 @@ KS.lesson('pb-data-safety', {
   ],
 
   glossary: [
+    { term: 'UK GDPR', aka: ['GDPR', 'data protection law'], def: 'The UK’s main data protection law, with the Data Protection Act 2018: rules on collecting, using and protecting personal data.' },
+    { term: 'Personally identifiable information', aka: ['PII', 'personal data'], def: 'Information that identifies a person directly or indirectly, such as a name, email address or patient ID linked to them.' },
     { term: 'Data minimisation', def: 'Collecting, passing and keeping only the personal data a feature actually needs.' },
     { term: 'Least privilege', def: 'Giving each identity, such as a Lambda’s role, only the permissions it needs and nothing more.' },
     { term: 'crypto/rand', def: 'Go’s package for cryptographically secure random numbers, used for tokens, codes and keys.' },

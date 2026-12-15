@@ -245,3 +245,10 @@ mark.dec-status { background: var(--warn-soft); color: var(--text); border-botto
   .plan-hero { flex-direction: column; align-items: stretch; text-align: left; padding: 16px; }
   .plan-setup-row .seg { width: 100%; } .plan-setup-row .seg button { flex: 1; }
 }
+
+/* "What to search for" on the lesson recap */
+.recap-search .search-chips { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 8px; }
+.search-chip { font-family: var(--mono); font-size: .8rem; cursor: pointer; border: 1px solid var(--line-2); background: var(--panel-2); color: var(--text); min-height: 32px; }
+.search-chip:hover { border-color: var(--accent); }
+.search-chip.copied { border-color: var(--good); background: var(--good-soft); }
+.search-chip.copied::after { content: " ✓ copied"; color: var(--good); }

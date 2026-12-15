@@ -47,9 +47,20 @@
     (data.glossary || []).forEach(function (g) {
       if (!g || !g.term) return;
       const slug = KS.slug(g.term);
-      if (C.glossary[slug]) { if (C.glossary[slug].lessons.indexOf(id) < 0) C.glossary[slug].lessons.push(id); if (!C.glossary[slug].like && g.like) C.glossary[slug].like = g.like; return; }
-      C.glossary[slug] = { slug: slug, term: g.term, def: g.def, like: g.like || '', lessons: [id] };
-      (g.aka || []).forEach(function (a) { const s = KS.slug(a); if (!C.glossary[s]) C.alias[s] = slug; });
+      let entry = C.glossary[slug];
+      if (entry) {
+        if (entry.lessons.indexOf(id) < 0) entry.lessons.push(id);
+        if (!entry.like && g.like) entry.like = g.like;
+      } else {
+        entry = C.glossary[slug] = { slug: slug, term: g.term, def: g.def, like: g.like || '', lessons: [id], aka: [] };
+      }
+      // Aliases (abbreviations, other spellings) from every lesson that defines the term, not just the first,
+      // kept on the entry so search and the Ticket Decoder can match them too.
+      (g.aka || []).forEach(function (a) {
+        const s = KS.slug(a);
+        if (entry.aka.indexOf(a) < 0) entry.aka.push(a);
+        if (!C.glossary[s] && !C.alias[s]) C.alias[s] = slug;
+      });
       glossDirty = true;
     });
   };

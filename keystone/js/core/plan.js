@@ -120,7 +120,7 @@
     const extras = h('div.plan-extras');
     if (due) extras.appendChild(h('a.qa.hot', { href: '#/' + (opts.pocket ? 'play' : 'arcade') + '/flash' }, h('div.qa-emoji', '🃏'), h('div', h('div.qa-title', due + ' flashcards due'), h('div.qa-sub', 'Ten minutes keeps it all in your head.'))));
     const pr = P.suggestPractice();
-    if (pr) extras.appendChild(h('a.qa', { href: '#/practice/' + pr.id }, h('div.qa-emoji', pr.emoji), h('div', h('div.qa-title', 'Practice: ' + pr.title), h('div.qa-sub', (pr.kind === 'project' ? 'Project' : 'Exercise') + ' · about ' + fmtTime(pr.mins) + ' · in Go'))));
+    if (pr) extras.appendChild(h('a.qa', { href: '#/practice/' + pr.id }, h('div.qa-emoji', pr.emoji), h('div', h('div.qa-title', 'Practice: ' + pr.title), h('div.qa-sub', (pr.kind === 'project' ? 'Project' : pr.kind === 'drill' ? 'Drill' : 'Exercise') + ' · about ' + fmtTime(pr.mins) + ' · in Go'))));
     extras.appendChild(h('a.qa', { href: '#/' + (opts.pocket ? 'lib/decoder' : 'library/decoder') }, h('div.qa-emoji', '🔍'), h('div', h('div.qa-title', 'Decode a real ticket'), h('div.qa-sub', 'Paste one from work: see the jargon explained.'))));
     todayBox.appendChild(extras);
     root.appendChild(todayBox);
@@ -190,7 +190,7 @@
     });
     card.appendChild(h('div.practice-head', h('span.practice-emoji', item.emoji),
       h('div.practice-main', h('h3', item.title), h('p.muted', item.summary),
-        h('div.practice-meta', U.chip(item.kind === 'project' ? '🏗️ project · ' + item.steps.length + ' milestones' : '🧩 exercise'), U.chip('⏱ ~' + fmtTime(item.mins)), levelDots(item.level), pr.complete ? U.chip('✓ done', 'good') : pr.started ? U.chip(pr.done + ' / ' + pr.total, 'accent') : null)),
+        h('div.practice-meta', U.chip(item.kind === 'project' ? '🏗️ project · ' + item.steps.length + ' milestones' : item.kind === 'drill' ? '⌨️ drill · ' + item.steps.length + ' tasks' : '🧩 exercise'), U.chip('⏱ ~' + fmtTime(item.mins)), levelDots(item.level), pr.complete ? U.chip('✓ done', 'good') : pr.started ? U.chip(pr.done + ' / ' + pr.total, 'accent') : null)),
       h('a.btn.sm', { href: item.url, target: '_blank', rel: 'noopener noreferrer' }, 'Open on GitHub ↗')));
     card.appendChild(h('div.practice-skills', item.skills.map(function (s) { return h('span.chip', s); })));
     if (lessons.length) card.appendChild(h('div.practice-lessons', h('span.muted.small', 'Learn it first: '), lessons.map(function (l) { return h('a.chip' + (S.isDone(l.id) ? '.good' : ''), { href: '#/lesson/' + l.id }, (S.isDone(l.id) ? '✓ ' : '') + l.title); })));
@@ -204,7 +204,7 @@
     const items = C.practiceItems(); const done = items.filter(function (p) { return C.practiceProgress(p).complete; }).length;
     root.appendChild(h('div.panel.practice-intro',
       h('h3', '🐹 Real Go, real tests'),
-      KS.mdEl('Reading about code only gets you so far. Each exercise is a small, work-like task in **Go** with tests that tell you when it is right; each project is a small real service built in milestones. Everything uses only the standard library.\n\n**Set up once** (on your own machine, in a terminal):'),
+      KS.mdEl('Reading about code only gets you so far. **Drills** are hands-on terminal and Git tasks with answers to check. **Exercises** are small, work-like tasks in **Go** with tests that tell you when it is right. **Projects** are small real services built in milestones. Everything uses only the standard library.\n\n**Set up once** (on your own machine, in a terminal):'),
       cmdRow('git clone ' + REPO_GIT), cmdRow('cd All-the-mad-shit/go-practice'),
       KS.mdEl('Then run the command next to each step. Tests fail until your code is right. Tick the step off here when they pass. Each folder’s **README** reads like a ticket, with hints and **what to search for**.'),
       h('div.muted.small', done + ' of ' + items.length + ' complete')));
@@ -212,7 +212,7 @@
     const list = h('div.practice-list');
     function draw() {
       KS.clear(list); KS.clear(tabBar);
-      [['all', 'All'], ['exercise', 'Exercises'], ['project', 'Projects']].forEach(function (t) { tabBar.appendChild(h('button' + (filter === t[0] ? '.on' : ''), { type: 'button', 'aria-pressed': String(filter === t[0]), onclick: function () { filter = t[0]; draw(); } }, t[1])); });
+      [['all', 'All'], ['drill', 'Drills'], ['exercise', 'Exercises'], ['project', 'Projects']].forEach(function (t) { tabBar.appendChild(h('button' + (filter === t[0] ? '.on' : ''), { type: 'button', 'aria-pressed': String(filter === t[0]), onclick: function () { filter = t[0]; draw(); } }, t[1])); });
       items.filter(function (p) { return filter === 'all' || p.kind === filter; }).forEach(function (p) { list.appendChild(P.practiceCard(p, { redraw: draw })); });
       if (opts.focus) { const el = list.querySelector('#practice-' + opts.focus); if (el) { el.classList.add('focus'); setTimeout(function () { el.scrollIntoView({ block: 'start' }); }, 30); } opts.focus = null; }
     }
@@ -233,7 +233,7 @@
   // One-time switch: the project path becomes the learner's focus when this version first loads.
   if (S.state && !S.state.flags['path-project']) { S.state.settings.path = 'project'; S.state.flags['path-project'] = true; S.save(); }
 
-  const BOOTCAMP_PRACTICE = ['proj-otp-signup', 'ex-03', 'ex-10', 'ex-11', 'ex-12', 'ex-13', 'proj-webhook-receiver', 'proj-job-queue'];
+  const BOOTCAMP_PRACTICE = ['drill-01-log-detective', 'drill-02-curl-jq', 'drill-03-git-rescue', 'proj-followup-pipeline', 'proj-otp-signup', 'ex-03', 'ex-10', 'ex-11', 'ex-12', 'ex-13', 'proj-webhook-receiver', 'proj-job-queue'];
   P.bootcamp = function (opts) {
     opts = opts || {};
     const def = (KS.paths || []).filter(function (p) { return p.id === 'project'; })[0];
@@ -289,7 +289,7 @@
     BOOTCAMP_PRACTICE.map(function (id) { return C.practiceItems().filter(function (x) { return x.id === id; })[0]; }).filter(Boolean).forEach(function (item) {
       const prog = C.practiceProgress(item);
       pr.appendChild(h('a.plan-item', { href: '#/practice/' + item.id }, h('span.plan-item-emoji', item.emoji),
-        h('span.plan-item-main', h('b', (prog.complete ? '✓ ' : '') + item.title), h('span.muted.small', (item.kind === 'project' ? 'Project · ' : 'Exercise · ') + prog.done + ' / ' + prog.total + ' · ~' + fmtTime(item.mins)))));
+        h('span.plan-item-main', h('b', (prog.complete ? '✓ ' : '') + item.title), h('span.muted.small', (item.kind === 'project' ? 'Project · ' : item.kind === 'drill' ? 'Drill · ' : 'Exercise · ') + prog.done + ' / ' + prog.total + ' · ~' + fmtTime(item.mins)))));
     });
     root.appendChild(pr);
 

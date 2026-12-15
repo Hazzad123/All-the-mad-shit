@@ -202,7 +202,7 @@ KS.lesson('mq-why', {
   ],
 
   glossary: [
-    { term: 'Message queue', def: 'A store that holds messages in order between programs that send them and programs that process them.', like: 'The order rail in a kitchen.' },
+    { term: 'Message queue', aka: ['queue'], def: 'A store that holds messages in order between programs that send them and programs that process them.', like: 'The order rail in a kitchen.' },
     { term: 'Producer', def: 'The program that creates a message and sends it to the broker.', like: 'The waiter who clips the order slip on the rail.', aka: ['publisher', 'sender'] },
     { term: 'Consumer', def: 'The program that takes messages from the broker and does the work they describe.', like: 'The chef who takes slips off the rail.', aka: ['subscriber', 'worker'] },
     { term: 'Broker', def: 'The server that receives, stores and delivers messages between producers and consumers. RabbitMQ and Kafka are brokers.', like: 'The kitchen rail and the person looking after it.', aka: ['message broker'] },

@@ -633,7 +633,7 @@ KS.lesson('api-graphql', {
     { term: 'Resolver', def: 'The function behind a schema field that fetches its data.', like: 'The cook responsible for one dish on the form.' },
     { term: 'Over-fetching', def: 'Receiving more data than you need, such as a whole profile to show a name.', like: 'Ordering a coffee and being handed a three-course meal.' },
     { term: 'Under-fetching', def: 'Receiving too little data, so that you must make extra calls to complete a screen.', like: 'A tray that arrives without a fork, so you queue again.' },
-    { term: 'N+1 problem', def: 'One query to get a list plus a further query for each item, causing many unnecessary database calls.', like: 'Phoning each guest separately instead of sending one group message.' },
+    { term: 'N+1 problem', aka: ['N+1'], def: 'One query to get a list plus a further query for each item, causing many unnecessary database calls.', like: 'Phoning each guest separately instead of sending one group message.' },
     { term: 'DataLoader', def: 'A helper that batches and caches lookups within a request, to avoid the N+1 problem.', like: 'A waiter who gathers the whole table\'s orders before going to the kitchen.' }
   ],
 

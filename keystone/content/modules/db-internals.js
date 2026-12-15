@@ -1435,7 +1435,7 @@ KS.lesson('db-nplus1', {
   ],
 
   glossary: [
-    { term: 'N+1 problem', def: 'Running one query for a list and then N more, one per item, to fetch related data.', like: 'A hundred separate trips to the shop instead of one with a list.', aka: ['N+1 queries'] },
+    { term: 'N+1 problem', def: 'Running one query for a list and then N more, one per item, to fetch related data.', like: 'A hundred separate trips to the shop instead of one with a list.', aka: ['N+1 queries', 'N+1'] },
     { term: 'Lazy loading', def: 'Fetching related data only at the moment your code touches it.', like: 'Looking things up only when someone asks.' },
     { term: 'Eager loading', def: 'Fetching related data up front, together with the main query, because you know you will need it.', like: 'Packing everything for the trip before leaving.' },
     { term: 'Round trip', def: 'One request to the database and its reply. Each carries a fixed cost, however small the query.', like: 'One walk to the shop and back.' }

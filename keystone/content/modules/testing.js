@@ -1105,7 +1105,7 @@ KS.lesson('test-strategy', {
     { term: 'Dependency injection', def: 'Giving code the collaborators it needs from outside, usually through constructor arguments, instead of having it create them.', aka: ['DI'], like: 'Handing a chef ingredients and a stove rather than sending them shopping.' },
     { term: 'Code coverage', def: 'A measure of how much of the code was executed while tests ran. It shows what was run, not what was checked.', like: 'Proof that the inspector walked past every door, not that they looked inside.' },
     { term: 'Mutation testing', def: 'A technique that makes small deliberate changes to your code and checks whether tests fail. Surviving changes show weak tests.', like: 'Hiding deliberate typos to see whether the proofreader finds them.' },
-    { term: 'Continuous integration', def: 'Automatically building and testing code on a shared server every time someone pushes a change.', aka: ['CI'], like: 'An automatic gatekeeper who checks every parcel before it goes on the shelf.' },
+    { term: 'Continuous integration', def: 'Automatically building and testing code on a shared server every time someone pushes a change.', aka: ['CI', 'CI/CD'], like: 'An automatic gatekeeper who checks every parcel before it goes on the shelf.' },
     { term: 'Chaos testing', def: 'Deliberately breaking parts of a running system, such as killing a server, to see whether it copes.', like: 'A fire drill held on a random Tuesday.' }
   ],
 

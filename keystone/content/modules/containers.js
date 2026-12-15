@@ -356,6 +356,7 @@ KS.lesson('ct-docker', {
   ],
 
   glossary: [
+    { term: 'Docker', def: 'The most widely used tool for building container images and running containers from them.' },
     { term: 'Image', def: 'A read-only package, made of layers, containing an app and everything it needs to run.', like: 'A frozen meal.' },
     { term: 'Dockerfile', def: 'A text file of build instructions that Docker follows to create an image.', like: 'The recipe.' },
     { term: 'Layer', def: 'One read-only step in an image, stacked on the previous. Unchanged layers are cached and shared.', like: 'One pancake in the stack.' },
@@ -587,6 +588,7 @@ KS.lesson('ct-compose', {
   ],
 
   glossary: [
+    { term: 'YAML', def: 'A human-friendly text format for configuration, using indentation for structure. Used by Docker Compose, Kubernetes and CI pipelines.' },
     { term: 'Docker Compose', def: 'A tool for defining and running multi-container apps from one YAML file.', like: 'The band’s booking sheet.', aka: ['Compose'] },
     { term: 'Service', def: 'In Compose, one container definition (such as web or db) that does a single job in the app.', like: 'One band member.' },
     { term: 'Compose network', def: 'A private network Compose creates so services can talk to each other by name.', like: 'The backstage corridor only the band can use.' },

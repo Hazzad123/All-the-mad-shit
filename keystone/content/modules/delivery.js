@@ -197,7 +197,7 @@ KS.lesson('dl-ci', {
   ],
 
   glossary: [
-    { term: 'Continuous integration', def: 'The practice of merging small changes into the shared code frequently, with automatic builds and tests on every change.', like: 'Washing your mug straight after your tea.', aka: ['CI'] },
+    { term: 'Continuous integration', def: 'The practice of merging small changes into the shared code frequently, with automatic builds and tests on every change.', like: 'Washing your mug straight after your tea.', aka: ['CI', 'CI/CD'] },
     { term: 'Pipeline', def: 'The automated series of stages (build, lint, test and so on) that every change passes through.', like: 'A conveyor belt of inspections that stops at the first fault.' },
     { term: 'Lint', def: 'An automatic check of code style and suspicious patterns that does not run the code.', like: 'A proofreader who spots typos without reading for meaning.', aka: ['linter'] },
     { term: 'Artefact', def: 'The packaged output of a build that can be deployed, such as an image, a zip or a compiled program.', like: 'The sealed box that leaves the factory.' },

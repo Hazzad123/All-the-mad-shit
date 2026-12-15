@@ -345,6 +345,7 @@ KS.lesson('pb-read-architecture', {
   ],
 
   glossary: [
+    { term: 'UTC', def: 'Coordinated Universal Time: the time zone servers, logs and schedules should use. The UK is on UTC in winter and UTC+1 in summer.' },
     { term: 'Architecture diagram', def: 'A drawing of a system’s services, stores and the calls or messages between them.' },
     { term: 'Synchronous call', def: 'A call where the caller waits for the answer before carrying on, such as an HTTP request.' },
     { term: 'Asynchronous message', def: 'A message sent without waiting for the work to be done, such as an event or a queue message.' },

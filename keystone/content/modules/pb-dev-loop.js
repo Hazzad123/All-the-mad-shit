@@ -402,6 +402,7 @@ KS.lesson('pb-add-endpoint', {
   ],
 
   glossary: [
+    { term: 'UUID', aka: ['GUID'], def: 'A 128-bit identifier, written as 36 characters like 3f2b…-…, random enough that services can create IDs without coordinating.' },
     { term: 'API contract', def: 'The agreed method, path, request, response and status codes of an endpoint.' },
     { term: 'Handler layer', def: 'The code that turns an HTTP request into a service call and the result back into an HTTP response.' },
     { term: 'Service layer', def: 'The code holding business rules, independent of HTTP and storage.' },
