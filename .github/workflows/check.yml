@@ -16,7 +16,14 @@ jobs:
       - uses: actions/setup-node@v4
         with:
           node-version: 22
-      - run: npm run check
+      - name: Content validator
+        run: node tools/validate.mjs
+      - name: Lab checker
+        run: node tools/labcheck.mjs
+      - name: Offline file list is current
+        run: node tools/precache.mjs --check
+      - name: Unit tests
+        run: node --test
       - uses: actions/setup-go@v5
         with:
           go-version: 'stable'
