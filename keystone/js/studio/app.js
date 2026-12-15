@@ -212,11 +212,15 @@
   VIEWS.arcade = function () {
     const root = h('div.page.arcade'); const sr = KS.srs.counts();
     root.appendChild(pageHead('Arcade', 'Short games built from what you have learned. Two minutes here beats twenty minutes of re-reading.'));
-    root.appendChild(h('div.game-grid', KS.arcade.games.map(function (g) {
+    KS.arcade.cats.forEach(function (cat) {
+      const games = KS.arcade.games.filter(function (g) { return (g.cat || 'quiz') === cat[0]; }); if (!games.length) return;
+      root.appendChild(h('h2.section-title', cat[1])); root.appendChild(h('p.muted', cat[2]));
+      root.appendChild(h('div.game-grid', games.map(function (g) {
       const st = S.state.games[g.id]; const hot = (g.id === 'flash' && sr.due) || (g.id === 'daily' && !S.dayTotals().d);
       return h('a.game-card' + (hot ? '.hot' : ''), { href: '#/arcade/' + g.id }, h('div.game-card-emoji', g.emoji), h('h3', g.title), h('p', g.blurb),
         h('div.game-card-foot', h('span', '~' + g.mins + ' min'), g.id === 'flash' && sr.due ? h('span.chip.warn', sr.due + ' due') : g.id === 'daily' && !S.dayTotals().d ? h('span.chip.warn', 'new today') : st && st.plays ? h('span.muted', KS.plural(st.plays, 'play')) : null));
     })));
+    });
     root.appendChild(h('h2.section-title', '⚔️ Boss battles'));
     root.appendChild(h('p.muted', 'One per module. Beat a boss with at most two mistakes. Win before finishing a module and you can test out of it.'));
     root.appendChild(h('div.boss-grid', C.modules.map(function (m) { const b = S.state.bosses[m.id]; return h('a.boss-chip' + (b && b.passed ? '.won' : ''), { href: '#/boss/' + m.id, style: { '--wc': m.world.color }, title: m.title }, h('span', m.emoji), h('span.boss-chip-title', m.title), b && b.passed ? h('span.boss-chip-tick', '✓') : null); })));

@@ -4,24 +4,30 @@
   const KS = window.KS, h = KS.h, S = KS.store, C = KS.content, U = KS.ui;
   const A = (KS.arcade = {});
 
+  A.cats = [['work', '🛠️ Work skills', 'Hands-on games for the things you actually do at work.'], ['review', '🧠 Review and remember', 'Keep what you have learned from fading.'], ['quiz', '⚡ Quick-fire quizzes', 'Fast rounds from the lessons you have done.'], ['sim', '🎮 Simulations', 'Longer games to play with ideas.']];
   A.games = [
-    { id: 'speedrun', emoji: '⏱️', title: 'Status Code Speedrun', blurb: 'A real situation on each card. Tap the right HTTP status code. 60 seconds, combos count.', mins: 1 },
-    { id: 'request', emoji: '🧩', title: 'Build the Request', blurb: 'Snap together method, path, headers and body to hit the goal — then see the curl.', mins: 4 },
-    { id: 'oncall', emoji: '📟', title: 'On-call Shift', blurb: 'Three production scenarios back to back. Every call has consequences.', mins: 8 },
-    { id: 'quick', emoji: '⚡', title: 'Quick Session', blurb: 'A smart mix for spare minutes: due flashcards, weak spots and fresh questions.', mins: 3 },
-    { id: 'jargon', emoji: '🗣️', title: 'Jargon Deck', blurb: 'Flip through the words from your tickets until they stick.', mins: 3 },
-    { id: 'flash', emoji: '🃏', title: 'Flashcards', blurb: 'Spaced repetition: cards return just before you would forget them.', mins: 3 },
-    { id: 'daily', emoji: '📅', title: 'Daily Challenge', blurb: 'Five fresh questions every day. Bonus XP the first time.', mins: 3 },
-    { id: 'swipe', emoji: '👆', title: 'Fact or Cap?', blurb: 'True or false, rapid fire. Swipe or tap.', mins: 2 },
-    { id: 'rush', emoji: '❤️', title: 'Quiz Rush', blurb: 'Twelve mixed questions, three hearts. Survive.', mins: 5 },
-    { id: 'match', emoji: '🧩', title: 'Speed Match', blurb: 'Pair terms with their meanings against the clock.', mins: 2 },
-    { id: 'guess', emoji: '🕵️', title: 'Name That Term', blurb: 'Read the definition, pick the jargon.', mins: 3 },
-    { id: 'sorter', emoji: '🧺', title: 'This or That', blurb: 'Lightning sorting rounds.', mins: 3 },
-    { id: 'detective', emoji: '🔎', title: 'Code Detective', blurb: 'Spot the bug. Pick the cleaner version.', mins: 4 },
-    { id: 'estimator', emoji: '📏', title: 'Fermi Estimator', blurb: 'Back-of-the-envelope guesses. Within 3× wins.', mins: 3 },
-    { id: 'incident', emoji: '🚨', title: 'Incident Room', blurb: 'A scenario where every decision has consequences.', mins: 5 },
-    { id: 'weak', emoji: '🩹', title: 'Weak Spots', blurb: 'The questions you got wrong before. Fix them.', mins: 4 },
-    { id: 'tycoon', emoji: '📈', title: 'Startup Survival', blurb: 'Scale an app from 100 users to 10 million without it melting.', mins: 15, lab: 'startup-survival' }
+    { id: 'speedrun', cat: 'work', emoji: '⏱️', title: 'Status Code Speedrun', blurb: 'A real situation on each card. Tap the right HTTP status code. 60 seconds, combos count.', mins: 1 },
+    { id: 'request', cat: 'work', emoji: '🧩', title: 'Build the Request', blurb: 'Snap together method, path, headers and body to hit the goal — then see the curl.', mins: 4 },
+    { id: 'gocheck', cat: 'work', emoji: '🐹', title: 'Compile, Crash or Run?', blurb: 'Read a Go snippet. Will it compile, crash at runtime, or run? The classic gotchas.', mins: 4 },
+    { id: 'loghunt', cat: 'work', emoji: '🪵', title: 'Log Hunter', blurb: 'Tap the slow requests, the leaked emails, the root cause. Real-looking logs.', mins: 4 },
+    { id: 'awssnap', cat: 'work', emoji: '☁️', title: 'AWS Service Snap', blurb: 'A need flashes up. Name the AWS service before the clock runs out.', mins: 1 },
+    { id: 'gitrush', cat: 'work', emoji: '🌿', title: 'Git Rescue Rush', blurb: 'Something’s gone wrong with Git. Pick the command that saves you. 60 seconds.', mins: 1 },
+    { id: 'ladder', cat: 'work', emoji: '🪜', title: 'Latency Ladder', blurb: 'Put five operations in order from fastest to slowest. Nanoseconds to minutes.', mins: 3 },
+    { id: 'oncall', cat: 'work', emoji: '📟', title: 'On-call Shift', blurb: 'Three production scenarios back to back. Every call has consequences.', mins: 8 },
+    { id: 'quick', cat: 'review', emoji: '⚡', title: 'Quick Session', blurb: 'A smart mix for spare minutes: due flashcards, weak spots and fresh questions.', mins: 3 },
+    { id: 'jargon', cat: 'review', emoji: '🗣️', title: 'Jargon Deck', blurb: 'Flip through the words from your tickets until they stick.', mins: 3 },
+    { id: 'flash', cat: 'review', emoji: '🃏', title: 'Flashcards', blurb: 'Spaced repetition: cards return just before you would forget them.', mins: 3 },
+    { id: 'daily', cat: 'review', emoji: '📅', title: 'Daily Challenge', blurb: 'Five fresh questions every day. Bonus XP the first time.', mins: 3 },
+    { id: 'swipe', cat: 'quiz', emoji: '👆', title: 'Fact or Cap?', blurb: 'True or false, rapid fire. Swipe or tap.', mins: 2 },
+    { id: 'rush', cat: 'quiz', emoji: '❤️', title: 'Quiz Rush', blurb: 'Twelve mixed questions, three hearts. Survive.', mins: 5 },
+    { id: 'match', cat: 'quiz', emoji: '🧩', title: 'Speed Match', blurb: 'Pair terms with their meanings against the clock.', mins: 2 },
+    { id: 'guess', cat: 'quiz', emoji: '🕵️', title: 'Name That Term', blurb: 'Read the definition, pick the jargon.', mins: 3 },
+    { id: 'sorter', cat: 'quiz', emoji: '🧺', title: 'This or That', blurb: 'Lightning sorting rounds.', mins: 3 },
+    { id: 'detective', cat: 'work', emoji: '🔎', title: 'Code Detective', blurb: 'Spot the bug. Pick the cleaner version.', mins: 4 },
+    { id: 'estimator', cat: 'quiz', emoji: '📏', title: 'Fermi Estimator', blurb: 'Back-of-the-envelope guesses. Within 3× wins.', mins: 3 },
+    { id: 'incident', cat: 'work', emoji: '🚨', title: 'Incident Room', blurb: 'A scenario where every decision has consequences.', mins: 5 },
+    { id: 'weak', cat: 'review', emoji: '🩹', title: 'Weak Spots', blurb: 'The questions you got wrong before. Fix them.', mins: 4 },
+    { id: 'tycoon', cat: 'sim', emoji: '📈', title: 'Startup Survival', blurb: 'Scale an app from 100 users to 10 million without it melting.', mins: 15, lab: 'startup-survival' }
   ];
   A.game = function (id) { return A.games.filter(function (g) { return g.id === id; })[0] || null; };
   A.hi = function (id) { const g = S.state.games[id]; return g ? g.hi || 0 : 0; };
@@ -325,42 +331,324 @@
     ['The service is down for planned maintenance', 503, 'Service Unavailable: try again later.'],
     ['The email provider didn’t answer before the gateway gave up', 504, 'Gateway Timeout: an upstream was too slow.']
   ];
-  function playSpeedrun(host, opts) {
-    const game = A.game('speedrun'); const fr = frame(host, game, opts);
-    const LIMIT = 60; let left = LIMIT, score = 0, combo = 0, best = 0, answered = 0, ended = false;
-    const deck = KS.shuffle(CODES.slice()); let di = 0;
+  /** Timed multiple choice: a situation per card, four answers drawn from the deck, wrong costs 3 seconds. */
+  function timedChoice(host, opts, game, cfg) {
+    const fr = frame(host, game, opts);
+    const LIMIT = cfg.limit || 60; let left = LIMIT, score = 0, combo = 0, best = 0, answered = 0, ended = false;
+    const deck = KS.shuffle(cfg.deck.slice()); let di = 0; const missed = [];
     const timer = h('span.sr-time', LIMIT + 's');
     const tick = function () { left -= 0.25; timer.textContent = Math.max(0, Math.ceil(left)) + 's'; fr.progress(1 - left / LIMIT); if (left <= 0) end(); };
     function next() {
       if (ended) return;
       KS.clear(fr.stage); KS.clear(fr.hud); fr.hud.appendChild(timer); fr.hud.appendChild(h('span.game-count', score + (combo >= 3 ? ' 🔥' + combo : '')));
       if (di >= deck.length) { KS.shuffle(deck); di = 0; }
-      const q = deck[di++];
-      const others = KS.shuffle(CODES.filter(function (c) { return c[1] !== q[1]; })).slice(0, 3).map(function (c) { return c[1]; });
-      const opts4 = KS.shuffle([q[1]].concat(others));
+      const q = deck[di++]; const ans = String(q[1]);
+      const labels = []; cfg.deck.forEach(function (c) { const l = String(c[1]); if (l !== ans && labels.indexOf(l) < 0) labels.push(l); });
+      const opts4 = KS.shuffle([ans].concat(KS.shuffle(labels).slice(0, 3)));
       const fb = h('div.sr-fb');
-      const btns = opts4.map(function (code) {
-        return h('button.sr-code', { type: 'button', onclick: function () { pick(code); } }, String(code));
-      });
-      fr.stage.appendChild(h('div.sr-wrap.pop-in', h('div.sr-kicker', 'Which status code?'), h('div.sr-q', q[0]), h('div.sr-grid', btns), fb));
+      const btns = opts4.map(function (label) { return h('button.sr-code' + (cfg.small ? '.small' : ''), { type: 'button', onclick: function () { pick(label); } }, label); });
+      fr.stage.appendChild(h('div.sr-wrap.pop-in', h('div.sr-kicker', cfg.kicker), h('div.sr-q', q[0]), h('div.sr-grid' + (cfg.mono ? '.one' : ''), btns), fb));
       let done = false;
-      function pick(code) {
+      function pick(label) {
         if (done || ended) return; done = true; answered++;
-        const ok = code === q[1];
-        btns.forEach(function (b) { b.disabled = true; if (+b.textContent === q[1]) b.classList.add('right'); else if (+b.textContent === code) b.classList.add('wrong'); });
+        const ok = label === ans;
+        btns.forEach(function (b) { b.disabled = true; if (b.textContent === ans) b.classList.add('right'); else if (b.textContent === label) b.classList.add('wrong'); });
         if (ok) { score++; combo++; if (combo > best) best = combo; U.sfx('pop'); U.buzz(8); fb.textContent = '✓ ' + q[2]; }
-        else { combo = 0; left = Math.max(0, left - 3); U.sfx('meh'); U.buzz([30, 30, 30]); fb.textContent = '✗ It’s ' + q[1] + ' — ' + q[2] + ' (−3s)'; }
-        fr.after(ok ? 450 : 1500, next);
+        else { combo = 0; missed.push(q); left = Math.max(0, left - 3); U.sfx('meh'); U.buzz([30, 30, 30]); fb.textContent = '✗ It’s ' + ans + ': ' + q[2] + ' (−3s)'; }
+        fr.after(ok ? 500 : 1800, next);
       }
       fr.keys = function (e) { const n = +e.key; if (n >= 1 && n <= 4) { btns[n - 1].click(); return true; } return false; };
     }
     function end() {
       if (ended) return; ended = true;
-      gameOver(fr, { title: score >= 20 ? 'Speed demon!' : score >= 12 ? 'Sharp!' : 'Warm-up done', score: score, outOf: answered, record: score, xp: Math.min(30, score * 2),
-        lines: [best >= 3 ? '🔥 Best combo: ' + best + ' in a row.' : '', 'Status codes are a conversation with the client: the right one makes your API easy to use.'].filter(Boolean) }, opts.restart || null);
+      const lines = [best >= 3 ? '🔥 Best combo: ' + best + ' in a row.' : ''];
+      missed.slice(0, 3).forEach(function (q) { lines.push('🔁 ' + q[0] + ' → **' + q[1] + '**'); });
+      if (cfg.outro) lines.push(cfg.outro);
+      gameOver(fr, { title: score >= 20 ? 'Speed demon!' : score >= 12 ? 'Sharp!' : 'Warm-up done', score: score, outOf: answered, record: score, xp: Math.min(30, score * 2), lines: lines.filter(Boolean) }, opts.restart || null);
     }
     fr.every(250, tick);
     next();
+    return fr;
+  }
+  function playSpeedrun(host, opts) {
+    return timedChoice(host, opts, A.game('speedrun'), { deck: CODES, kicker: 'Which status code?', outro: 'Status codes are a conversation with the client: the right one makes your API easy to use.' });
+  }
+
+  // ---------- AWS service snap ----------
+  const AWS = [
+    ['Store the photos patients upload with their prescriptions', 'S3', 'object storage for files of any size.'],
+    ['Run a small piece of Go every time a file lands in a bucket', 'Lambda', 'functions that run on events, no servers to manage.'],
+    ['Hold messages so a slow worker can catch up later', 'SQS', 'a queue: producers and consumers work at their own pace.'],
+    ['Send one “order dispatched” event to email, push and analytics at once', 'SNS', 'pub/sub fan-out to many subscribers.'],
+    ['Look up a customer by ID in single-digit milliseconds at any scale', 'DynamoDB', 'serverless key-value and document database.'],
+    ['Sign-up, sign-in and tokens for your app’s users', 'Cognito', 'user pools issue the ID and access tokens.'],
+    ['Keep the database password out of the code and rotate it', 'Secrets Manager', 'stores secrets and can rotate them automatically.'],
+    ['Run a clean-up job every night at 2am', 'EventBridge', 'schedules and rules that trigger targets on time or on events.'],
+    ['A public HTTPS front door that routes /v1/orders to a Lambda', 'API Gateway', 'HTTP APIs with auth, throttling and routing.'],
+    ['Search your service’s logs and alarm when errors spike', 'CloudWatch', 'logs, metrics and alarms.'],
+    ['Find out who deleted a table yesterday', 'CloudTrail', 'an audit log of every API call in the account.'],
+    ['Allow one Lambda to read exactly one table, nothing else', 'IAM', 'roles and policies: who can do what to which resource.'],
+    ['A multi-step workflow with waits, retries and branches', 'Step Functions', 'state machines that coordinate steps.'],
+    ['A managed Postgres database with joins and transactions', 'RDS', 'managed relational databases.'],
+    ['An in-memory Redis cache in front of a slow database', 'ElastiCache', 'managed Redis or Memcached.'],
+    ['Serve the web app’s static files fast all over the world', 'CloudFront', 'a CDN with edge locations worldwide.'],
+    ['Run a container without managing any servers', 'Fargate', 'serverless compute for ECS and EKS containers.'],
+    ['Send password-reset and receipt emails', 'SES', 'the Simple Email Service.'],
+    ['Follow one request across five services to see where it got slow', 'X-Ray', 'distributed tracing.'],
+    ['Encrypt data with keys you control and audit every use', 'KMS', 'the Key Management Service.'],
+    ['Point api.juniper.example at your load balancer', 'Route 53', 'AWS’s DNS service.'],
+    ['A private network for your databases, away from the internet', 'VPC', 'your own isolated network with subnets and security groups.']
+  ];
+  function playAwsSnap(host, opts) {
+    return timedChoice(host, opts, A.game('awssnap'), { deck: AWS, kicker: 'Which AWS service?', small: true, outro: 'In design meetings people name services as shorthand. Knowing what each one is for lets you follow along.' });
+  }
+
+  // ---------- git rescue rush ----------
+  const GIT = [
+    ['See what you’ve changed but not staged yet', 'git diff', 'shows unstaged changes line by line.'],
+    ['See exactly what is about to be committed', 'git diff --staged', 'compares the staged snapshot with the last commit.'],
+    ['Undo the last commit but keep the changes', 'git reset --soft HEAD~1', 'moves the branch back, leaves your work staged.'],
+    ['Throw away uncommitted changes to one file', 'git restore file.go', 'puts the file back to the last commit.'],
+    ['Unstage a file you added by mistake', 'git restore --staged file.go', 'takes it out of the staging area, keeps your edits.'],
+    ['Park half-done work to quickly switch branch', 'git stash', 'saves your changes and cleans the working tree.'],
+    ['Bring the parked work back', 'git stash pop', 'reapplies the latest stash and drops it.'],
+    ['Create a new branch and switch to it', 'git switch -c feature/x', 'creates and checks out in one go.'],
+    ['Copy one fix from another branch onto this one', 'git cherry-pick <sha>', 'replays that single commit here.'],
+    ['Replay your branch on top of the latest main', 'git rebase origin/main', 'gives a straight history before review.'],
+    ['Fix a typo in your last commit message (not pushed)', 'git commit --amend', 'rewrites the most recent commit.'],
+    ['Undo a commit that is already on the shared main', 'git revert <sha>', 'adds a new commit that undoes it, without rewriting history.'],
+    ['Find which commit out of 200 introduced a bug', 'git bisect', 'binary search through history.'],
+    ['Find out who last changed this line and why', 'git blame file.go', 'shows the commit for every line.'],
+    ['Get back a commit you “lost” with a bad reset', 'git reflog', 'lists everywhere HEAD has been, so nothing is really lost.'],
+    ['Download the latest remote branches without merging', 'git fetch', 'updates origin/* and leaves your branch alone.'],
+    ['Push your rebased branch without clobbering a teammate', 'git push --force-with-lease', 'refuses if the remote moved since you last fetched.'],
+    ['A rebase has gone horribly wrong. Get out', 'git rebase --abort', 'back to exactly where you started.'],
+    ['Compact history with branches drawn as a graph', 'git log --oneline --graph', 'one line per commit, with the branch shape.']
+  ];
+  function playGitRush(host, opts) {
+    return timedChoice(host, opts, A.game('gitrush'), { deck: GIT, kicker: 'Which command?', small: true, mono: true, outro: 'Try them for real in the Git Rescue drill on the Practice page.' });
+  }
+
+  // ---------- Go: compile, crash or run? ----------
+  const GO = [
+    { src: 'x := 5\nfmt.Println("hi")', ans: 'compile', why: '`x declared and not used`. Go refuses to compile unused local variables.' },
+    { src: 'var m map[string]int\nm["a"] = 1', ans: 'crash', why: '`panic: assignment to entry in nil map`. Make the map first: `m := map[string]int{}`.' },
+    { src: 'var s []int\ns = append(s, 1, 2)\nfmt.Println(len(s))', ans: 'run', out: '2', why: 'Appending to a nil slice is fine; `append` allocates for you.' },
+    { src: 's := []int{1, 2, 3}\ni := 3\nfmt.Println(s[i])', ans: 'crash', why: '`panic: index out of range [3] with length 3`. Indexes start at 0.' },
+    { src: 'var a int = 1\nvar b int64 = 2\nfmt.Println(a + b)', ans: 'compile', why: '`mismatched types int and int64`. Go never converts number types for you: write `int64(a) + b`.' },
+    { src: 'var m map[string]int\nfmt.Println(m["missing"])', ans: 'run', out: '0', why: 'Reading a nil map is safe and returns the zero value. Only writing panics.' },
+    { src: 'type User struct{ Name string }\n\nvar u *User\nfmt.Println(u.Name)', ans: 'crash', why: '`invalid memory address or nil pointer dereference`. Check for nil before using a pointer.' },
+    { src: 'type Sender interface{ Send() error }\ntype Email struct{}\n\nfunc (e *Email) Send() error { return nil }\n\nfunc main() {\n\tvar s Sender = Email{}\n\t_ = s\n}', ans: 'compile', why: '`Email does not implement Sender (method Send has pointer receiver)`. Use `&Email{}`.' },
+    { src: 'ch := make(chan int)\nclose(ch)\nclose(ch)', ans: 'crash', why: '`panic: close of closed channel`. Only the sender closes, and only once.' },
+    { src: 'ch := make(chan int, 1)\nch <- 7\nclose(ch)\nfmt.Println(<-ch, <-ch)', ans: 'run', out: '7 0', why: 'A closed channel still hands out buffered values, then zero values forever.' },
+    { src: 'ch := make(chan int)\nch <- 1\nfmt.Println(<-ch)', ans: 'crash', why: '`fatal error: all goroutines are asleep - deadlock!` The send waits for a receiver that never comes.' },
+    { src: 'import (\n\t"fmt"\n\t"os"\n)\n\nfunc main() { fmt.Println("hi") }', ans: 'compile', why: '`"os" imported and not used`. goimports removes these for you.' },
+    { src: 'x := 1\nif true {\n\tx := 2\n\t_ = x\n}\nfmt.Println(x)', ans: 'run', out: '1', why: 'The inner `:=` makes a new `x` (shadowing). A classic source of “why is err still nil?” bugs.' },
+    { src: 'var v any = "hello"\nn := v.(int)\nfmt.Println(n)', ans: 'crash', why: '`interface conversion: interface {} is string, not int`. Use the two-value form to check.' },
+    { src: 'var v any = "hello"\nn, ok := v.(int)\nfmt.Println(n, ok)', ans: 'run', out: '0 false', why: 'The comma-ok form never panics.' },
+    { src: 'func sign(n int) int {\n\tif n >= 0 {\n\t\treturn 1\n\t}\n}', ans: 'compile', why: '`missing return`. Every path of a function with a result must return.' },
+    { src: 'var ErrNotFound = errors.New("not found")\n\nerr := fmt.Errorf("get order: %w", ErrNotFound)\nfmt.Println(errors.Is(err, ErrNotFound))', ans: 'run', out: 'true', why: '`%w` wraps the error, so `errors.Is` can still find it.' },
+    { src: 'type MyErr struct{}\n\nfunc (*MyErr) Error() string { return "boom" }\n\nfunc find() error {\n\tvar e *MyErr\n\treturn e\n}\n\nfunc main() { fmt.Println(find() == nil) }', ans: 'run', out: 'false', why: 'An interface holding a nil pointer is not nil. Return a literal `nil` instead.' },
+    { src: 'for i := 0; i < 3; i++ {\n\tdefer fmt.Print(i)\n}', ans: 'run', out: '210', why: 'Deferred calls run last-in, first-out when the function returns.' },
+    { src: 's := "go"\ns[0] = \'G\'', ans: 'compile', why: '`cannot assign to s[0]`. Strings are immutable; convert to `[]byte` first.' },
+    { src: 'type Order struct{ id string }\n\nb, _ := json.Marshal(Order{id: "ord_1"})\nfmt.Println(string(b))', ans: 'run', out: '{}', why: 'Unexported (lowercase) fields are invisible to encoding/json. Write `ID string `json:"id"``.' },
+    { src: 'a := []int{1, 2, 3}\nb := a[:2]\nb[0] = 9\nfmt.Println(a[0])', ans: 'run', out: '9', why: 'A slice of a slice shares the same array underneath.' },
+    { src: 'count := 0\n\nfunc main() {\n\tfmt.Println(count)\n}', ans: 'compile', why: '`non-declaration statement outside function body`. Use `var count = 0` at package level.' },
+    { src: 'var wg sync.WaitGroup\nwg.Add(1)\ngo func() {\n\tfmt.Println("work")\n}()\nwg.Wait()', ans: 'crash', why: 'Nobody calls `wg.Done()`, so `Wait` blocks forever: `all goroutines are asleep - deadlock!`' }
+  ];
+  const GO_LABELS = { compile: '❌ Won’t compile', crash: '💥 Crashes', run: '✅ Runs' };
+  function playGoCheck(host, opts) {
+    const game = A.game('gocheck'); const fr = frame(host, game, opts);
+    const deck = KS.sampleN(GO, 10); let i = 0, right = 0;
+    function show() {
+      fr.keys = null; KS.clear(fr.stage); KS.clear(fr.hud); fr.progress(i / deck.length);
+      fr.hud.appendChild(h('span.game-count', right + ' ✓'));
+      if (i >= deck.length) return end();
+      const q = deck[i];
+      const fb = h('div.gc-fb');
+      const keys = ['compile', 'crash', 'run'];
+      const btns = keys.map(function (k) { return h('button.gc-btn.gc-' + k, { type: 'button', onclick: function () { pick(k); } }, GO_LABELS[k]); });
+      const next = h('button.btn.primary.lg.block', { type: 'button', onclick: function () { i++; show(); } }, i + 1 < deck.length ? 'Next ▸' : 'Finish');
+      next.hidden = true;
+      fr.stage.appendChild(h('div.gc-wrap.pop-in',
+        h('div.sr-kicker', 'What happens when you run it?'),
+        h('pre.gc-code', h('code', { html: KS.highlight(q.src, 'go') })),
+        h('div.gc-note.muted.small', /func main/.test(q.src) ? 'package main, imports assumed.' : 'Inside func main; imports assumed.'),
+        h('div.gc-btns', btns), fb, next));
+      let done = false;
+      function pick(k) {
+        if (done) return; done = true;
+        const ok = k === q.ans; if (ok) right++;
+        btns.forEach(function (b, n) { b.disabled = true; if (keys[n] === q.ans) b.classList.add('right'); else if (keys[n] === k) b.classList.add('wrong'); });
+        fb.className = 'gc-fb ' + (ok ? 'good' : 'bad');
+        fb.innerHTML = KS.md((ok ? '**Correct.** ' : '**It ' + (q.ans === 'run' ? 'runs' : q.ans === 'crash' ? 'crashes at runtime' : 'won’t compile') + '.** ') + (q.out != null ? 'Prints `' + q.out + '`. ' : '') + q.why);
+        U.sfx(ok ? 'pop' : 'meh'); U.buzz(ok ? 10 : [30, 30]);
+        next.hidden = false; next.focus({ preventScroll: true });
+        fb.scrollIntoView({ behavior: KS.reduceMotion() ? 'auto' : 'smooth', block: 'nearest' });
+        fr.keys = function (e) { if (e.key === 'Enter' || e.key === 'ArrowRight') { next.click(); return true; } return false; };
+      }
+      fr.keys = function (e) { const n = +e.key; if (n >= 1 && n <= 3) { btns[n - 1].click(); return true; } return false; };
+    }
+    function end() {
+      gameOver(fr, { title: right >= 9 ? 'Human compiler!' : right >= 6 ? 'Solid Go instincts' : 'Go has some surprises', score: right, outOf: deck.length, record: right, xp: right * 3,
+        lines: ['Most of these show up in real code review. The nil map, nil interface and shadowed variable ones bite seniors too.'] }, opts.restart || null);
+    }
+    show();
+    return fr;
+  }
+
+  // ---------- latency ladder ----------
+  const LAT = [
+    ['Read from the CPU’s L1 cache', 1], ['Read from RAM', 100], ['Start a goroutine', 1e3], ['Compress 1 KB in memory', 3e3],
+    ['Random read from an SSD', 1e5], ['Network round trip inside one data centre', 5e5], ['DynamoDB GetItem', 5e6],
+    ['Seek on a spinning hard disk', 1e7], ['Round trip London ↔ New York', 7e7], ['Blink of an eye', 1.5e8],
+    ['Round trip London ↔ Sydney', 2.5e8], ['Full table scan of 10 million Postgres rows', 2e9], ['Build a medium Go service from scratch', 2e10],
+    ['A CI pipeline from push to deploy', 6e11]
+  ];
+  function fmtNs(n) { return n < 1e3 ? n + ' ns' : n < 1e6 ? (n / 1e3) + ' µs' : n < 1e9 ? (n / 1e6) + ' ms' : n < 6e10 ? (n / 1e9) + ' s' : (n / 6e10) + ' min'; }
+  function ladderRound() {   // five items, each at least 3x slower than the one before, so the order is unambiguous
+    for (let tries = 0; tries < 50; tries++) {
+      const pick = KS.shuffle(LAT.slice()).slice(0, 5).sort(function (a, b) { return a[1] - b[1]; });
+      if (pick.every(function (x, k) { return !k || x[1] / pick[k - 1][1] >= 3; })) return pick;
+    }
+    return [LAT[0], LAT[2], LAT[4], LAT[8], LAT[13]];
+  }
+  function playLadder(host, opts) {
+    const game = A.game('ladder'); const fr = frame(host, game, opts);
+    const ROUNDS = 5; let r = 0, points = 0;
+    function show() {
+      fr.keys = null; KS.clear(fr.stage); KS.clear(fr.hud); fr.progress(r / ROUNDS);
+      fr.hud.appendChild(h('span.game-count', points + ' pts'));
+      if (r >= ROUNDS) return end();
+      const answer = ladderRound(); const shown = KS.shuffle(answer.slice()); const chosen = [];
+      const check = h('button.btn.primary.lg.block', { type: 'button', disabled: true, onclick: grade }, 'Check order');
+      const fb = h('div.ll-fb');
+      const tiles = shown.map(function (it) {
+        const badge = h('span.ll-n', '');
+        const b = h('button.ll-tile', { type: 'button', onclick: function () { if (graded) return; const k = chosen.indexOf(it); if (k >= 0) chosen.splice(k, 1); else chosen.push(it); draw(); U.buzz(6); } }, badge, h('span.ll-t', it[0]), h('span.ll-v'));
+        b._it = it; return b;
+      });
+      let graded = false;
+      function draw() { tiles.forEach(function (b) { const k = chosen.indexOf(b._it); b.classList.toggle('on', k >= 0); b.firstChild.textContent = k >= 0 ? String(k + 1) : ''; }); check.disabled = chosen.length !== answer.length; }
+      function grade() {
+        graded = true; let ok = 0;
+        tiles.forEach(function (b) {
+          const want = answer.indexOf(b._it); const got = chosen.indexOf(b._it); const good = want === got; if (good) ok++;
+          b.classList.add(good ? 'right' : 'wrong'); b.disabled = true;
+          b.querySelector('.ll-v').textContent = '≈ ' + fmtNs(b._it[1]) + (good ? '' : ' · #' + (want + 1));
+        });
+        points += ok; fr.hud.lastChild.textContent = points + ' pts';
+        fb.textContent = ok === answer.length ? '✅ Perfect ladder!' : ok + ' of ' + answer.length + ' in the right place. The numbers show the real order.';
+        U.sfx(ok === answer.length ? 'win' : 'meh');
+        check.disabled = false; check.textContent = r + 1 < ROUNDS ? 'Next round ▸' : 'Finish'; check.onclick = function () { r++; show(); };
+        fr.keys = function (e) { if (e.key === 'Enter') { check.click(); return true; } return false; };
+      }
+      fr.stage.appendChild(h('div.ll-wrap.pop-in', h('div.sr-kicker', 'Round ' + (r + 1) + ' of ' + ROUNDS), h('div.ll-q', 'Tap from fastest to slowest'), h('div.ll-list', tiles), check, fb));
+      fr.keys = function (e) { const n = +e.key; if (n >= 1 && n <= 5 && tiles[n - 1]) { tiles[n - 1].click(); return true; } if (e.key === 'Enter' && !check.disabled) { check.click(); return true; } return false; };
+    }
+    function end() {
+      gameOver(fr, { title: points >= 23 ? 'You feel the nanoseconds' : points >= 15 ? 'Good instincts' : 'Latency is weird', score: points, outOf: ROUNDS * 5, unit: 'pts', record: points, xp: points,
+        lines: ['Why it matters: one network hop costs as much as thousands of memory reads. That’s why N+1 queries, chatty services and cross-region calls hurt.'] }, opts.restart || null);
+    }
+    show();
+    return fr;
+  }
+
+  // ---------- log hunter ----------
+  function logHunterRound(kind, rnd) {
+    const pickR = function (arr) { return arr[Math.floor(rnd() * arr.length)]; };
+    const hex = function () { return Math.floor(rnd() * 0xfff + 0x100).toString(16); };
+    let t = 9 * 3600 + 42 * 60 + Math.floor(rnd() * 600);
+    const time = function () { t += 1 + Math.floor(rnd() * 4); const hh = Math.floor(t / 3600), mm = Math.floor(t / 60) % 60, ss = t % 60; return [hh, mm, ss].map(function (n) { return String(n).padStart(2, '0'); }).join(':'); };
+    const line = function (lvl, svc, req, msg) { return time() + ' ' + lvl.padEnd(5) + ' ' + svc + ' req=' + req + ' ' + msg; };
+    const svcs = ['gateway', 'orders', 'profile', 'notify', 'followup'];
+    const okMsg = function () { return pickR(['GET /v1/orders/ord_' + (1 + Math.floor(rnd() * 40)) + ' 200 ' + (20 + Math.floor(rnd() * 200)) + 'ms', 'POST /v1/orders 201 ' + (60 + Math.floor(rnd() * 200)) + 'ms', 'cache hit customer=cus_' + Math.floor(rnd() * 90) + ' 2ms', 'reminder queued fup_' + Math.floor(rnd() * 99), 'GET /health 200 1ms']); };
+    const noise = function () { return { text: line('INFO', pickR(svcs), 'req_' + hex(), okMsg()), hit: false }; };
+    const out = [];
+    let task;
+    if (kind === 'slow') {
+      task = 'Tap every request that took longer than 1 second.';
+      const durs = KS.shuffle([1240, 3001, 1870, 980, 999, 640, 120, 85, 1003, 450]).slice(0, 9);
+      durs.forEach(function (d) { out.push({ text: line('INFO', pickR(svcs), 'req_' + hex(), 'GET /v1/orders/ord_' + Math.floor(rnd() * 40) + ' 200 ' + d + 'ms'), hit: d > 1000 }); });
+    } else if (kind === 'pii') {
+      task = 'Tap every line that leaks personal data.';
+      const leaks = [line('ERROR', 'notify', 'req_' + hex(), 'send failed email=ana.kowal@example.com'), line('INFO', 'profile', 'req_' + hex(), 'updated phone=07700 900123 for cus_41')];
+      const safe = [line('INFO', 'notify', 'req_' + hex(), 'send ok emailSent=true customer=cus_12'), line('ERROR', 'notify', 'req_' + hex(), 'send failed email=[redacted] customer=cus_8'), line('INFO', 'profile', 'req_' + hex(), 'updated contact prefs for cus_41')];
+      leaks.forEach(function (x) { out.push({ text: x, hit: true }); }); safe.forEach(function (x) { out.push({ text: x, hit: false }); });
+      for (let k = 0; k < 4; k++) out.push(noise());
+      KS.shuffle(out);
+    } else if (kind === 'trace') {
+      const id = 'req_7f3' + hex().slice(0, 1), twin = id.slice(0, -1) + (id.slice(-1) === 'a' ? 'b' : 'a');
+      task = 'Request ' + id + ' failed. Tap every line from that request.';
+      const chain = [['INFO', 'gateway', 'POST /v1/followups started'], ['INFO', 'followup', 'loading patient'], ['ERROR', 'profile', 'GetItem timeout after 3000ms'], ['ERROR', 'gateway', 'POST /v1/followups 504 3012ms']];
+      const twins = [['INFO', 'followup', 'loading patient'], ['INFO', 'gateway', 'POST /v1/followups 201 140ms']];
+      chain.forEach(function (c, k) {   // the chain stays in time order; the look-alike ID and noise are mixed in between
+        out.push({ text: line(c[0], c[1], id, c[2]), hit: true });
+        if (twins[k]) out.push({ text: line(twins[k][0], twins[k][1], twin, twins[k][2]), hit: false });
+        if (rnd() < 0.6) out.push(noise());
+      });
+    } else if (kind === 'root') {
+      const id = 'req_' + hex();
+      task = 'A customer got a 504 on ' + id + '. Tap the one line that is the root cause.';
+      out.push(noise());
+      out.push({ text: line('INFO', 'gateway', id, 'GET /v1/orders/ord_7 started'), hit: false });
+      out.push(noise());
+      out.push({ text: line('ERROR', 'profile', id, 'dynamodb GetItem: context deadline exceeded after 3000ms'), hit: true });
+      out.push({ text: line('ERROR', 'orders', id, 'get profile: upstream error'), hit: false });
+      out.push(noise());
+      out.push({ text: line('WARN', 'gateway', id, 'GET /v1/orders/ord_7 504 3020ms'), hit: false });
+      out.push({ text: line('ERROR', 'orders', 'req_' + hex(), 'validation failed: quantity must be > 0'), hit: false });
+      out.push(noise());
+    } else {
+      task = 'Tap every server error (5xx). Those are the ones that page someone.';
+      const codes = KS.shuffle([200, 201, 404, 401, 500, 502, 503, 429, 400]);
+      codes.forEach(function (c) { out.push({ text: line('INFO', 'gateway', 'req_' + hex(), (c === 201 ? 'POST /v1/orders ' : 'GET /v1/orders/ord_' + Math.floor(rnd() * 40) + ' ') + c + ' ' + (30 + Math.floor(rnd() * 300)) + 'ms'), hit: c >= 500 }); });
+    }
+    return { task: task, lines: out, kind: kind };
+  }
+  const LOG_TIPS = {
+    slow: 'On the job: `grep -E "[0-9]{4,}ms" app.log` finds requests of 1000 ms or more.',
+    pii: 'Personal data in logs is a data-protection problem. Log IDs like `cus_41`, never emails or phone numbers.',
+    trace: 'Watch the near-miss IDs. Search for the exact request ID: `grep req_7f3a app.log`.',
+    root: 'The root cause is usually the earliest error in the chain. Everything after it is a symptom.',
+    status: '4xx means the client got something wrong. 5xx means we did, so that’s what alerts are built on.'
+  };
+  function playLogHunter(host, opts) {
+    const game = A.game('loghunt'); const fr = frame(host, game, opts);
+    const rnd = KS.rng('logs-' + Date.now());
+    const kinds = KS.shuffle(['slow', 'pii', 'trace', 'root', 'status']); let r = 0, right = 0;
+    function show() {
+      fr.keys = null; KS.clear(fr.stage); KS.clear(fr.hud); fr.progress(r / kinds.length);
+      fr.hud.appendChild(h('span.game-count', right + ' ✓'));
+      if (r >= kinds.length) return end();
+      const round = logHunterRound(kinds[r], rnd); const sel = new Set(); let graded = false;
+      const rows = round.lines.map(function (l, k) {
+        const b = h('button.lh-line', { type: 'button', 'aria-pressed': 'false', onclick: function () { if (graded) return; if (sel.has(k)) sel.delete(k); else sel.add(k); b.classList.toggle('on', sel.has(k)); b.setAttribute('aria-pressed', String(sel.has(k))); U.buzz(5); } }, l.text);
+        return b;
+      });
+      const fb = h('div.gc-fb');
+      const check = h('button.btn.primary.lg.block', { type: 'button', onclick: grade }, 'Check');
+      function grade() {
+        graded = true; let miss = 0, extra = 0;
+        round.lines.forEach(function (l, k) {
+          const b = rows[k]; b.disabled = true;
+          if (l.hit && sel.has(k)) b.classList.add('right'); else if (l.hit) { b.classList.add('missed'); miss++; } else if (sel.has(k)) { b.classList.add('wrong'); extra++; }
+        });
+        const ok = !miss && !extra; if (ok) right++;
+        fb.className = 'gc-fb ' + (ok ? 'good' : 'bad');
+        fb.innerHTML = KS.md((ok ? '**Nailed it.** ' : '**' + (miss ? miss + ' missed' : '') + (miss && extra ? ', ' : '') + (extra ? extra + ' wrong' : '') + '.** Dashed lines are the ones you missed. ') + LOG_TIPS[round.kind]);
+        U.sfx(ok ? 'win' : 'meh');
+        check.textContent = r + 1 < kinds.length ? 'Next log ▸' : 'Finish'; check.onclick = function () { r++; show(); };
+        fb.scrollIntoView({ behavior: KS.reduceMotion() ? 'auto' : 'smooth', block: 'nearest' });
+      }
+      fr.stage.appendChild(h('div.lh-wrap.pop-in', h('div.lh-task', '🔎 ' + round.task), h('div.lh-log', rows), check, fb));
+      fr.keys = function (e) { if (e.key === 'Enter') { check.click(); return true; } return false; };
+    }
+    function end() {
+      gameOver(fr, { title: right === kinds.length ? 'Log whisperer!' : 'Logs read', score: right, outOf: kinds.length, record: right, xp: right * 5,
+        lines: ['For a bigger version, try the Log Detective drill on the Practice page: 325 real-looking lines and your terminal.'] }, opts.restart || null);
+    }
+    show();
     return fr;
   }
 
@@ -575,6 +863,11 @@
       if (id === 'flash') current = playFlash(host, opts);
       else if (id === 'speedrun') current = playSpeedrun(host, opts);
       else if (id === 'request') current = playRequest(host, opts);
+      else if (id === 'awssnap') current = playAwsSnap(host, opts);
+      else if (id === 'gitrush') current = playGitRush(host, opts);
+      else if (id === 'gocheck') current = playGoCheck(host, opts);
+      else if (id === 'ladder') current = playLadder(host, opts);
+      else if (id === 'loghunt') current = playLogHunter(host, opts);
       else if (id === 'oncall') current = A.playlist(host, Object.assign(base, { game: A.game('oncall'), items: actItems(KS.sampleN(C.poolSmart({ types: ['scenario'] }, 3), 3)), xpPer: 12, endTitle: 'Shift over. Hand over to the next person.' }));
       else if (id === 'quick') current = playQuick(host, opts, base);
       else if (id === 'jargon') current = playJargon(host, opts);

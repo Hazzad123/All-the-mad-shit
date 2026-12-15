@@ -67,9 +67,14 @@
       tile('#/play/request', '🧩', 'Build the Request', 'snap together an API call'),
       tile('#/play/oncall', '📟', 'On-call Shift', 'production is on fire'),
       tile('#/play/jargon', '🗣️', 'Jargon Deck', js.due ? js.due + ' due' : js.known + '/' + js.total + ' known', js.due > 0),
-      tile('#/play/detective', '🔎', 'Code Detective', 'spot the bug'),
+      tile('#/play/gocheck', '🐹', 'Compile, Crash or Run?', 'Go gotchas'),
+      tile('#/play/loghunt', '🪵', 'Log Hunter', 'find it in the logs'),
+      tile('#/play/awssnap', '☁️', 'AWS Service Snap', 'name that service'),
+      tile('#/play/gitrush', '🌿', 'Git Rescue Rush', 'pick the command'),
+      tile('#/play/ladder', '🪜', 'Latency Ladder', 'fastest to slowest'),
       tile('#/play/flash', '🃏', 'Flashcards', sr.due ? sr.due + ' due' : 'caught up', sr.due > 0)));
 
+    root.appendChild(h('a.plink', { href: '#/play' }, '🎮 All ' + KS.arcade.games.length + ' games ›'));
     // today's hands-on mission: one goal in one lab
     const ms = todaysMission();
     if (ms) {
@@ -142,10 +147,14 @@
   V.play = function () {
     const root = h('div.page'); root.appendChild(topBar()); const sr = KS.srs.counts();
     root.appendChild(head('Play', 'Quick games from what you have learned.'));
-    root.appendChild(h('div.pgames', KS.arcade.games.filter(function (g) { return !g.lab; }).map(function (g) {
-      const hot = (g.id === 'flash' && sr.due) || (g.id === 'daily' && !S.dayTotals().d);
-      return h('a.pgame' + (hot ? '.hot' : ''), { href: '#/play/' + g.id }, h('span.pg-e', g.emoji), h('div', h('b', g.title), h('div.muted.small', g.blurb)), h('span.pg-t', '~' + g.mins + 'm'));
-    })));
+    KS.arcade.cats.forEach(function (cat) {
+      const games = KS.arcade.games.filter(function (g) { return !g.lab && (g.cat || 'quiz') === cat[0]; }); if (!games.length) return;
+      root.appendChild(h('h2.psec', cat[1]));
+      root.appendChild(h('div.pgames', games.map(function (g) {
+        const hot = (g.id === 'flash' && sr.due) || (g.id === 'daily' && !S.dayTotals().d);
+        return h('a.pgame' + (hot ? '.hot' : ''), { href: '#/play/' + g.id }, h('span.pg-e', g.emoji), h('div', h('b', g.title), h('div.muted.small', g.blurb)), h('span.pg-t', '~' + g.mins + 'm'));
+      })));
+    });
     root.appendChild(h('h2.psec', '🧪 Labs'));
     root.appendChild(h('div.pgames', KS.labs.list().map(function (l) { const pr = KS.labs.progress(l.id); return h('a.pgame', { href: '#/lab/' + l.id }, h('span.pg-e', l.emoji || '🧪'), h('div', h('b', l.title), h('div.muted.small', l.blurb || '')), h('span.pg-t', pr.total ? pr.done + '/' + pr.total : '')); })));
     if (!KS.labs.list().length) root.appendChild(U.spinner('Loading labs…'));
